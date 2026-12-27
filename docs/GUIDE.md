@@ -130,7 +130,9 @@ After installation, run `python -m unittest discover -s tests -v`. Real Icarus t
 
 ## Export a VCD waveform
 
-All three examples support `--vcd FILE`. Without it, they skip dumping.
+The [eight-lab catalog](../examples/README.md) includes five lessons added after v0.1.0.
+Use the current checkout for those lessons. The original release archive has three labs.
+All eight examples support `--vcd FILE`. Without it, they skip dumping.
 Choose a new destination in an existing directory. Relative destinations
 start at the directory where you run the command. GTKWave is optional.
 

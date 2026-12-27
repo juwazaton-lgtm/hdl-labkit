@@ -6,7 +6,7 @@ from email.parser import BytesParser
 from pathlib import Path
 from zipfile import ZipFile
 
-from check_wheel import ROOT, check_metadata, require
+from check_wheel import LABS, NEW_LABS, ROOT, check_metadata, require
 
 DIST = ROOT / "dist"
 VERSION = "0.1.0"
@@ -24,7 +24,10 @@ SOURCES = {
     "examples/fsm/sequence_detector.v", "examples/counter/README.md", "examples/fsm/README.md",
 }
 SOURCES.update(f"src/hdl_labkit/{module}" for module in MODULES)
-for lab in ("half_adder", "counter", "fsm"):
+SOURCES.update({"examples/README.md", "scripts/render_waveforms.py", "tests/test_teaching.py"})
+for lab in NEW_LABS:
+    SOURCES.update(f"examples/{lab}/{name}" for name in (f"{lab}.v", "README.md", "waveform.svg"))
+for lab in LABS:
     SOURCES.update({f"examples/{lab}/tb.v", f"examples/{lab}/lab.json"})
 
 

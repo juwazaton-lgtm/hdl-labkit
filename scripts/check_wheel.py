@@ -12,6 +12,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+NEW_LABS = ("full_adder", "mux4", "shift_register", "clock_divider", "pwm")
+LABS = ("half_adder", "counter", "fsm", *NEW_LABS)
 
 
 def require(condition, message):
@@ -67,15 +69,18 @@ def verify(wheel, work):
     run(cli, "doctor")
     run("iverilog", "-V")
     run("vvp", "-V")
-    for lab in ("half_adder", "counter", "fsm"):
+    for lab in LABS:
         manifest = ROOT / "examples" / lab / "lab.json"
         text = run(cli, "run", manifest, capture=True)
         require("LABKIT_PASS" in text.splitlines(), f"{lab}: {text}")
+        plain = json.loads(run(cli, "run", manifest, "--json", capture=True))
         target = f"{lab} trace.vcd"
         report = json.loads(run(cli, "run", manifest, "--json", "--vcd", target, capture=True))
         expected = {"schema_version": 1, "exit_code": 0, "status": "pass",
                     "phase": "simulate", "vcd": target}
         require(expected.items() <= report.items(), f"{lab}: {report}")
+        require("vcd" not in plain and all(plain.get(k) == expected[k] for k in expected if k != "vcd"),
+                f"{lab}: unexpected JSON without export: {plain}")
         trace = work / target
         with trace.open("rb") as stream:
             header = stream.read(65536)
