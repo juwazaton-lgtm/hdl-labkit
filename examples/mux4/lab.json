@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "mux4.vcd",
+  "sources": ["mux4.v", "tb.v"]
+}

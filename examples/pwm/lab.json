@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "pwm.vcd",
+  "sources": ["pwm.v", "tb.v"]
+}

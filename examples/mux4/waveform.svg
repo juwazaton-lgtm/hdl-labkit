@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 228">
+<title>mux4 | Icarus Verilog | 0–16 ns</title>
+<rect width="100%" height="100%" rx="12" fill="#112238"/>
+<g font-family="Consolas,monospace" font-size="17" fill="#e5efff">
+<text x="24" y="32">ns</text>
+<path d="M140.0 44V208" stroke="#344d68"/>
+<text x="140.0" y="32" text-anchor="middle">0</text>
+<path d="M252.5 44V208" stroke="#344d68"/>
+<text x="252.5" y="32" text-anchor="middle">2</text>
+<path d="M365.0 44V208" stroke="#344d68"/>
+<text x="365.0" y="32" text-anchor="middle">4</text>
+<path d="M477.5 44V208" stroke="#344d68"/>
+<text x="477.5" y="32" text-anchor="middle">6</text>
+<path d="M590.0 44V208" stroke="#344d68"/>
+<text x="590.0" y="32" text-anchor="middle">8</text>
+<path d="M702.5 44V208" stroke="#344d68"/>
+<text x="702.5" y="32" text-anchor="middle">10</text>
+<path d="M815.0 44V208" stroke="#344d68"/>
+<text x="815.0" y="32" text-anchor="middle">12</text>
+<path d="M927.5 44V208" stroke="#344d68"/>
+<text x="927.5" y="32" text-anchor="middle">14</text>
+<path d="M1040.0 44V208" stroke="#344d68"/>
+<text x="1040.0" y="32" text-anchor="middle">16</text>
+<text x="24" y="81">data</text>
+<path d="M140.0 75l5 -15H360l5 15 -5 15H145Z" stroke="#6de2d0" fill="none"/>
+<text x="252.5" y="81" text-anchor="middle">1010</text>
+<path d="M365.0 75l5 -15H585l5 15 -5 15H370Z" stroke="#6de2d0" fill="none"/>
+<text x="477.5" y="81" text-anchor="middle">1011</text>
+<path d="M590.0 75l5 -15H810l5 15 -5 15H595Z" stroke="#6de2d0" fill="none"/>
+<text x="702.5" y="81" text-anchor="middle">1000</text>
+<path d="M815.0 75l5 -15H1035l5 15 -5 15H820Z" stroke="#6de2d0" fill="none"/>
+<text x="927.5" y="81" text-anchor="middle">1001</text>
+<text x="24" y="135">sel</text>
+<path d="M140.0 129l5 -15H191.25l5 15 -5 15H145Z" stroke="#6de2d0" fill="none"/>
+<text x="168.125" y="135" text-anchor="middle">00</text>
+<path d="M196.25 129l5 -15H247.5l5 15 -5 15H201.25Z" stroke="#6de2d0" fill="none"/>
+<text x="224.375" y="135" text-anchor="middle">01</text>
+<path d="M252.5 129l5 -15H303.75l5 15 -5 15H257.5Z" stroke="#6de2d0" fill="none"/>
+<text x="280.625" y="135" text-anchor="middle">10</text>
+<path d="M308.75 129l5 -15H360l5 15 -5 15H313.75Z" stroke="#6de2d0" fill="none"/>
+<text x="336.875" y="135" text-anchor="middle">11</text>
+<path d="M365.0 129l5 -15H416.25l5 15 -5 15H370Z" stroke="#6de2d0" fill="none"/>
+<text x="393.125" y="135" text-anchor="middle">00</text>
+<path d="M421.25 129l5 -15H472.5l5 15 -5 15H426.25Z" stroke="#6de2d0" fill="none"/>
+<text x="449.375" y="135" text-anchor="middle">01</text>
+<path d="M477.5 129l5 -15H528.75l5 15 -5 15H482.5Z" stroke="#6de2d0" fill="none"/>
+<text x="505.625" y="135" text-anchor="middle">10</text>
+<path d="M533.75 129l5 -15H585l5 15 -5 15H538.75Z" stroke="#6de2d0" fill="none"/>
+<text x="561.875" y="135" text-anchor="middle">11</text>
+<path d="M590.0 129l5 -15H641.25l5 15 -5 15H595Z" stroke="#6de2d0" fill="none"/>
+<text x="618.125" y="135" text-anchor="middle">00</text>
+<path d="M646.25 129l5 -15H697.5l5 15 -5 15H651.25Z" stroke="#6de2d0" fill="none"/>
+<text x="674.375" y="135" text-anchor="middle">01</text>
+<path d="M702.5 129l5 -15H753.75l5 15 -5 15H707.5Z" stroke="#6de2d0" fill="none"/>
+<text x="730.625" y="135" text-anchor="middle">10</text>
+<path d="M758.75 129l5 -15H810l5 15 -5 15H763.75Z" stroke="#6de2d0" fill="none"/>
+<text x="786.875" y="135" text-anchor="middle">11</text>
+<path d="M815.0 129l5 -15H866.25l5 15 -5 15H820Z" stroke="#6de2d0" fill="none"/>
+<text x="843.125" y="135" text-anchor="middle">00</text>
+<path d="M871.25 129l5 -15H922.5l5 15 -5 15H876.25Z" stroke="#6de2d0" fill="none"/>
+<text x="899.375" y="135" text-anchor="middle">01</text>
+<path d="M927.5 129l5 -15H978.75l5 15 -5 15H932.5Z" stroke="#6de2d0" fill="none"/>
+<text x="955.625" y="135" text-anchor="middle">10</text>
+<path d="M983.75 129l5 -15H1035l5 15 -5 15H988.75Z" stroke="#6de2d0" fill="none"/>
+<text x="1011.88" y="135" text-anchor="middle">11</text>
+<text x="24" y="189">y</text>
+<polyline points="140.0,197 196.25,197 196.25,169 252.5,169 252.5,197 308.75,197 308.75,169 477.5,169 477.5,197 533.75,197 533.75,169 590.0,169 590.0,197 702.5,197 702.5,197 758.75,197 758.75,169 815.0,169 815.0,169 871.25,169 871.25,197 927.5,197 927.5,197 983.75,197 983.75,169 1040.0,169" fill="none" stroke="#ffce76" stroke-width="2"/>
+</g>
+</svg>

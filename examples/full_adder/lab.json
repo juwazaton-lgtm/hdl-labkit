@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "full_adder.vcd",
+  "sources": ["full_adder.v", "tb.v"]
+}
