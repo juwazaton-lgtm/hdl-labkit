@@ -1,22 +1,27 @@
 # HDL LabKit
 
-Run a Verilog lab on your computer and find out whether the circuit passed.
-HDL LabKit compiles the design and its self-checking testbench with Icarus
-Verilog. You can read the result in a terminal, use JSON in a script or
-inspect a VCD waveform in an external viewer.
+[![CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml?query=branch%3Amain)
+[![v0.1.0](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
+[![MIT](https://img.shields.io/badge/license-MIT-147d72)](LICENSE)
 
-**v0.1.0** · [中文快速入门](docs/README.zh-CN.md) · [Installation and CLI guide](docs/GUIDE.md) · [MIT license](LICENSE)
+[中文](docs/README.zh-CN.md) · [Teaching guide / 教学指南](docs/TEACHING.md) · [CLI reference](docs/GUIDE.md)
+
+**What happens when a counter rolls over, or two bit patterns overlap?**
+Run a small Verilog circuit on your computer, check the testbench verdict,
+then inspect the exact cycle in a waveform. HDL LabKit uses Icarus Verilog
+and provides terminal output, JSON v1 and optional VCD export.
+
+![Three CLI runs with LABKIT_PASS and selected JSON fields](docs/media/terminal.svg)
 
 ## Quick start
 
-Use Python 3.10+ and install Icarus Verilog separately. Both `iverilog` and
-`vvp` must be on PATH. [Set up a virtual environment](docs/GUIDE.md#platform-setup)
-on Windows, Ubuntu or macOS.
-
-**Have a private candidate ZIP?** Unzip it first. For a release, use the wheel,
-source archive and `SHA256SUMS.txt` from one build. [Verify the files](docs/GUIDE.md#quick-start)
-before installing. The wheel provides the CLI. The source archive contains
-the labs.
+1. [Set up Python 3.10+, a virtual environment and Icarus](docs/GUIDE.md#platform-setup)
+   on Windows, Ubuntu or macOS. Both `iverilog` and `vvp` must be on PATH.
+2. Download the wheel, the **.tar.gz** distribution and `SHA256SUMS.txt` from
+   [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) into one directory.
+   [Verify both hashes](docs/GUIDE.md#quick-start). The wheel installs the CLI.
+   The source distribution contains the labs.
+3. In that directory, with the environment active, run
 
 ```sh
 python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
@@ -26,22 +31,34 @@ hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-From a trusted checkout instead, run `python -m pip install .` at the root,
-then run the last two commands there. Expect two tool paths and
-`LABKIT_PASS`. Exit codes are 0 for a pass, 1 for a compile or simulation
-failure and 2 for a setup, timeout or export error.
+Expect two tool paths and `LABKIT_PASS`. From a trusted checkout, install with
+`python -m pip install .` and run the last two commands from the root.
 
-| Lab | What to check | Try it from the source root |
-| --- | --- | --- |
-| [Half-adder](examples/half_adder/) | Sum and carry for all four input pairs | `hdl-labkit run examples/half_adder/lab.json` |
-| [Counter](examples/counter/README.md) | Synchronous reset and rollover from 3 to 0 | `hdl-labkit run examples/counter/lab.json --json` |
-| [101 detector](examples/fsm/README.md) | Two overlapping matches in 10101 | `hdl-labkit run examples/fsm/lab.json --vcd detector.vcd` |
+## Read the circuit
 
-Run only trusted local HDL. Temporary files and timeouts provide no isolation.
-Export requires a new filename on a filesystem that supports hard links.
-There is no built-in waveform viewer. Try `gtkwave detector.vcd` if GTKWave is installed.
+| Lab | Question |
+| --- | --- |
+| [Half-adder](examples/half_adder/) | When are sum and carry different? |
+| [Two-bit counter](examples/counter/README.md) | What follows 11 on the next rising edge? |
+| [101 detector](examples/fsm/README.md) | Can the last 1 start another match? |
 
-CI exercises Python 3.10 and 3.14 on Windows x64, Ubuntu x64 and macOS arm64.
-See [tested versions and troubleshooting](docs/GUIDE.md#verification-scope),
-[bug reports](CONTRIBUTING.md), [voluntary feedback](docs/FEEDBACK.md) and
-[changes](CHANGELOG.md).
+```sh
+hdl-labkit run examples/counter/lab.json --json
+hdl-labkit run examples/fsm/lab.json --json --vcd detector.vcd
+gtkwave detector.vcd
+```
+
+![FSM waveform with detected high at 35–45, 55–65 and 165–175 ns](docs/media/fsm.svg)
+
+The first two pulses share the middle 1 in 10101. The terminal graphic
+shows the pass marker and selected JSON fields. The plot uses all four
+signals shown over the full VCD interval. [Reproduce both](docs/TEACHING.md#reproduce).
+
+Use trusted local HDL only. Timeouts provide no isolation. VCD export requires
+a new filename and hard links. GTKWave is an optional external viewer.
+Exit codes are 0 for pass, 1 for compilation or simulation failure and 2 for
+setup, timeout or export errors.
+
+CI tests Python 3.10 and 3.14 on Windows x64, Ubuntu x64 and macOS arm64.
+[Report a bug or propose a feature](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new/choose) ·
+[Share feedback](docs/FEEDBACK.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

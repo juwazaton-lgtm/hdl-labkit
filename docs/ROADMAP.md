@@ -22,7 +22,7 @@ Validate before expanding:
 - Three reusable labs are available, the [half-adder](../examples/half_adder/), [synchronous counter](../examples/counter/README.md) and [101 sequence detector](../examples/fsm/README.md).
 - All three examples support [opt-in VCD export](GUIDE.md#export-a-vcd-waveform) for external viewers such as GTKWave.
 - The runner supports [JSON results v1](GUIDE.md#json-results-schema-version-1) via `run --json`. The test suite covers successful runs, compilation and simulation failures, missing tools, and timeouts.
-- [Installation guides](../README.md#quick-start) cover Windows, macOS and Ubuntu. The CI matrix checks clean installs of the same private candidate wheel with real Icarus on Python 3.10 and 3.14. Review the [release checklist](RELEASE.md) before any release decision.
+- [Installation guides](../README.md#quick-start) cover Windows, macOS and Ubuntu. The CI matrix checks clean installs of the same CI-built wheel with real Icarus on Python 3.10 and 3.14. Review the [release checklist](RELEASE.md) before any release decision.
 
 ## Later
 - Evaluate existing waveform viewers for browser use.

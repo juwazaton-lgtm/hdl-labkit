@@ -1,4 +1,4 @@
-"""Audit the two private distribution files and record or verify their digests."""
+"""Audit the two distribution files and record or verify their digests."""
 import argparse
 import hashlib
 import tarfile
@@ -17,6 +17,7 @@ MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py"}
 SOURCES = {
     "pyproject.toml", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
     "MANIFEST.in", "scripts/check_wheel.py", "scripts/check_candidate.py",
+    "docs/TEACHING.md", "docs/media/fsm.svg", "docs/media/terminal.svg",
     "docs/GUIDE.md", "docs/FEEDBACK.md", "docs/README.zh-CN.md", "docs/RELEASE.md", "docs/ROADMAP.md",
     "tests/test_cli.py", "tests/test_runner.py", "tests/test_vcd.py",
     "examples/half_adder/half_adder.v", "examples/counter/counter.v",

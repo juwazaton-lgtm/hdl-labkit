@@ -1,14 +1,11 @@
-# First-run feedback / 首次体验反馈
+# Usage feedback / 使用反馈
 
-For a private pilot, send these answers directly to the owner. Only use
-**Issues → New issue → First run** if you consent to the visibility of the
-report, including any future public access. Please describe only your own test.
-Setup failures are useful too. Omit personal details, local paths, secrets,
-classroom files and unredacted logs.
+[Open an issue](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new/choose) and select **Usage Feedback** only if you want a public report.
+Describe your own experience, including setup failures. Omit names, contact details, credentials, private paths,
+course material and unredacted logs. Use a bug report for a reproducible defect.
 
-试用反馈请直接私下交给项目所有者。仅在同意报告可见范围（包括日后可能公开）时，
-才使用 **Issues → New issue → First run**。请只写亲自试用的结果，
-安装失败也可以反馈。请勿附上个人信息、私人路径、密钥、课程文件或未经脱敏的日志。
+[选择 Usage Feedback](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new/choose) 提交的内容会公开。请仅记录自己的体验，安装失败也可以反馈。
+请去除姓名、联系方式、凭据、私人路径、课程资料和原始日志。可复现的缺陷请用 Bug Report。
 
 1. Which OS, architecture, Python, HDL LabKit and Icarus versions did you use?
    使用了什么系统、架构和工具版本？

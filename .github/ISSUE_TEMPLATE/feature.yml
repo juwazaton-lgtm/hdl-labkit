@@ -1,0 +1,28 @@
+name: Feature Request / 功能建议
+description: Propose an improvement / 建议改进
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public issue. Remove personal information, tokens, paths and private course material.
+        此报告会公开，请删除个人信息、凭据、私人路径和课程材料。
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 需求场景
+      description: What are you trying to learn or teach? What blocks you?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 建议行为
+      description: Describe a workflow and an observable success criterion.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and compatibility / 替代方案与兼容性
+      description: Describe workarounds and any effect on existing commands, JSON or examples.
