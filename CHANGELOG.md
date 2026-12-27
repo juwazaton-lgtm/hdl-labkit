@@ -1,9 +1,6 @@
 # Changelog
 
-## v0.1.0 — Unreleased
-
-Private release candidate for first-run testing. Both distribution files
-use version 0.1.0. The owner has not authorized a tag or public release.
+## [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
 
 ### Added
 
@@ -14,7 +11,7 @@ use version 0.1.0. The owner has not authorized a tag or public release.
 - Windows, macOS and Linux installation guides and clean wheel checks for
   Python 3.10 and 3.14. The wheel declares MIT and includes the license text.
   The source distribution also contains the examples, docs and validation script.
-- A wheel-first walkthrough, a private candidate bundle with SHA-256 checksums
+- A wheel-first walkthrough, release assets with SHA-256 checksums
   and a feedback form for volunteers. The six CI combinations install the same wheel.
 
 ### Fixed

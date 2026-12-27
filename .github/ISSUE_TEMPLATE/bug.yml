@@ -1,14 +1,37 @@
-name: Bug report
-description: Report a reproducible problem with a lab or the CLI
+name: Bug Report / 缺陷报告
+description: Report a reproducible failure / 报告可复现的问题
+title: "[Bug] "
 body:
-  - type: textarea
+  - type: markdown
     attributes:
-      label: Reproduction
-      description: Minimal original example, commands, and environment (OS/Python/Icarus).
+      value: |
+        Public issue. Remove personal information, tokens, paths and private course material.
+        此报告会公开，请删除个人信息、凭据、私人路径和课程材料。
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / 环境
+      description: OS, architecture, Python, Icarus and HDL LabKit versions.
     validations:
       required: true
   - type: textarea
+    id: steps
     attributes:
-      label: Expected and actual behavior
+      label: Steps / 复现步骤
+      description: List exact commands and a minimal original example.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / 预期结果
+      description: What should happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / 实际结果
+      description: Include exit code, JSON phase or a short redacted error if available.
     validations:
       required: true

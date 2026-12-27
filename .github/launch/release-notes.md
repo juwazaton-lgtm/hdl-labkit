@@ -1,8 +1,6 @@
 # HDL LabKit v0.1.0
 
-> Draft for owner review. Confirm the tagged commit and its matching
-> build before publication. Insert the wheel and sdist SHA-256 values from that
-> build here and remove this notice. No release has been published.
+[Published release and checksums](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
 
 ## Run a Verilog lab locally
 

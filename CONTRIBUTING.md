@@ -1,19 +1,44 @@
-# Contributing
+# Contributing to HDL LabKit
 
-For voluntary first-run reports, use the [private feedback form](docs/FEEDBACK.md).
+A useful first contribution can be as small as a corrected setup step.
+[Read the lab guide](docs/TEACHING.md) or [share a first-hand result](docs/FEEDBACK.md).
+All issues, PRs, commits and CI logs are public. Configure your GitHub-provided
+no-reply email before committing. Omit names, private paths, secrets, classroom
+files and unredacted output. Never post sensitive security details publicly.
 
-For reproducible bugs, use [the issue tracker](https://github.com/juwazaton-lgtm/hdl-labkit/issues)
-if you have access. Otherwise report privately to the person who supplied the build.
-Redact local usernames, paths and logs. Never post credentials or sensitive security details.
+## Pick a first task
 
-Include your OS, Python version, simulator version, expected result and actual result. Do not attach private classroom work or personal information.
+These are suggestions. Check [open issues](https://github.com/juwazaton-lgtm/hdl-labkit/issues) and PRs for overlap.
+Comment on an existing issue or open a proposal describing the task, your plan
+and how you will check it. Wait for a maintainer to confirm scope before a large change.
 
-Create a branch, make a focused change, and run:
+- **Documentation** · Explain one setup error you reproduced on your OS. Give a command,
+  expected result and recovery step. Check the English and Chinese wording.
+- **Waveforms** · Add a worked counter timing question. Verify the answer against
+  the unmodified VCD, including the edge when reset takes effect.
+- **Tests** · Find one uncovered invalid manifest case. Add a minimal original
+  fixture and assert the JSON phase and exit code. Show the regression it catches.
+
+## From fork to pull request
+
+1. Fork the repository, clone your fork, then create a branch with
+   `git switch -c docs/counter-question`. [Set up Python and Icarus](docs/GUIDE.md#platform-setup).
+2. At the root of your clone, activate your environment and run
+
 ```sh
 python -m pip install -e .
+hdl-labkit doctor
+hdl-labkit run examples/half_adder/lab.json
 python -m unittest discover -s tests -v
 ```
 
-Install Icarus to run the end-to-end test. If it is unavailable, disclose the skipped test. Prefer an original minimal reproducer and include regression tests. Do not submit proprietary material.
+3. Make one focused change. Keep examples original or document the license and
+   attribution. Run only trusted local HDL. Keep generated dumps and packages
+   out of Git. If packaging changes, follow the [release checks](docs/RELEASE.md).
+4. Repeat the relevant commands, check `git diff --check`, review staged files
+   and push to your fork. Open a PR against main. Link the issue, describe what
+   changed, report your OS and tool versions, failures and skips. Missing Icarus
+   leaves simulation unverified. Ask for help if stuck.
 
-The repository owner must approve a public release before external contributions are accepted. Contributions are under the MIT License.
+Contributions are under the [MIT license](LICENSE). Preserve the CLI, JSON v1
+and exit codes. A maintainer reviews and merges the PR.

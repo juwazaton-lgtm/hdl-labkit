@@ -1,15 +1,23 @@
-# HDL LabKit 中文介绍
+# HDL LabKit
 
-面向高校数字电路、EDA 和 FPGA 入门实验的本地优先工具，通过简单实验清单和自检 testbench，实现可重复的一键编译、运行与结果检查。
+[![CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml?query=branch%3Amain)
+[![v0.1.0](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
+[![MIT](https://img.shields.io/badge/license-MIT-147d72)](../LICENSE)
 
-**v0.1.0** · [English](../README.md) · [MIT 许可证](../LICENSE)
+[English](../README.md) · [教学指南](TEACHING.md) · [命令行参考](GUIDE.md)
+
+二位计数器加到 3 后会怎样？输入 10101，电路能识别几次 101？
+用 Icarus Verilog 在本机运行三个自检实验，先看终端结论，再逐拍核对波形。
+也可用 JSON v1 读取结果，批量检查可信的本地实验。
+
+![三个真实实验的通过标记与 JSON 摘要](media/terminal.svg)
 
 ## 快速入门
 
 需要 Python 3.10 及以上版本，并确保能从 PATH 找到 `iverilog` 和 `vvp`。
 首次安装请先按下方对应系统的步骤准备环境。试用无需 Git、编译 Python 包或注册账号。
 
-1. 私下试用时，先将收到的候选 ZIP 解压到新文件夹。正式发布后，从同一版发布附件获取 wheel、
+1. 从 [v0.1.0 发布页](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) 下载同一版本的 wheel、
    源码压缩包和 `SHA256SUMS.txt`。不要混用不同构建的文件。用 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`
    或 macOS 命令 `shasum -a 256 -c SHA256SUMS.txt`、Linux 命令 `sha256sum -c SHA256SUMS.txt` 检查两个文件，再与提供者的报告或发布说明核对。
 2. 在该文件夹打开已启用虚拟环境的终端。wheel 用于安装命令行工具。
@@ -36,11 +44,15 @@ hdl-labkit run examples/fsm/lab.json --json --vcd first-run.vcd
 
 两份报告都应包含 `"status": "pass"` 和 `"exit_code": 0`。
 最后一条还应在当前目录生成 `first-run.vcd`。已安装 GTKWave 时可运行
-`gtkwave first-run.vcd`。欢迎[私下反馈实际体验](FEEDBACK.md)，安装未完成也可以反馈。
+`gtkwave first-run.vcd`。
+![序列检测器在 35、55 和 165 ns 开始输出三个脉冲](media/fsm.svg)
+
+前两个脉冲对应 10101 中共享中间那一位的两次匹配。上方终端图只列出通过标记和部分 JSON 字段，
+波形图由实际 VCD 绘制。[复现实验](TEACHING.md#reproduce) · [反馈使用体验](FEEDBACK.md) · [参与贡献](../CONTRIBUTING.md)
 
 ## 准备环境
 
-在候选安装包所在目录按系统选择以下一组命令，完成后返回上方快速入门。新环境推荐 Python 3.14。
+在下载文件所在目录按系统选择以下一组命令，完成后返回上方快速入门。新环境推荐 Python 3.14。
 
 ### Windows
 
@@ -51,7 +63,7 @@ hdl-labkit run examples/fsm/lab.json --json --vcd first-run.vcd
 pacman -S --needed mingw-w64-ucrt-x86_64-iverilog
 ```
 
-回到候选安装包所在目录，在 PowerShell 执行以下命令。按实际位置调整 MSYS2 路径，修改仅对当前会话生效。
+回到下载文件所在目录，在 PowerShell 执行以下命令。按实际位置调整 MSYS2 路径，修改仅对当前会话生效。
 
 ```powershell
 py -3.14 -m venv .venv

@@ -8,10 +8,9 @@ Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
 For first-time setup, follow the [platform steps](#platform-setup) first.
 You do not need Git, a build tool or an account on a package index.
 
-1. For a private test, unzip the supplied candidate bundle. For a release,
-   place the three attached assets in a new directory. Keep
+1. Download the three assets from [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) in a new directory. Keep
    the wheel, source archive and `SHA256SUMS.txt` from the same build.
-   Compare both SHA-256 values with the owner's report or release notes. Use
+   Compare both SHA-256 values with the published checksum file. Use
    `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell or
    `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
 2. Open a terminal in that folder with your virtual environment active.
@@ -39,11 +38,11 @@ Both reports should show `"status": "pass"` and `"exit_code": 0`.
 The detector report should also name `first-run.vcd`. Open it with
 `gtkwave first-run.vcd` if installed. See the [counter](../examples/counter/README.md)
 and [101 detector](../examples/fsm/README.md) walkthroughs.
-Please [share your experience privately](FEEDBACK.md), even if setup failed.
+Please [share a redacted experience](FEEDBACK.md), even if setup failed.
 
 ## Platform setup
 
-Use a new virtual environment in the folder containing the candidate files.
+Use a new virtual environment in the folder containing the downloaded files.
 Prefer Python 3.14 for a new installation. Run the commands for your system,
 then return to [Quick start](#quick-start).
 
@@ -56,7 +55,7 @@ UCRT64 terminal install [Icarus](https://packages.msys2.org/packages/mingw-w64-u
 pacman -S --needed mingw-w64-ucrt-x86_64-iverilog
 ```
 
-In PowerShell in the candidate folder, adjust the MSYS2 path if necessary.
+In PowerShell in the downloaded folder, adjust the MSYS2 path if necessary.
 These PATH changes apply only to this session.
 
 ```powershell
