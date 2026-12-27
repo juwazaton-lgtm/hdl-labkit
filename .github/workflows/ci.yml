@@ -1,0 +1,92 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      wheel: ${{ steps.digests.outputs.wheel }}
+      sdist: ${{ steps.digests.outputs.sdist }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Review reachable Git history without printing matches
+        id: history
+        run: python .github/scripts/history_review.py
+      - name: Build and audit the private candidate (${{ steps.history.outputs.summary }})
+        run: |
+          python -m pip install build
+          python -m build
+          python scripts/check_candidate.py
+      - name: Record SHA-256 digests
+        id: digests
+        working-directory: dist
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          echo "wheel=$(sha256sum *.whl | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sdist=$(sha256sum *.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo '### Candidate SHA-256' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hdl-labkit-candidate
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    needs: candidate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Icarus on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install Icarus on macOS
+        if: runner.os == 'macOS'
+        run: brew install icarus-verilog
+      - name: Install Icarus on Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-iverilog
+      - name: Expose UCRT64 executables to native Python
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: cygpath -w /ucrt64/bin >> "$GITHUB_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: hdl-labkit-candidate
+          path: dist
+      - name: Verify wheel ${{ needs.candidate.outputs.wheel }} and sdist ${{ needs.candidate.outputs.sdist }}
+        run: python scripts/check_candidate.py --verify --expected ${{ needs.candidate.outputs.wheel }} ${{ needs.candidate.outputs.sdist }}
+      - name: Verify installed wheel and run real simulations
+        id: verify
+        run: python scripts/check_wheel.py
+      - name: Confirm unchanged artifacts after ${{ steps.verify.outputs.suite }}
+        run: python scripts/check_candidate.py --verify

@@ -1,0 +1,138 @@
+# HDL LabKit 中文介绍
+
+面向高校数字电路、EDA 和 FPGA 入门实验的本地优先工具，通过简单实验清单和自检 testbench，实现可重复的一键编译、运行与结果检查。
+
+**v0.1.0** · [English](../README.md) · [MIT 许可证](../LICENSE)
+
+## 快速入门
+
+需要 Python 3.10 及以上版本，并确保能从 PATH 找到 `iverilog` 和 `vvp`。
+首次安装请先按下方对应系统的步骤准备环境。试用无需 Git、编译 Python 包或注册账号。
+
+1. 私下试用时，先将收到的候选 ZIP 解压到新文件夹。正式发布后，从同一版发布附件获取 wheel、
+   源码压缩包和 `SHA256SUMS.txt`。不要混用不同构建的文件。用 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`
+   或 macOS 命令 `shasum -a 256 -c SHA256SUMS.txt`、Linux 命令 `sha256sum -c SHA256SUMS.txt` 检查两个文件，再与提供者的报告或发布说明核对。
+2. 在该文件夹打开已启用虚拟环境的终端。wheel 用于安装命令行工具。
+   三个实验位于源码包解压后的 `hdl_labkit-0.1.0/examples/`，需要另外解压。
+
+```sh
+python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
+python -m pip show hdl-labkit
+hdl-labkit doctor
+tar -xf hdl_labkit-0.1.0.tar.gz
+cd hdl_labkit-0.1.0
+hdl-labkit run examples/half_adder/lab.json
+```
+
+如果已取得可信仓库源码，可直接在根目录运行 `python -m pip install .`，再在同一目录执行 `hdl-labkit doctor` 和 `hdl-labkit run examples/half_adder/lab.json`。
+
+先确认版本为 `0.1.0`，再检查两个仿真工具的路径。半加器通过时会单独输出一行
+`LABKIT_PASS`。保持在当前目录，继续运行计数器和序列检测器。
+
+```sh
+hdl-labkit run examples/counter/lab.json --json
+hdl-labkit run examples/fsm/lab.json --json --vcd first-run.vcd
+```
+
+两份报告都应包含 `"status": "pass"` 和 `"exit_code": 0`。
+最后一条还应在当前目录生成 `first-run.vcd`。已安装 GTKWave 时可运行
+`gtkwave first-run.vcd`。欢迎[私下反馈实际体验](FEEDBACK.md)，安装未完成也可以反馈。
+
+## 准备环境
+
+在候选安装包所在目录按系统选择以下一组命令，完成后返回上方快速入门。新环境推荐 Python 3.14。
+
+### Windows
+
+安装 64 位 Python 和 [MSYS2](https://www.msys2.org/)。在 MSYS2 UCRT64 终端安装
+[Icarus](https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-iverilog)。
+
+```sh
+pacman -S --needed mingw-w64-ucrt-x86_64-iverilog
+```
+
+回到候选安装包所在目录，在 PowerShell 执行以下命令。按实际位置调整 MSYS2 路径，修改仅对当前会话生效。
+
+```powershell
+py -3.14 -m venv .venv
+$env:Path = "$PWD\.venv\Scripts;C:\msys64\ucrt64\bin;$env:Path"
+```
+
+### Linux（Ubuntu）
+
+```sh
+sudo apt-get update
+sudo apt-get install -y python3 python3-venv iverilog
+python3 -m venv .venv
+. .venv/bin/activate
+```
+
+### macOS（Apple 芯片）
+
+在原生终端中使用 [Homebrew](https://formulae.brew.sh/formula/icarus-verilog)。
+
+```sh
+brew install python@3.14 icarus-verilog
+python3.14 -m venv .venv
+. .venv/bin/activate
+```
+
+### 验证范围
+
+| 环境 | Python | Icarus Verilog |
+| --- | --- | --- |
+| Ubuntu 26.04 x86-64 | 3.10、3.14 | 12.0 |
+| macOS 26 arm64 | 3.10、3.14 | 13.0 |
+| Windows Server 2025 x64 | 3.10、3.14 | 13.0 UCRT64 |
+| Windows 11 x64 | 3.13 | 13.0 MINGW64 |
+
+具体结果和跳过原因见对应提交的 CI 记录。其他系统版本和架构尚未验证。
+
+[两位同步计数器实验](../examples/counter/README.md)检查同步复位、逐拍加 1 和从 3 回到 0。
+[101 序列检测器](../examples/fsm/README.md)检查同步复位、重叠匹配、失配和输出脉冲。
+默认文本模式成功时输出 `LABKIT_PASS`。加上 `--json` 后，标准输出只包含一行 JSON。
+[版本 1 的字段说明](GUIDE.md#json-results-schema-version-1)列出了每个字段的含义。
+
+自动化程序应读取 `status` 和 `exit_code`。通过为 `pass`（0），编译或仿真失败为 `fail`（1），
+清单、环境、执行、导出错误或超时为 `error`（2）。`phase` 表示最后执行的阶段，
+`message` 是运行器的诊断信息，`stdout` 和 `stderr` 保存已完成阶段的工具输出。
+
+## 导出和查看 VCD 波形
+
+三个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。工具不含内置波形查看器。
+
+```sh
+hdl-labkit run examples/fsm/lab.json --vcd detector.vcd --json
+gtkwave detector.vcd
+```
+
+自建实验时，在 `lab.json` 中声明 `"vcd": "traces/signals.vcd"`。
+这个相对路径从仿真临时目录起算。使用正斜杠分隔子目录，不允许绝对路径、空路径段、
+`.`、`..` 或保留名称。运行器会建立所需子目录，向 vvp 传入 `+labkit_vcd`，只读取指定文件。
+在测试平台中用 `$test$plusargs("labkit_vcd")` 控制 `$dumpfile` 和 `$dumpvars`，
+并让 `$dumpfile` 与清单路径一致。参见[示例代码](GUIDE.md#export-a-vcd-waveform)。
+
+`--vcd` 指定的目标相对路径从当前工作目录起算，也可用本机绝对路径。
+请选择已存在的可信目录，路径中不要使用 `..` 或符号链接。
+只有仿真通过后才会检查波形文件及其头部。运行器先在目标目录暂存副本，再通过硬链接创建目标文件，
+不会覆盖已有文件。目标文件系统必须支持硬链接。仿真失败或超时会清理临时文件。
+
+JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，`phase` 仍为 `simulate`。
+请求导出时，清单缺少声明或声明无效返回 `manifest` 阶段错误。
+波形缺失、目标已存在或写入失败返回 `export` 阶段错误。两类错误退出码均为 2。
+
+## 常见问题
+
+- `doctor` 应列出两个工具的路径。返回 2 时，在同一终端运行 `iverilog -V` 和 `vvp -V`。
+  Windows 可运行 `Get-Command python, hdl-labkit, iverilog, vvp` 确认没有混用多个安装目录。
+  保留模拟器同目录中的 DLL。
+- 找不到 `hdl-labkit` 时，重新进入虚拟环境。找不到清单时，在源码根目录运行或提供清单的绝对路径。
+- 导出失败时，检查文件是否已存在以及本地文件系统是否支持硬链接。避开目录联接和其他 Windows 重解析点。
+  支持 macOS 标准的 `/tmp`、`/var` 系统别名。
+- 开发者可按[发布清单](RELEASE.md)构建后运行 `python scripts/check_wheel.py` 复现 CI 检查。脚本在源码目录之外新建环境并离线安装 wheel，
+  检查元数据、许可证、三个实验和完整测试套件。缺少 Icarus 会导致验证失败。
+  Windows 账户权限不足时允许跳过符号链接创建测试，目录联接测试仍须通过。
+
+遇到可复现的问题，可按[缺陷报告指南](../CONTRIBUTING.md)提供已脱敏的信息。参见 [v0.1.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
+
+只运行可信的本地代码；超时和临时目录不等于安全沙箱。禁止将原型直接部署成陌生人代码提交服务。

@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "fsm.vcd",
+  "sources": ["sequence_detector.v", "tb.v"]
+}

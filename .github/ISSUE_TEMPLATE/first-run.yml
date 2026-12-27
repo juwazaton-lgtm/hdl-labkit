@@ -1,0 +1,49 @@
+name: First run / 首次体验
+description: Share what happened when you tried HDL LabKit / 记录你的实际试用经历
+title: "[First run] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues may become public. Send private pilot feedback directly to the owner.
+        此处内容可能公开。私下试用反馈请直接交给项目所有者。
+        Please report your own experience, even if setup stopped early.
+        Omit names, private paths, credentials and classroom material.
+        只记录亲自试用的情况，安装未完成也可以反馈。请勿提交姓名、私人路径、凭据或课程资料。
+  - type: input
+    id: environment
+    attributes:
+      label: OS and versions / 系统与版本
+      description: OS and architecture, Python, HDL LabKit and Icarus versions if known / 系统、架构及已知的工具版本
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: Installation time / 安装耗时
+      description: Approximate minutes from starting setup to first pass or where you stopped / 从开始安装到首次通过或中断的大致分钟数
+    validations:
+      required: true
+  - type: checkboxes
+    id: labs
+    attributes:
+      label: Labs attempted / 尝试的实验
+      options:
+        - label: Half-adder / 半加器
+        - label: Counter / 计数器
+        - label: 101 detector / 序列检测器
+        - label: Stopped during setup / 安装时中断
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened? / 实际结果
+      description: Which guide and command did you use? Describe the result or a redacted error. / 使用了哪份指南和哪条命令？请说明结果或已脱敏的报错。
+    validations:
+      required: true
+  - type: textarea
+    id: confusing
+    attributes:
+      label: Confusing steps / 容易困惑的步骤
+      description: Where did you hesitate? What would have helped? / 哪一步让你犹豫？你希望增加什么说明？

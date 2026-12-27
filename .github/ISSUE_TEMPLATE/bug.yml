@@ -1,0 +1,14 @@
+name: Bug report
+description: Report a reproducible problem with a lab or the CLI
+body:
+  - type: textarea
+    attributes:
+      label: Reproduction
+      description: Minimal original example, commands, and environment (OS/Python/Icarus).
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

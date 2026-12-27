@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "half_adder.vcd",
+  "sources": ["half_adder.v", "tb.v"]
+}
