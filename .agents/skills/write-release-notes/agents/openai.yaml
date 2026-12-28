@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Release Notes"
+  short_description: "Draft bilingual release notes from verified changes"
+  default_prompt: "Use $write-release-notes to draft bilingual release notes from verified changes."
