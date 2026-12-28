@@ -9,11 +9,10 @@ machines without Tk or a display.
 
 ![English light theme showing a successful PWM run and the Icarus log](gui/light.png)
 
-## Install this checkout
+## Install and launch
 
-Use a checkout containing `src/hdl_labkit/gui.py`. The published v0.1.0 wheel
-predates the desktop available in the v0.2.0 candidate. From the
-repository root, [prepare a fresh virtual environment and install Icarus](GUIDE.md#platform-setup).
+Follow the [v0.2.0 quick start](GUIDE.md#quick-start) to install the wheel and unpack the examples.
+The v0.1.0 wheel predates the desktop.
 Use Python 3.10+ and a graphical desktop. Verify Tk first.
 
 ```sh
@@ -23,10 +22,9 @@ python -m tkinter
 Close the test window. On Windows enable Tcl/Tk in the Python installer if
 needed. For Ubuntu's system Python install `python3-tk`. With Homebrew install
 the matching Tk package, for example `python-tk@3.14` for Python 3.14.
-Install the local checkout into the active environment.
+From the unpacked `hdl_labkit-0.2.0` directory, start the installed GUI.
 
 ```sh
-python -m pip install .
 python -m hdl_labkit.gui
 ```
 

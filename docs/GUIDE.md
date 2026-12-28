@@ -8,9 +8,11 @@ Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
 For first-time setup, follow the [platform steps](#platform-setup) first.
 You do not need Git, a build tool or an account on a package index.
 
-1. Unzip the v0.2.0 candidate in a fresh directory. Keep
-   the wheel, source archive and `SHA256SUMS.txt` from the same build.
-   Compare both SHA-256 values with the matching checksum file and the build summary. Use
+1. Save the three [v0.2.0 release assets](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) in one empty folder.
+   Choose `hdl_labkit-0.2.0-py3-none-any.whl`, `hdl_labkit-0.2.0.tar.gz` and `SHA256SUMS.txt`.
+   GitHub's automatic source snapshots have different hashes.
+   Compare both files with the checksum list and [release notes](RELEASE-0.2.0.md).
+   Stop if either differs. In the download folder use
    `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell or
    `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
 2. Open a terminal in that folder with your virtual environment active.
@@ -97,9 +99,8 @@ follow the [release checklist](RELEASE.md).
 
 ### Optional desktop
 
-From a checkout containing the [desktop guide](GUI.md), install with
-`python -m pip install .` and launch `python -m hdl_labkit.gui` with Tkinter
-and a graphical display. The v0.1.0 release predates this feature.
+After the quick start, run `python -m hdl_labkit.gui` from the unpacked
+source directory with Tkinter and a graphical display. See the [desktop guide](GUI.md). The v0.1.0 release predates this feature.
 
 ### Troubleshooting
 
