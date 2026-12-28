@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
+    inputs:
+      experimental_macos:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -52,12 +57,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.10", "3.14"]
-        include:
-          - os: macos-latest
-            python: "3.14"
-    # Only the additional macOS leg is experimental.
+        # Push and pull_request always use the four required combinations.
+        os: ${{ fromJSON(inputs.experimental_macos && '["macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+        python: ${{ fromJSON(inputs.experimental_macos && '["3.14"]' || '["3.10","3.14"]') }}
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20

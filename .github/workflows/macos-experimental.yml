@@ -1,0 +1,16 @@
+name: macOS experimental
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+# A hosted runner allocation failure can cancel a job before continue-on-error
+# takes effect. Keep this run separate from CI and reuse the same verification.
+jobs:
+  macos:
+    name: macOS experimental
+    uses: ./.github/workflows/ci.yml
+    with:
+      experimental_macos: true
