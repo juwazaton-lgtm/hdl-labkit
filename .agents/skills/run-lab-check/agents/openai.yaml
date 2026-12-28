@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run Lab Check"
+  short_description: "Verify a trusted lab with Icarus, JSON and VCD"
+  default_prompt: "Use $run-lab-check to verify a trusted lab with Icarus, JSON and VCD."
