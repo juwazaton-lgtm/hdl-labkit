@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 304" role="img">
+<title>HDL LabKit • Icarus Verilog</title>
+<rect width="100%" height="100%" rx="16" fill="#101b30"/>
+<g font-family="Consolas, monospace" font-size="20" fill="#e8f0ff">
+<text x="26" y="42">$ hdl-labkit run examples/half_adder/lab.json --json</text>
+<text x="26" y="76" font-size="17" fill="#64efd4">LABKIT_PASS   {&quot;status&quot;: &quot;pass&quot;, &quot;exit_code&quot;: 0, &quot;phase&quot;: &quot;simulate&quot;}</text>
+<text x="26" y="136">$ hdl-labkit run examples/counter/lab.json --json</text>
+<text x="26" y="170" font-size="17" fill="#64efd4">LABKIT_PASS   {&quot;status&quot;: &quot;pass&quot;, &quot;exit_code&quot;: 0, &quot;phase&quot;: &quot;simulate&quot;}</text>
+<text x="26" y="230">$ hdl-labkit run examples/fsm/lab.json --json --vcd detector.vcd</text>
+<text x="26" y="264" font-size="17" fill="#64efd4">LABKIT_PASS   {&quot;status&quot;: &quot;pass&quot;, &quot;exit_code&quot;: 0, &quot;phase&quot;: &quot;simulate&quot;, &quot;vcd&quot;: &quot;detector.vcd&quot;}</text>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "shift_register.vcd",
+  "sources": ["shift_register.v", "tb.v"]
+}

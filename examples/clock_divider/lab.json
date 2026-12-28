@@ -1,0 +1,5 @@
+{
+  "top": "tb",
+  "vcd": "clock_divider.vcd",
+  "sources": ["clock_divider.v", "tb.v"]
+}

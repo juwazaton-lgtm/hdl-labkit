@@ -1,32 +1,48 @@
-# HDL LabKit 中文介绍
+# HDL LabKit
 
-面向高校数字电路、EDA 和 FPGA 入门实验的本地优先工具，通过简单实验清单和自检 testbench，实现可重复的一键编译、运行与结果检查。
+[![CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml?query=branch%3Amain)
+[![Latest release](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/latest)
+[![MIT](https://img.shields.io/badge/license-MIT-147d72)](../LICENSE)
 
-**v0.1.0** · [English](../README.md) · [MIT 许可证](../LICENSE)
+[English](../README.md) · [教学指南](TEACHING.md) · [命令行参考](GUIDE.md)
+
+二位计数器加到 3 后会怎样？输入 10101，电路能识别几次 101？
+用 Icarus Verilog 在本机运行八个自检实验，先看终端结论，再逐拍核对波形。
+也可用 JSON v1 读取结果，批量检查可信的本地实验。
+
+![三个真实实验的通过标记与 JSON 摘要](media/terminal.svg)
+
+**v0.2.0 候选版，尚未发布**。徽章对应 main 和最新公开版本。
+[八个实验](../examples/README.md) · [试用指南](TRIAL.md) · [发布说明草案](RELEASE-0.2.0.md)
+
+在解压后的源码根目录执行 `python -m hdl_labkit.gui`，可用[桌面界面](GUI.zh-CN.md)运行全部实验。
+不安装 Tk 也可以使用 CLI。
+
+![八个实验和移位寄存器的真实 JSON 报告](gui/dark.png)
 
 ## 快速入门
 
 需要 Python 3.10 及以上版本，并确保能从 PATH 找到 `iverilog` 和 `vvp`。
 首次安装请先按下方对应系统的步骤准备环境。试用无需 Git、编译 Python 包或注册账号。
 
-1. 私下试用时，先将收到的候选 ZIP 解压到新文件夹。正式发布后，从同一版发布附件获取 wheel、
+1. 将 v0.2.0 候选压缩包解压到新目录，保留同一构建的 wheel、
    源码压缩包和 `SHA256SUMS.txt`。不要混用不同构建的文件。用 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`
    或 macOS 命令 `shasum -a 256 -c SHA256SUMS.txt`、Linux 命令 `sha256sum -c SHA256SUMS.txt` 检查两个文件，再与提供者的报告或发布说明核对。
 2. 在该文件夹打开已启用虚拟环境的终端。wheel 用于安装命令行工具。
-   三个实验位于源码包解压后的 `hdl_labkit-0.1.0/examples/`，需要另外解压。
+   八个实验位于源码包解压后的 `hdl_labkit-0.2.0/examples/`，需要另外解压。
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
 python -m pip show hdl-labkit
 hdl-labkit doctor
-tar -xf hdl_labkit-0.1.0.tar.gz
-cd hdl_labkit-0.1.0
+tar -xf hdl_labkit-0.2.0.tar.gz
+cd hdl_labkit-0.2.0
 hdl-labkit run examples/half_adder/lab.json
 ```
 
 如果已取得可信仓库源码，可直接在根目录运行 `python -m pip install .`，再在同一目录执行 `hdl-labkit doctor` 和 `hdl-labkit run examples/half_adder/lab.json`。
 
-先确认版本为 `0.1.0`，再检查两个仿真工具的路径。半加器通过时会单独输出一行
+先确认版本为 `0.2.0`，再检查两个仿真工具的路径。半加器通过时会单独输出一行
 `LABKIT_PASS`。保持在当前目录，继续运行计数器和序列检测器。
 
 ```sh
@@ -36,11 +52,15 @@ hdl-labkit run examples/fsm/lab.json --json --vcd first-run.vcd
 
 两份报告都应包含 `"status": "pass"` 和 `"exit_code": 0`。
 最后一条还应在当前目录生成 `first-run.vcd`。已安装 GTKWave 时可运行
-`gtkwave first-run.vcd`。欢迎[私下反馈实际体验](FEEDBACK.md)，安装未完成也可以反馈。
+`gtkwave first-run.vcd`。
+![序列检测器在 35、55 和 165 ns 开始输出三个脉冲](media/fsm.svg)
+
+前两个脉冲对应 10101 中共享中间那一位的两次匹配。上方终端图只列出通过标记和部分 JSON 字段，
+波形图由实际 VCD 绘制。[复现实验](TEACHING.md#reproduce) · [反馈使用体验](FEEDBACK.md) · [参与贡献](../CONTRIBUTING.md)
 
 ## 准备环境
 
-在候选安装包所在目录按系统选择以下一组命令，完成后返回上方快速入门。新环境推荐 Python 3.14。
+在下载文件所在目录按系统选择以下一组命令，完成后返回上方快速入门。新环境推荐 Python 3.14。
 
 ### Windows
 
@@ -51,7 +71,7 @@ hdl-labkit run examples/fsm/lab.json --json --vcd first-run.vcd
 pacman -S --needed mingw-w64-ucrt-x86_64-iverilog
 ```
 
-回到候选安装包所在目录，在 PowerShell 执行以下命令。按实际位置调整 MSYS2 路径，修改仅对当前会话生效。
+回到下载文件所在目录，在 PowerShell 执行以下命令。按实际位置调整 MSYS2 路径，修改仅对当前会话生效。
 
 ```powershell
 py -3.14 -m venv .venv
@@ -82,7 +102,7 @@ python3.14 -m venv .venv
 | 环境 | Python | Icarus Verilog |
 | --- | --- | --- |
 | Ubuntu 26.04 x86-64 | 3.10、3.14 | 12.0 |
-| macOS 26 arm64 | 3.10、3.14 | 13.0 |
+| macOS arm64（实验性） | 3.10、3.14 | 以实际运行结果为准 |
 | Windows Server 2025 x64 | 3.10、3.14 | 13.0 UCRT64 |
 | Windows 11 x64 | 3.13 | 13.0 MINGW64 |
 
@@ -99,7 +119,9 @@ python3.14 -m venv .venv
 
 ## 导出和查看 VCD 波形
 
-三个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。工具不含内置波形查看器。
+[八个实验的教学目录](../examples/README.md)包含五个在 v0.1.0 发布后新增的实验。
+请在当前仓库源码根目录运行，历史发行包仍含三个实验。
+八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。工具不含内置波形查看器。
 
 ```sh
 hdl-labkit run examples/fsm/lab.json --vcd detector.vcd --json
@@ -121,6 +143,12 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
 请求导出时，清单缺少声明或声明无效返回 `manifest` 阶段错误。
 波形缺失、目标已存在或写入失败返回 `export` 阶段错误。两类错误退出码均为 2。
 
+## 可选桌面界面
+
+使用包含 [GUI 使用指南](GUI.zh-CN.md) 的源码，在根目录执行
+`python -m pip install .`，然后运行 `python -m hdl_labkit.gui`。
+需要 Tkinter 和图形桌面。原版 v0.1.0 发行包不包含此功能。
+
 ## 常见问题
 
 - `doctor` 应列出两个工具的路径。返回 2 时，在同一终端运行 `iverilog -V` 和 `vvp -V`。
@@ -130,9 +158,9 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
 - 导出失败时，检查文件是否已存在以及本地文件系统是否支持硬链接。避开目录联接和其他 Windows 重解析点。
   支持 macOS 标准的 `/tmp`、`/var` 系统别名。
 - 开发者可按[发布清单](RELEASE.md)构建后运行 `python scripts/check_wheel.py` 复现 CI 检查。脚本在源码目录之外新建环境并离线安装 wheel，
-  检查元数据、许可证、三个实验和完整测试套件。缺少 Icarus 会导致验证失败。
+  检查元数据、许可证、当前源码中的全部实验和完整测试套件。缺少 Icarus 会导致验证失败。
   Windows 账户权限不足时允许跳过符号链接创建测试，目录联接测试仍须通过。
 
-遇到可复现的问题，可按[缺陷报告指南](../CONTRIBUTING.md)提供已脱敏的信息。参见 [v0.1.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
+遇到可复现的问题，可按[缺陷报告指南](../CONTRIBUTING.md)提供已脱敏的信息。参见 [v0.2.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
 
 只运行可信的本地代码；超时和临时目录不等于安全沙箱。禁止将原型直接部署成陌生人代码提交服务。

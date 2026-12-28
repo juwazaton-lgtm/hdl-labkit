@@ -1,12 +1,11 @@
-name: First run / 首次体验
+name: Usage Feedback / 使用反馈
 description: Share what happened when you tried HDL LabKit / 记录你的实际试用经历
-title: "[First run] "
+title: "[Feedback] "
 body:
   - type: markdown
     attributes:
       value: |
-        Issues may become public. Send private pilot feedback directly to the owner.
-        此处内容可能公开。私下试用反馈请直接交给项目所有者。
+        Reports here are public. 此处的报告会公开。
         Please report your own experience, even if setup stopped early.
         Omit names, private paths, credentials and classroom material.
         只记录亲自试用的情况，安装未完成也可以反馈。请勿提交姓名、私人路径、凭据或课程资料。

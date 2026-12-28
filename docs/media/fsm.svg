@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" role="img">
+<title>101 detector • 0–180 ns</title>
+<rect width="100%" height="100%" rx="16" fill="#101b30"/>
+<g font-family="Consolas, monospace" font-size="20" fill="#e8f0ff">
+<path d="M139 56V301" stroke="#34445b"/>
+<text x="139" y="38" text-anchor="middle" font-size="16">0</text>
+<path d="M182.5 56V301" stroke="#34445b"/>
+<path d="M226 56V301" stroke="#34445b"/>
+<text x="226" y="38" text-anchor="middle" font-size="16">20</text>
+<path d="M269.5 56V301" stroke="#34445b"/>
+<path d="M313 56V301" stroke="#34445b"/>
+<text x="313" y="38" text-anchor="middle" font-size="16">40</text>
+<path d="M356.5 56V301" stroke="#34445b"/>
+<path d="M400 56V301" stroke="#34445b"/>
+<text x="400" y="38" text-anchor="middle" font-size="16">60</text>
+<path d="M443.5 56V301" stroke="#34445b"/>
+<path d="M487 56V301" stroke="#34445b"/>
+<text x="487" y="38" text-anchor="middle" font-size="16">80</text>
+<path d="M530.5 56V301" stroke="#34445b"/>
+<path d="M574 56V301" stroke="#34445b"/>
+<text x="574" y="38" text-anchor="middle" font-size="16">100</text>
+<path d="M617.5 56V301" stroke="#34445b"/>
+<path d="M661 56V301" stroke="#34445b"/>
+<text x="661" y="38" text-anchor="middle" font-size="16">120</text>
+<path d="M704.5 56V301" stroke="#34445b"/>
+<path d="M748 56V301" stroke="#34445b"/>
+<text x="748" y="38" text-anchor="middle" font-size="16">140</text>
+<path d="M791.5 56V301" stroke="#34445b"/>
+<path d="M835 56V301" stroke="#34445b"/>
+<text x="835" y="38" text-anchor="middle" font-size="16">160</text>
+<path d="M878.5 56V301" stroke="#34445b"/>
+<path d="M922 56V301" stroke="#34445b"/>
+<text x="922" y="38" text-anchor="middle" font-size="16">180</text>
+<text x="24" y="38" fill="#93b1d8">ns</text>
+<text x="24" y="98">clk</text>
+<polyline points="139,106 160.75,106 160.75,78 182.5,78 182.5,106 204.25,106 204.25,78 226,78 226,106 247.75,106 247.75,78 269.5,78 269.5,106 291.25,106 291.25,78 313,78 313,106 334.75,106 334.75,78 356.5,78 356.5,106 378.25,106 378.25,78 400,78 400,106 421.75,106 421.75,78 443.5,78 443.5,106 465.25,106 465.25,78 487,78 487,106 508.75,106 508.75,78 530.5,78 530.5,106 552.25,106 552.25,78 574,78 574,106 595.75,106 595.75,78 617.5,78 617.5,106 639.25,106 639.25,78 661,78 661,106 682.75,106 682.75,78 704.5,78 704.5,106 726.25,106 726.25,78 748,78 748,106 769.75,106 769.75,78 791.5,78 791.5,106 813.25,106 813.25,78 835,78 835,106 856.75,106 856.75,78 878.5,78 878.5,106 900.25,106 900.25,78 922,78 922,106 922,106" fill="none" stroke="#64efd4" stroke-width="2.5"/>
+<text x="24" y="158">reset</text>
+<polyline points="139,138 182.5,138 182.5,166 400,166 400,138 443.5,138 443.5,166 530.5,166 530.5,138 574,138 574,166 922,166" fill="none" stroke="#64efd4" stroke-width="2.5"/>
+<text x="24" y="218">bit_in</text>
+<polyline points="139,198 226,198 226,226 269.5,226 269.5,198 313,198 313,226 356.5,226 356.5,198 400,198 400,226 443.5,226 443.5,198 487,198 487,226 530.5,226 530.5,198 617.5,198 617.5,226 704.5,226 704.5,198 791.5,198 791.5,226 835,226 835,198 878.5,198 878.5,226 922,226" fill="none" stroke="#64efd4" stroke-width="2.5"/>
+<text x="24" y="278">detected</text>
+<text x="139" y="268" fill="#ffc064">x</text>
+<polyline points="139,272 160.75,272 160.75,286 291.25,286 291.25,258 334.75,258 334.75,286 378.25,286 378.25,258 421.75,258 421.75,286 856.75,286 856.75,258 900.25,258 900.25,286 922,286" fill="none" stroke="#ffcf70" stroke-width="2.5"/>
+</g>
+</svg>

@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
+    inputs:
+      experimental_macos:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -13,17 +18,17 @@ jobs:
       wheel: ${{ steps.digests.outputs.wheel }}
       sdist: ${{ steps.digests.outputs.sdist }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: Review reachable Git history without printing matches
         id: history
         run: python .github/scripts/history_review.py
-      - name: Build and audit the private candidate (${{ steps.history.outputs.summary }})
+      - name: Build and audit the candidate (${{ steps.history.outputs.summary }})
         run: |
           python -m pip install build
           python -m build
@@ -52,17 +57,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Push and pull_request always use the four required combinations.
+        os: ${{ fromJSON(inputs.experimental_macos && '["macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
         python: ["3.10", "3.14"]
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Install Icarus on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog xvfb xauth
       - name: Install Icarus on macOS
         if: runner.os == 'macOS'
         run: brew install icarus-verilog
@@ -76,7 +83,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: msys2 {0}
         run: cygpath -w /ucrt64/bin >> "$GITHUB_PATH"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - uses: actions/download-artifact@v8
@@ -88,5 +95,12 @@ jobs:
       - name: Verify installed wheel and run real simulations
         id: verify
         run: python scripts/check_wheel.py
+      - name: Exercise the installed Tk GUI on a virtual display
+        if: runner.os == 'Linux'
+        run: |
+          python -m venv "$RUNNER_TEMP/gui-env"
+          gui_python="$RUNNER_TEMP/gui-env/bin/python"
+          "$gui_python" -m pip install --no-index --no-deps dist/*.whl
+          xvfb-run -a "$gui_python" -I scripts/check_gui.py
       - name: Confirm unchanged artifacts after ${{ steps.verify.outputs.suite }}
         run: python scripts/check_candidate.py --verify

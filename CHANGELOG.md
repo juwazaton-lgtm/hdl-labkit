@@ -1,9 +1,14 @@
 # Changelog
 
-## v0.1.0 — Unreleased
+## v0.2.0 — Unreleased candidate
 
-Private release candidate for first-run testing. Both distribution files
-use version 0.1.0. The owner has not authorized a tag or public release.
+- Add an optional bilingual Tk desktop with asynchronous execution, discovery, tool checks, JSON and waveform viewing through external GTKWave.
+- Add the full adder, mux4, shift register, clock divider and PWM labs with self-checks, real traces, exercises and bilingual lessons.
+- Add community templates, contribution guidance, reproducible demos and isolated experimental macOS CI.
+- Keep CLI syntax, JSON v1, exit codes and trusted-local execution requirements unchanged.
+- [Candidate notes](docs/RELEASE-0.2.0.md) · [Trial guide](docs/TRIAL.md)
+
+## [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
 
 ### Added
 
@@ -14,7 +19,7 @@ use version 0.1.0. The owner has not authorized a tag or public release.
 - Windows, macOS and Linux installation guides and clean wheel checks for
   Python 3.10 and 3.14. The wheel declares MIT and includes the license text.
   The source distribution also contains the examples, docs and validation script.
-- A wheel-first walkthrough, a private candidate bundle with SHA-256 checksums
+- A wheel-first walkthrough, release assets with SHA-256 checksums
   and a feedback form for volunteers. The six CI combinations install the same wheel.
 
 ### Fixed
