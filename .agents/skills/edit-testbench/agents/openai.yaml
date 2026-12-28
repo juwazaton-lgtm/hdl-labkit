@@ -1,0 +1,4 @@
+interface:
+  display_name: "Edit Testbench"
+  short_description: "Add self-checks for an HDL LabKit testbench"
+  default_prompt: "Use $edit-testbench to add self-checks for an HDL LabKit testbench."

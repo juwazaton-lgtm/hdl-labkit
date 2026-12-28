@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Release Candidate"
+  short_description: "Audit an exact HDL LabKit candidate build"
+  default_prompt: "Use $verify-release-candidate to audit an exact HDL LabKit candidate build."

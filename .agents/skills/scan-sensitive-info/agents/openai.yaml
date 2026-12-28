@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scan Sensitive Info"
+  short_description: "Audit repository privacy without exposing matches"
+  default_prompt: "Use $scan-sensitive-info to audit repository privacy without exposing matches."

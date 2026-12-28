@@ -1,0 +1,4 @@
+interface:
+  display_name: "Run GUI Check"
+  short_description: "Exercise the installed Tk GUI with trusted labs"
+  default_prompt: "Use $run-gui-check to exercise the installed Tk GUI with trusted labs."
