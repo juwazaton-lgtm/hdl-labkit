@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scaffold Lab"
+  short_description: "Create a new original HDL LabKit lab structure"
+  default_prompt: "Use $scaffold-lab to create a new original HDL LabKit lab structure."
