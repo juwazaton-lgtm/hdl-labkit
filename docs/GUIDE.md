@@ -96,6 +96,12 @@ Check the CI run for the exact revision and any test skips. Other OS versions
 and architectures are unverified. To build from source or repeat the checks,
 follow the [release checklist](RELEASE.md).
 
+### Optional desktop
+
+From a checkout containing the [desktop guide](GUI.md), install with
+`python -m pip install .` and launch `python -m hdl_labkit.gui` with Tkinter
+and a graphical display. The original release predates this feature.
+
 ### Troubleshooting
 
 - If `doctor` exits with 2, check `iverilog -V` and `vvp -V` in the same shell.

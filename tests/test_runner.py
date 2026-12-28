@@ -13,9 +13,11 @@ COUNTER = EXAMPLE.parent / "counter"
 
 class RunnerTests(unittest.TestCase):
     def invoke(self, *args, env=None):
+        # The isolated wheel test ignores PYTHONUTF8, but its CLI child may inherit it.
+        child_env = dict(os.environ if env is None else env, PYTHONIOENCODING="utf-8")
         return subprocess.run(
             [sys.executable, "-m", "hdl_labkit", *args],
-            capture_output=True, text=True, timeout=20, env=env,
+            capture_output=True, encoding="utf-8", timeout=20, env=child_env,
         )
 
     def assert_failure(self, result, code, diagnostic):
