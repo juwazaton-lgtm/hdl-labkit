@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Self Review"
+  short_description: "Review a branch against its intended PR base"
+  default_prompt: "Use $pr-self-review to review a branch against its intended PR base."
