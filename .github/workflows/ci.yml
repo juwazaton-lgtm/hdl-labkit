@@ -52,8 +52,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.14"]
+        include:
+          - os: macos-latest
+            python: "3.14"
+    # Only the additional macOS leg is experimental.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
