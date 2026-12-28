@@ -1,0 +1,67 @@
+name: Publish verified v0.2.0 to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload the verified GitHub v0.2.0 files to production PyPI
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: pypi-hdl-labkit
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'juwazaton-lgtm/hdl-labkit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public release assets against the original CI digests
+        shell: python
+        run: |
+          from hashlib import sha256
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          # Tag e565edb, release build 52230181744. Never rebuild in this job.
+          base = "https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/"
+          expected = {
+              "hdl_labkit-0.2.0-py3-none-any.whl": "2df16e538d1409ae3491c933d80f2d6d8ef54b6c9cf9e3c07ffa5083cadcc965",
+              "hdl_labkit-0.2.0.tar.gz": "b6172e03523a1329418dc8c069bbdac0ff75c27a47817095b433f4343ddaaa7b",
+          }
+          out = Path("dist")
+          out.mkdir()
+          for name, digest in expected.items():
+              with urlopen(base + name, timeout=30) as response:
+                  data = response.read(2_000_001)
+              if len(data) > 2_000_000 or sha256(data).hexdigest() != digest:
+                  raise SystemExit(f"Release digest mismatch: {name}")
+              (out / name).write_bytes(data)
+              print(digest, name)
+      - name: Store only the two checked distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: verified-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: verify
+    if: inputs.publish && github.repository == 'juwazaton-lgtm/hdl-labkit' && github.ref == 'refs/heads/main'
+    environment: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: verified-distributions
+          path: dist/
+      - name: Publish with PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
