@@ -5,11 +5,11 @@
 桌面版用 Tkinter 选择本地实验，后台调用当前 Python 环境中的 CLI，
 读取 JSON v1 报告。没有 Tkinter 或图形桌面时仍可独立使用命令行。
 
-![中文深色界面显示计数器仿真通过及实际 JSON v1 报告](gui/dark.png)
+![中文深色界面显示移位寄存器仿真通过及实际 JSON v1 报告](gui/dark.png)
 
 ## 安装与启动
 
-使用包含 `src/hdl_labkit/gui.py` 的本分支源码。版本号仍为 v0.1.0，
+使用包含 `src/hdl_labkit/gui.py` 的本分支源码。当前候选版本为 v0.2.0，
 历史发行包不含 GUI。按照[环境准备](README.zh-CN.md#准备环境)配置 Python 3.10+、
 虚拟环境和 Icarus Verilog。用图形桌面打开终端，验证 Tk。
 
@@ -28,6 +28,8 @@ python -m hdl_labkit.gui
 
 也可运行 `hdl-labkit-gui`。首次打开后点击右上角的 **中文**，再点击 **深色模式**。
 wheel 只安装程序，请单独保留含有实验的源码目录。
+
+应自动显示[八个实验](../examples/README.md)。截图展示的是移位寄存器。
 
 ## 以计数器为例
 

@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from check_wheel import LABS, NEW_LABS, ROOT, check_metadata, require
 
 DIST = ROOT / "dist"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 NAME = f"hdl_labkit-{VERSION}"
 WHEEL = DIST / f"{NAME}-py3-none-any.whl"
 SDIST = DIST / f"{NAME}.tar.gz"
@@ -17,7 +17,7 @@ MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py", "desktop.py", "gui.
 SCREENSHOTS = {"docs/gui/light.png", "docs/gui/dark.png"}
 SOURCES = {
     "docs/GUI.md", "docs/GUI.zh-CN.md", "scripts/check_gui.py", "tests/test_gui.py",
-    *SCREENSHOTS,
+    *SCREENSHOTS, "docs/TRIAL.md", "docs/RELEASE-0.2.0.md",
     "pyproject.toml", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
     "MANIFEST.in", "scripts/check_wheel.py", "scripts/check_candidate.py",
     "docs/TEACHING.md", "docs/media/fsm.svg", "docs/media/terminal.svg",

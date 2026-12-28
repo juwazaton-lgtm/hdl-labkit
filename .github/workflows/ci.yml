@@ -59,7 +59,7 @@ jobs:
       matrix:
         # Push and pull_request always use the four required combinations.
         os: ${{ fromJSON(inputs.experimental_macos && '["macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
-        python: ${{ fromJSON(inputs.experimental_macos && '["3.14"]' || '["3.10","3.14"]') }}
+        python: ["3.10", "3.14"]
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20

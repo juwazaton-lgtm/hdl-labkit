@@ -1,7 +1,7 @@
 # HDL LabKit
 
 [![CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml?query=branch%3Amain)
-[![v0.1.0](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
+[![Latest release](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/latest)
 [![MIT](https://img.shields.io/badge/license-MIT-147d72)](LICENSE)
 
 [中文](docs/README.zh-CN.md) · [Teaching guide / 教学指南](docs/TEACHING.md) · [CLI reference](docs/GUIDE.md)
@@ -13,20 +13,26 @@ and provides terminal output, JSON v1 and optional VCD export.
 
 ![Three CLI runs with LABKIT_PASS and selected JSON fields](docs/media/terminal.svg)
 
+**v0.2.0 candidate** · [Eight labs](examples/README.md) · [Trial guide](docs/TRIAL.md) · [Release draft](docs/RELEASE-0.2.0.md)
+
+The badges track main and the latest published version. This candidate is unpublished.
+Run `python -m hdl_labkit.gui` from the unpacked source root for the
+[optional Tk desktop](docs/GUI.md), or keep using the CLI without Tk.
+
+![Eight labs and a successful PWM simulation](docs/gui/light.png)
+
 ## Quick start
 
 1. [Set up Python 3.10+, a virtual environment and Icarus](docs/GUIDE.md#platform-setup)
    on Windows, Ubuntu or macOS. Both `iverilog` and `vvp` must be on PATH.
-2. Download the wheel, the **.tar.gz** distribution and `SHA256SUMS.txt` from
-   [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) into one directory.
-   [Verify both hashes](docs/GUIDE.md#quick-start). The wheel installs the CLI.
-   The source distribution contains the labs.
+2. Unzip the v0.2.0 candidate bundle into a new directory. Keep its wheel,
+   source archive and `SHA256SUMS.txt` together. [Verify both hashes](docs/GUIDE.md#quick-start).
 3. In that directory, with the environment active, run
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
-tar -xf hdl_labkit-0.1.0.tar.gz
-cd hdl_labkit-0.1.0
+python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+tar -xf hdl_labkit-0.2.0.tar.gz
+cd hdl_labkit-0.2.0
 hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
@@ -59,6 +65,6 @@ a new filename and hard links. GTKWave is an optional external viewer.
 Exit codes are 0 for pass, 1 for compilation or simulation failure and 2 for
 setup, timeout or export errors.
 
-CI tests Python 3.10 and 3.14 on Windows x64, Ubuntu x64 and macOS arm64.
+CI tests Python 3.10 and 3.14 on Windows x64 and Ubuntu x64 with a separate experimental macOS arm64 workflow.
 [Report a bug or propose a feature](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new/choose) ·
 [Share feedback](docs/FEEDBACK.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

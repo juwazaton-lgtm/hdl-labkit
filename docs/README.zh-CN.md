@@ -1,40 +1,48 @@
 # HDL LabKit
 
 [![CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml?query=branch%3Amain)
-[![v0.1.0](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
+[![Latest release](https://img.shields.io/github/v/release/juwazaton-lgtm/hdl-labkit)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/latest)
 [![MIT](https://img.shields.io/badge/license-MIT-147d72)](../LICENSE)
 
 [English](../README.md) · [教学指南](TEACHING.md) · [命令行参考](GUIDE.md)
 
 二位计数器加到 3 后会怎样？输入 10101，电路能识别几次 101？
-用 Icarus Verilog 在本机运行三个自检实验，先看终端结论，再逐拍核对波形。
+用 Icarus Verilog 在本机运行八个自检实验，先看终端结论，再逐拍核对波形。
 也可用 JSON v1 读取结果，批量检查可信的本地实验。
 
 ![三个真实实验的通过标记与 JSON 摘要](media/terminal.svg)
+
+**v0.2.0 候选版，尚未发布**。徽章对应 main 和最新公开版本。
+[八个实验](../examples/README.md) · [试用指南](TRIAL.md) · [发布说明草案](RELEASE-0.2.0.md)
+
+在解压后的源码根目录执行 `python -m hdl_labkit.gui`，可用[桌面界面](GUI.zh-CN.md)运行全部实验。
+不安装 Tk 也可以使用 CLI。
+
+![八个实验和移位寄存器的真实 JSON 报告](gui/dark.png)
 
 ## 快速入门
 
 需要 Python 3.10 及以上版本，并确保能从 PATH 找到 `iverilog` 和 `vvp`。
 首次安装请先按下方对应系统的步骤准备环境。试用无需 Git、编译 Python 包或注册账号。
 
-1. 从 [v0.1.0 发布页](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) 下载同一版本的 wheel、
+1. 将 v0.2.0 候选压缩包解压到新目录，保留同一构建的 wheel、
    源码压缩包和 `SHA256SUMS.txt`。不要混用不同构建的文件。用 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`
    或 macOS 命令 `shasum -a 256 -c SHA256SUMS.txt`、Linux 命令 `sha256sum -c SHA256SUMS.txt` 检查两个文件，再与提供者的报告或发布说明核对。
 2. 在该文件夹打开已启用虚拟环境的终端。wheel 用于安装命令行工具。
-   三个实验位于源码包解压后的 `hdl_labkit-0.1.0/examples/`，需要另外解压。
+   八个实验位于源码包解压后的 `hdl_labkit-0.2.0/examples/`，需要另外解压。
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
 python -m pip show hdl-labkit
 hdl-labkit doctor
-tar -xf hdl_labkit-0.1.0.tar.gz
-cd hdl_labkit-0.1.0
+tar -xf hdl_labkit-0.2.0.tar.gz
+cd hdl_labkit-0.2.0
 hdl-labkit run examples/half_adder/lab.json
 ```
 
 如果已取得可信仓库源码，可直接在根目录运行 `python -m pip install .`，再在同一目录执行 `hdl-labkit doctor` 和 `hdl-labkit run examples/half_adder/lab.json`。
 
-先确认版本为 `0.1.0`，再检查两个仿真工具的路径。半加器通过时会单独输出一行
+先确认版本为 `0.2.0`，再检查两个仿真工具的路径。半加器通过时会单独输出一行
 `LABKIT_PASS`。保持在当前目录，继续运行计数器和序列检测器。
 
 ```sh
@@ -94,7 +102,7 @@ python3.14 -m venv .venv
 | 环境 | Python | Icarus Verilog |
 | --- | --- | --- |
 | Ubuntu 26.04 x86-64 | 3.10、3.14 | 12.0 |
-| macOS 26 arm64 | 3.10、3.14 | 13.0 |
+| macOS arm64（实验性） | 3.10、3.14 | 以实际运行结果为准 |
 | Windows Server 2025 x64 | 3.10、3.14 | 13.0 UCRT64 |
 | Windows 11 x64 | 3.13 | 13.0 MINGW64 |
 
@@ -153,6 +161,6 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
   检查元数据、许可证、当前源码中的全部实验和完整测试套件。缺少 Icarus 会导致验证失败。
   Windows 账户权限不足时允许跳过符号链接创建测试，目录联接测试仍须通过。
 
-遇到可复现的问题，可按[缺陷报告指南](../CONTRIBUTING.md)提供已脱敏的信息。参见 [v0.1.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
+遇到可复现的问题，可按[缺陷报告指南](../CONTRIBUTING.md)提供已脱敏的信息。参见 [v0.2.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
 
 只运行可信的本地代码；超时和临时目录不等于安全沙箱。禁止将原型直接部署成陌生人代码提交服务。

@@ -7,12 +7,12 @@ desktop invokes the same Python interpreter's `hdl_labkit run --json` command.
 It runs the CLI in a worker thread, without a shell. The CLI still works on
 machines without Tk or a display.
 
-![English light theme showing a successful FSM run and the Icarus log](gui/light.png)
+![English light theme showing a successful PWM run and the Icarus log](gui/light.png)
 
 ## Install this checkout
 
 Use a checkout containing `src/hdl_labkit/gui.py`. The published v0.1.0 wheel
-predates the desktop even though the version number is unchanged. From the
+predates the desktop available in the v0.2.0 candidate. From the
 repository root, [prepare a fresh virtual environment and install Icarus](GUIDE.md#platform-setup).
 Use Python 3.10+ and a graphical desktop. Verify Tk first.
 
@@ -43,7 +43,7 @@ directory available separately. The wheel installs the app, not the examples.
    for files named `lab.json`. **Rescan** after adding a lab. Hidden dot entries,
    symbolic links, Windows junctions and unreadable subfolders are skipped.
    **Open lab.json** (Ctrl+O) selects a single manifest. Scanning does not run HDL.
-3. Choose `fsm`. Read the manifest, HDL and testbench first. Only confirm trust
+3. Expect [eight labs](../examples/README.md). The screenshot shows PWM. Choose `fsm`. Read the manifest, HDL and testbench first. Only confirm trust
    for your own or reviewed local sources. A timeout and temporary directory
    provide no sandbox. Changing labs or rescanning clears the confirmation.
 4. Optionally select **Export VCD** and choose a new file such as `detector.vcd`.

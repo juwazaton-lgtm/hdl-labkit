@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0 — Unreleased candidate
+
+- Add an optional bilingual Tk desktop with asynchronous execution, discovery, tool checks, JSON and waveform viewing through external GTKWave.
+- Add the full adder, mux4, shift register, clock divider and PWM labs with self-checks, real traces, exercises and bilingual lessons.
+- Add community templates, contribution guidance, reproducible demos and isolated experimental macOS CI.
+- Keep CLI syntax, JSON v1, exit codes and trusted-local execution requirements unchanged.
+- [Candidate notes](docs/RELEASE-0.2.0.md) · [Trial guide](docs/TRIAL.md)
+
 ## [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
 
 ### Added

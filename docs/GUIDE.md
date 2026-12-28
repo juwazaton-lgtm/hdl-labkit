@@ -1,6 +1,6 @@
 # Installation and CLI guide
 
-[HDL LabKit v0.1.0](../README.md) · [中文快速入门](README.zh-CN.md)
+[HDL LabKit v0.2.0](../README.md) · [中文快速入门](README.zh-CN.md)
 
 ## Quick start
 
@@ -8,25 +8,25 @@ Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
 For first-time setup, follow the [platform steps](#platform-setup) first.
 You do not need Git, a build tool or an account on a package index.
 
-1. Download the three assets from [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) in a new directory. Keep
+1. Unzip the v0.2.0 candidate in a fresh directory. Keep
    the wheel, source archive and `SHA256SUMS.txt` from the same build.
-   Compare both SHA-256 values with the published checksum file. Use
+   Compare both SHA-256 values with the matching checksum file and the build summary. Use
    `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell or
    `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
 2. Open a terminal in that folder with your virtual environment active.
-   Install the wheel for the CLI. Unpack the source archive for the three
-   labs under `hdl_labkit-0.1.0/examples/`. The wheel alone has no lab files.
+   Install the wheel for the CLI. Unpack the source archive for the eight
+   labs under `hdl_labkit-0.2.0/examples/`. The wheel alone has no lab files.
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.1.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
 python -m pip show hdl-labkit
 hdl-labkit doctor
-tar -xf hdl_labkit-0.1.0.tar.gz
-cd hdl_labkit-0.1.0
+tar -xf hdl_labkit-0.2.0.tar.gz
+cd hdl_labkit-0.2.0
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-Expect version `0.1.0`, both tool paths and a line containing `LABKIT_PASS`.
+Expect version `0.2.0`, both tool paths and a line containing `LABKIT_PASS`.
 Stay in this directory to try a JSON report and export a waveform to a new file.
 
 ```sh
@@ -87,7 +87,7 @@ python3.14 -m venv .venv
 | Environment | Python | Icarus Verilog |
 | --- | --- | --- |
 | Ubuntu 26.04 x86-64 | 3.10, 3.14 | 12.0 |
-| macOS 26 arm64 | 3.10, 3.14 | 13.0 |
+| macOS arm64 (experimental) | 3.10, 3.14 | verify per run |
 | Windows Server 2025 x64 | 3.10, 3.14 | 13.0 UCRT64 |
 | Windows 11 x64 | 3.13 | 13.0 MINGW64 |
 
@@ -99,7 +99,7 @@ follow the [release checklist](RELEASE.md).
 
 From a checkout containing the [desktop guide](GUI.md), install with
 `python -m pip install .` and launch `python -m hdl_labkit.gui` with Tkinter
-and a graphical display. The original release predates this feature.
+and a graphical display. The v0.1.0 release predates this feature.
 
 ### Troubleshooting
 
