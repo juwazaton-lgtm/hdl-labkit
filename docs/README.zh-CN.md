@@ -12,8 +12,9 @@
 
 ![三个真实实验的通过标记与 JSON 摘要](media/terminal.svg)
 
-**v0.2.0 候选版，尚未发布**。徽章对应 main 和最新公开版本。
-[八个实验](../examples/README.md) · [试用指南](TRIAL.md) · [发布说明草案](RELEASE-0.2.0.md)
+**[下载 v0.2.0 正式版](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0)** · 2026-12-28
+
+[八个实验](../examples/README.md) · [试用指南](TRIAL.md) · [发布说明](RELEASE-0.2.0.md)
 
 在解压后的源码根目录执行 `python -m hdl_labkit.gui`，可用[桌面界面](GUI.zh-CN.md)运行全部实验。
 不安装 Tk 也可以使用 CLI。
@@ -25,9 +26,13 @@
 需要 Python 3.10 及以上版本，并确保能从 PATH 找到 `iverilog` 和 `vvp`。
 首次安装请先按下方对应系统的步骤准备环境。试用无需 Git、编译 Python 包或注册账号。
 
-1. 将 v0.2.0 候选压缩包解压到新目录，保留同一构建的 wheel、
-   源码压缩包和 `SHA256SUMS.txt`。不要混用不同构建的文件。用 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`
-   或 macOS 命令 `shasum -a 256 -c SHA256SUMS.txt`、Linux 命令 `sha256sum -c SHA256SUMS.txt` 检查两个文件，再与提供者的报告或发布说明核对。
+1. 在同一个空文件夹中保存 [wheel 安装包](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0-py3-none-any.whl)、
+   [实验源码包](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0.tar.gz) 和
+   [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/SHA256SUMS.txt)。这三个文件均在 GitHub Release 的 Assets 中。
+   请选用文件名以 `hdl_labkit-` 开头的两个包，GitHub 自动生成的 Source code 压缩包不在校验清单中。
+   在该目录运行 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` 并逐项比对，
+   macOS 使用 `shasum -a 256 -c SHA256SUMS.txt`，Linux 使用 `sha256sum -c SHA256SUMS.txt`。
+   两个摘要均须与[发布说明](RELEASE-0.2.0.md)一致。若不一致，请停止安装。
 2. 在该文件夹打开已启用虚拟环境的终端。wheel 用于安装命令行工具。
    八个实验位于源码包解压后的 `hdl_labkit-0.2.0/examples/`，需要另外解压。
 

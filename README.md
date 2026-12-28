@@ -13,9 +13,9 @@ and provides terminal output, JSON v1 and optional VCD export.
 
 ![Three CLI runs with LABKIT_PASS and selected JSON fields](docs/media/terminal.svg)
 
-**v0.2.0 candidate** · [Eight labs](examples/README.md) · [Trial guide](docs/TRIAL.md) · [Release draft](docs/RELEASE-0.2.0.md)
+**[Download v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0)** · [Eight labs](examples/README.md) · [Trial guide](docs/TRIAL.md) · [Release notes](docs/RELEASE-0.2.0.md)
 
-The badges track main and the latest published version. This candidate is unpublished.
+The wheel installs the command line and desktop. The source archive contains the eight labs.
 Run `python -m hdl_labkit.gui` from the unpacked source root for the
 [optional Tk desktop](docs/GUI.md), or keep using the CLI without Tk.
 
@@ -25,19 +25,22 @@ Run `python -m hdl_labkit.gui` from the unpacked source root for the
 
 1. [Set up Python 3.10+, a virtual environment and Icarus](docs/GUIDE.md#platform-setup)
    on Windows, Ubuntu or macOS. Both `iverilog` and `vvp` must be on PATH.
-2. Unzip the v0.2.0 candidate bundle into a new directory. Keep its wheel,
-   source archive and `SHA256SUMS.txt` together. [Verify both hashes](docs/GUIDE.md#quick-start).
+2. Download the [wheel](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0-py3-none-any.whl),
+   [source distribution](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0.tar.gz)
+   and [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/SHA256SUMS.txt) into one empty folder.
+   [Verify both hashes](docs/GUIDE.md#quick-start) before installation.
 3. In that directory, with the environment active, run
 
 ```sh
 python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
 tar -xf hdl_labkit-0.2.0.tar.gz
 cd hdl_labkit-0.2.0
+python -m pip show hdl-labkit
 hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-Expect two tool paths and `LABKIT_PASS`. From a trusted checkout, install with
+Expect version `0.2.0`, two tool paths and `LABKIT_PASS`. From a trusted checkout, install with
 `python -m pip install .` and run the last two commands from the root.
 
 ## Read the circuit
