@@ -135,6 +135,12 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
 请求导出时，清单缺少声明或声明无效返回 `manifest` 阶段错误。
 波形缺失、目标已存在或写入失败返回 `export` 阶段错误。两类错误退出码均为 2。
 
+## 可选桌面界面
+
+使用包含 [GUI 使用指南](GUI.zh-CN.md) 的源码，在根目录执行
+`python -m pip install .`，然后运行 `python -m hdl_labkit.gui`。
+需要 Tkinter 和图形桌面。原版 v0.1.0 发行包不包含此功能。
+
 ## 常见问题
 
 - `doctor` 应列出两个工具的路径。返回 2 时，在同一终端运行 `iverilog -V` 和 `vvp -V`。

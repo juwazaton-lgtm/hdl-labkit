@@ -13,8 +13,11 @@ VERSION = "0.1.0"
 NAME = f"hdl_labkit-{VERSION}"
 WHEEL = DIST / f"{NAME}-py3-none-any.whl"
 SDIST = DIST / f"{NAME}.tar.gz"
-MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py"}
+MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py", "desktop.py", "gui.py"}
+SCREENSHOTS = {"docs/gui/light.png", "docs/gui/dark.png"}
 SOURCES = {
+    "docs/GUI.md", "docs/GUI.zh-CN.md", "scripts/check_gui.py", "tests/test_gui.py",
+    *SCREENSHOTS,
     "pyproject.toml", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
     "MANIFEST.in", "scripts/check_wheel.py", "scripts/check_candidate.py",
     "docs/TEACHING.md", "docs/media/fsm.svg", "docs/media/terminal.svg",
@@ -35,6 +38,10 @@ def check_files(files, expected, generated):
     require(files.keys() == expected.keys() | generated,
             f"Unexpected or missing package files: {files.keys() ^ (expected.keys() | generated)}")
     for path, data in files.items():
+        if path in SCREENSHOTS:
+            require(data.startswith(b"\x89PNG\r\n\x1a\n") and data == (ROOT / path).read_bytes(),
+                    f"Unexpected GUI screenshot: {path}")
+            continue
         text = data.decode("utf-8").replace("\r\n", "\n")
         require("\0" not in text, f"Binary content in {path}")
         if path in expected:

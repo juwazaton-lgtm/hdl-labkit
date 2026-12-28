@@ -62,7 +62,7 @@ jobs:
           persist-credentials: false
       - name: Install Icarus on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog xvfb xauth
       - name: Install Icarus on macOS
         if: runner.os == 'macOS'
         run: brew install icarus-verilog
@@ -88,5 +88,12 @@ jobs:
       - name: Verify installed wheel and run real simulations
         id: verify
         run: python scripts/check_wheel.py
+      - name: Exercise the installed Tk GUI on a virtual display
+        if: runner.os == 'Linux'
+        run: |
+          python -m venv "$RUNNER_TEMP/gui-env"
+          gui_python="$RUNNER_TEMP/gui-env/bin/python"
+          "$gui_python" -m pip install --no-index --no-deps dist/*.whl
+          xvfb-run -a "$gui_python" -I scripts/check_gui.py
       - name: Confirm unchanged artifacts after ${{ steps.verify.outputs.suite }}
         run: python scripts/check_candidate.py --verify

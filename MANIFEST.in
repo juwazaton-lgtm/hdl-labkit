@@ -1,3 +1,5 @@
+include scripts/check_gui.py
+include docs/gui/light.png docs/gui/dark.png
 include CHANGELOG.md CONTRIBUTING.md
 recursive-include docs *.md
 recursive-include examples *.v *.json *.md *.svg
