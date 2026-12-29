@@ -6,65 +6,95 @@
 
 [中文](docs/README.zh-CN.md) · [Teaching guide / 教学指南](docs/TEACHING.md) · [CLI reference](docs/GUIDE.md)
 
-**What happens when a counter rolls over, or two bit patterns overlap?**
-Run a small Verilog circuit on your computer, check the testbench verdict,
-then inspect the exact cycle in a waveform. HDL LabKit uses Icarus Verilog
-and provides terminal output, JSON v1 and optional VCD export.
+**Run your first Verilog circuit on your own computer.** HDL LabKit pairs eight original
+digital circuits with self-checking testbenches. It uses Icarus Verilog to simulate
+each design and shows exactly when the output changes.
 
-![Three CLI runs with LABKIT_PASS and selected JSON fields](docs/media/terminal.svg)
+Students can check a truth table before trying an FPGA board. Instructors can use
+the [lessons](docs/TEACHING.md) in class or collect JSON v1 results from trusted labs.
+Choose the terminal or the bilingual Tk desktop. No board, cloud account or API key is required.
 
-**v0.2.0 candidate** · [Eight labs](examples/README.md) · [Trial guide](docs/TRIAL.md) · [Release draft](docs/RELEASE-0.2.0.md)
+**[Download v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0)** · [Release notes](docs/RELEASE-0.2.0.md) · [Troubleshooting](docs/GUIDE.md#troubleshooting)
 
-The badges track main and the latest published version. This candidate is unpublished.
-Run `python -m hdl_labkit.gui` from the unpacked source root for the
-[optional Tk desktop](docs/GUI.md), or keep using the CLI without Tk.
-
-![Eight labs and a successful PWM simulation](docs/gui/light.png)
+Windows and Ubuntu passed CI with Python 3.10 and 3.14. **macOS is unverified for v0.2.0.**
+Run only trusted HDL. A timeout does not isolate a simulation.
 
 ## Quick start
 
-1. [Set up Python 3.10+, a virtual environment and Icarus](docs/GUIDE.md#platform-setup)
-   on Windows, Ubuntu or macOS. Both `iverilog` and `vvp` must be on PATH.
-2. Unzip the v0.2.0 candidate bundle into a new directory. Keep its wheel,
-   source archive and `SHA256SUMS.txt` together. [Verify both hashes](docs/GUIDE.md#quick-start).
-3. In that directory, with the environment active, run
+### Prepare once
+
+Save the [wheel](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0-py3-none-any.whl),
+[lab archive](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0.tar.gz)
+and [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/SHA256SUMS.txt) in one empty folder.
+[Check both SHA-256 hashes](docs/GUIDE.md#quick-start) before installing.
+Follow the [Windows](docs/GUIDE.md#windows-powershell) or [Ubuntu](docs/GUIDE.md#ubuntu)
+steps to prepare Python 3.10+, a virtual environment and Icarus in that folder.
+
+### Five minutes to a first waveform
+
+**1. Install and run.** In the same terminal, install the CLI and GUI from the wheel.
+Extract the archive for the examples.
 
 ```sh
 python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+python -m pip show hdl-labkit
 tar -xf hdl_labkit-0.2.0.tar.gz
 cd hdl_labkit-0.2.0
 hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-Expect two tool paths and `LABKIT_PASS`. From a trusted checkout, install with
-`python -m pip install .` and run the last two commands from the root.
+Check for version `0.2.0` and paths to both `iverilog` and `vvp`.
+A line reading **`LABKIT_PASS`** means the half-adder passed all four input pairs.
 
-## Read the circuit
-
-| Lab | Question |
-| --- | --- |
-| [Half-adder](examples/half_adder/) | When are sum and carry different? |
-| [Two-bit counter](examples/counter/README.md) | What follows 11 on the next rising edge? |
-| [101 detector](examples/fsm/README.md) | Can the last 1 start another match? |
+**2. Inspect the result.** From the unpacked folder, choose a fresh filename on a local filesystem that supports hard links.
 
 ```sh
-hdl-labkit run examples/counter/lab.json --json
-hdl-labkit run examples/fsm/lab.json --json --vcd detector.vcd
-gtkwave detector.vcd
+hdl-labkit run examples/half_adder/lab.json --json --vcd half-adder.vcd
 ```
 
-![FSM waveform with detected high at 35–45, 55–65 and 165–175 ns](docs/media/fsm.svg)
+Look for `"status": "pass"`, `"exit_code": 0` and a `vcd` path.
+With optional GTKWave, run `gtkwave half-adder.vcd`, expand `tb` and add
+`a`, `b`, `sum` and `carry`. At 3 ns both inputs are high. The sum falls to zero and carry rises to one.
+[Check the truth table](docs/TEACHING.md).
 
-The first two pulses share the middle 1 in 10101. The terminal graphic
-shows the pass marker and selected JSON fields. The plot uses all four
-signals shown over the full VCD interval. [Reproduce both](docs/TEACHING.md#reproduce).
+**3. Try the desktop.** With Tk and a graphical display, run
 
-Use trusted local HDL only. Timeouts provide no isolation. VCD export requires
-a new filename and hard links. GTKWave is an optional external viewer.
-Exit codes are 0 for pass, 1 for compilation or simulation failure and 2 for
-setup, timeout or export errors.
+```sh
+python -m hdl_labkit.gui
+```
 
-CI tests Python 3.10 and 3.14 on Windows x64 and Ubuntu x64 with a separate experimental macOS arm64 workflow.
-[Report a bug or propose a feature](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new/choose) ·
-[Share feedback](docs/FEEDBACK.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+The [GUI](docs/GUI.md) scans `examples/`. Choose `half_adder`, review its files, confirm trust
+and click **Run simulation**. Expect **PASS**. Without Tk you can continue using the CLI.
+
+![The desktop shows eight labs and a passing PWM simulation](docs/gui/light.png)
+
+## Eight original labs
+
+| Lab | Folder under `examples/` | Predict before running |
+| --- | --- | --- |
+| [Half-adder](examples/half_adder/half_adder.v) | `half_adder` | Why does 1 + 1 set carry? |
+| [Full adder](examples/full_adder/README.md) | `full_adder` | How does carry-in change the sum? |
+| [4-to-1 multiplexer](examples/mux4/README.md) | `mux4` | Which input reaches the output? |
+| [Two-bit counter](examples/counter/README.md) | `counter` | What follows binary 11? |
+| [Shift register](examples/shift_register/README.md) | `shift_register` | What happens when enable is low? |
+| [Clock divider](examples/clock_divider/README.md) | `clock_divider` | What changes with an odd divisor? |
+| [PWM generator](examples/pwm/README.md) | `pwm` | When does a new duty setting take effect? |
+| [101 detector](examples/fsm/README.md) | `fsm` | Can two matches share one bit? |
+
+Try the [lab catalog](examples/README.md) in order. For a timing challenge, run
+`hdl-labkit run examples/fsm/lab.json --json --vcd detector.vcd`.
+The first two matches of `101` in `10101` share one input bit.
+
+![FSM detected pulses at 35–45, 55–65 and 165–175 ns](docs/media/fsm.svg)
+
+![CLI results from the half-adder, counter and sequence detector](docs/media/terminal.svg)
+
+[Reproduce the figures](docs/TEACHING.md#reproduce) · [CLI and exit codes](docs/GUIDE.md#build-a-lab) · [Changelog](CHANGELOG.md)
+
+## Get help or contribute
+
+[Bug report](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml) · [Feature request](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=feature.yml) · [Usage feedback](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=first-run.yml)
+
+A short description in English or Chinese is enough to start. Omit personal paths, secrets and private coursework.
+See the [first contribution guide](CONTRIBUTING.md).

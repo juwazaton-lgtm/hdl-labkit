@@ -5,15 +5,22 @@
 ## Quick start
 
 Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
-For first-time setup, follow the [platform steps](#platform-setup) first.
+For the complete walkthrough see [Five minutes to a first waveform](../README.md#five-minutes-to-a-first-waveform).
 You do not need Git, a build tool or an account on a package index.
 
-1. Unzip the v0.2.0 candidate in a fresh directory. Keep
-   the wheel, source archive and `SHA256SUMS.txt` from the same build.
-   Compare both SHA-256 values with the matching checksum file and the build summary. Use
-   `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell or
-   `shasum -a 256 -c SHA256SUMS.txt` on macOS or `sha256sum -c SHA256SUMS.txt` on Linux.
-2. Open a terminal in that folder with your virtual environment active.
+1. Save the three [v0.2.0 release assets](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) in one empty folder.
+   Choose `hdl_labkit-0.2.0-py3-none-any.whl`, `hdl_labkit-0.2.0.tar.gz` and `SHA256SUMS.txt`.
+   GitHub's automatic source snapshots have different hashes.
+   Compare both files with the checksum list and [release notes](RELEASE-0.2.0.md).
+   Stop if either differs. In the download folder, use the command for your system.
+
+   | System | Command | Expected result |
+   | --- | --- | --- |
+   | Windows PowerShell | `Get-FileHash *.whl,*.tar.gz \| Format-List Hash,Path` | Match both hashes to the corresponding lines in `SHA256SUMS.txt`, ignoring letter case. |
+   | Ubuntu | `sha256sum -c SHA256SUMS.txt` | Both files report `OK`. |
+   | macOS (unverified) | `shasum -a 256 -c SHA256SUMS.txt` | Both files report `OK`. |
+
+2. Follow the [platform steps](#platform-setup) in that folder. Keep the virtual environment active.
    Install the wheel for the CLI. Unpack the source archive for the eight
    labs under `hdl_labkit-0.2.0/examples/`. The wheel alone has no lab files.
 
@@ -44,7 +51,7 @@ Please [share a redacted experience](FEEDBACK.md), even if setup failed.
 
 Use a new virtual environment in the folder containing the downloaded files.
 Prefer Python 3.14 for a new installation. Run the commands for your system,
-then return to [Quick start](#quick-start).
+check `python --version` (3.10+) in the active environment, then return to step 2 of [Quick start](#quick-start).
 
 ### Windows (PowerShell)
 
@@ -56,25 +63,28 @@ pacman -S --needed mingw-w64-ucrt-x86_64-iverilog
 ```
 
 In PowerShell in the downloaded folder, adjust the MSYS2 path if necessary.
-These PATH changes apply only to this session.
+These PATH changes apply only to this session. Replace `-3.14` with your installed Python version (3.10 or newer).
 
 ```powershell
 py -3.14 -m venv .venv
 $env:Path = "$PWD\.venv\Scripts;C:\msys64\ucrt64\bin;$env:Path"
 ```
 
-### Linux (Ubuntu)
+### Ubuntu
+
+For the optional desktop, include `python3-tk` in the install command. The CLI works without it.
 
 ```sh
 sudo apt-get update
 sudo apt-get install -y python3 python3-venv iverilog
+python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
 ```
 
 ### macOS (Apple silicon)
 
-Use [Homebrew](https://formulae.brew.sh/formula/icarus-verilog) from a native terminal.
+**macOS is unverified for v0.2.0.** These instructions are provisional. Use [Homebrew](https://formulae.brew.sh/formula/icarus-verilog) from a native terminal.
 
 ```sh
 brew install python@3.14 icarus-verilog
@@ -87,7 +97,7 @@ python3.14 -m venv .venv
 | Environment | Python | Icarus Verilog |
 | --- | --- | --- |
 | Ubuntu 26.04 x86-64 | 3.10, 3.14 | 12.0 |
-| macOS arm64 (experimental) | 3.10, 3.14 | verify per run |
+| macOS arm64 (experimental) | 3.10, 3.14 | v0.2.0 unverified |
 | Windows Server 2025 x64 | 3.10, 3.14 | 13.0 UCRT64 |
 | Windows 11 x64 | 3.13 | 13.0 MINGW64 |
 
@@ -97,15 +107,28 @@ follow the [release checklist](RELEASE.md).
 
 ### Optional desktop
 
-From a checkout containing the [desktop guide](GUI.md), install with
-`python -m pip install .` and launch `python -m hdl_labkit.gui` with Tkinter
-and a graphical display. The v0.1.0 release predates this feature.
+After the quick start, run `python -m hdl_labkit.gui` from the unpacked
+source directory with Tkinter and a graphical display. See the [desktop guide](GUI.md). The v0.1.0 release predates this feature.
 
 ### Troubleshooting
+
+| Symptom | What to try |
+| --- | --- |
+| Python is missing or too old | On Windows check `py --list`. On Ubuntu check `python3 --version` and install `python3-venv` if environment creation fails. Recreate the environment with Python 3.10+ in a fresh folder. |
+| The install succeeded but the command is missing | Run `python -m pip show hdl-labkit` in the active environment. Try `python -m hdl_labkit doctor`. On Ubuntu use `command -v iverilog vvp` to check PATH. |
+| The GUI is empty | Start inside `hdl_labkit-0.2.0` or use **Choose folder** and point to the unpacked `examples` directory. |
+| Tk fails to open | Test `python -m tkinter` on a graphical desktop. Enable Tcl/Tk in the Windows Python installer or install `python3-tk` for Ubuntu system Python. Use the CLI over a headless connection. |
+| GTKWave is missing or blank | VCD export works without a viewer. Install GTKWave separately, put `gtkwave` on PATH and restart the GUI. Open the file, expand `tb`, add signals and zoom to fit. |
+| The lab fails | Read the first compiler or testbench error. Use `--json` to distinguish a failing circuit (exit 1) from setup or export errors (exit 2). |
+
 
 - If `doctor` exits with 2, check `iverilog -V` and `vvp -V` in the same shell.
   On Windows, use `Get-Command python, hdl-labkit, iverilog, vvp` to spot mixed
   installations. Keep the simulator DLLs beside the executables.
+- If compilation fails after adding GTKWave on Windows, try putting the Icarus
+  tool directory before the GTKWave directory in this session's PATH. Restart
+  the GUI from that terminal and retry. Some Windows bundles conflict even
+  when `doctor` finds both executables.
 - If `hdl-labkit` is missing, re-enter the virtual environment. For a missing
   manifest, run from the source root or use an absolute manifest path.
 - Export to a new file on a local hard-link-capable filesystem. Avoid linked
@@ -137,7 +160,7 @@ After installation, run `python -m unittest discover -s tests -v`. Real Icarus t
 ## Export a VCD waveform
 
 The [eight-lab catalog](../examples/README.md) includes five lessons added after v0.1.0.
-Use the current checkout for those lessons. The original release archive has three labs.
+Use the v0.2.0 source distribution for all eight. Only three shipped in v0.1.0.
 All eight examples support `--vcd FILE`. Without it, they skip dumping.
 Choose a new destination in an existing directory. Relative destinations
 start at the directory where you run the command. GTKWave is optional.

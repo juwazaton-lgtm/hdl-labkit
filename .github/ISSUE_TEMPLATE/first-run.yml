@@ -21,8 +21,6 @@ body:
     attributes:
       label: Installation time / 安装耗时
       description: Approximate minutes from starting setup to first pass or where you stopped / 从开始安装到首次通过或中断的大致分钟数
-    validations:
-      required: true
   - type: checkboxes
     id: labs
     attributes:
@@ -31,6 +29,11 @@ body:
         - label: Half-adder / 半加器
         - label: Counter / 计数器
         - label: 101 detector / 序列检测器
+        - label: Full adder / 全加器
+        - label: Multiplexer / 四选一多路选择器
+        - label: Shift register / 移位寄存器
+        - label: Clock divider / 时钟分频器
+        - label: PWM generator / PWM 发生器
         - label: Stopped during setup / 安装时中断
     validations:
       required: true

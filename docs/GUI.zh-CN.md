@@ -9,9 +9,7 @@
 
 ## 安装与启动
 
-使用包含 `src/hdl_labkit/gui.py` 的本分支源码。当前候选版本为 v0.2.0，
-历史发行包不含 GUI。按照[环境准备](README.zh-CN.md#准备环境)配置 Python 3.10+、
-虚拟环境和 Icarus Verilog。用图形桌面打开终端，验证 Tk。
+按[快速入门](README.zh-CN.md#快速入门)安装 v0.2.0 wheel 并解压实验源码。v0.1.0 不含 GUI。用图形桌面打开终端，验证 Tk。
 
 ```sh
 python -m tkinter
@@ -19,10 +17,9 @@ python -m tkinter
 
 看到测试窗口后关闭它。若缺少 Tk，Windows 可在 Python 安装程序中启用 Tcl/Tk，
 Ubuntu 系统 Python 可安装 `python3-tk`，Homebrew 用户安装与 Python 版本匹配的 Tk，
-例如 Python 3.14 使用 `python-tk@3.14`。在当前仓库根目录执行以下命令。
+例如 Python 3.14 使用 `python-tk@3.14`。在解压后的 `hdl_labkit-0.2.0` 目录执行以下命令。
 
 ```sh
-python -m pip install .
 python -m hdl_labkit.gui
 ```
 
@@ -74,4 +71,4 @@ wheel 只安装程序，请单独保留含有实验的源码目录。
 执行 `python -m unittest discover -s tests -v` 运行无界面测试。
 在图形桌面执行 `python scripts/check_gui.py` 可验证真实窗口和仿真。
 两份指南的截图均来自 Windows、Python 3.14、Tk 9 和 Icarus 13.0 的本地实测，
-具体路径和用时因电脑而异。
+截图中的 `…` 隐去了本机目录前缀，仿真结果保持原样。
