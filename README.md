@@ -6,42 +6,31 @@
 
 [中文](docs/README.zh-CN.md) · [Teaching guide / 教学指南](docs/TEACHING.md) · [CLI reference](docs/GUIDE.md)
 
-**Run your first Verilog circuit on your own computer.** HDL LabKit pairs eight original
-digital circuits with self-checking testbenches. It uses Icarus Verilog to simulate
-each design and shows exactly when the output changes.
+**Build, simulate and debug Verilog circuits on your own computer.** Start with eight original, self-checking labs or create a project in the bilingual Verilog editor. Run Icarus Verilog, open the built-in VCD viewer and measure the time between two edges with dual cursors. No FPGA board or cloud account required.
 
-Students can check a truth table before trying an FPGA board. Instructors can use
-the [lessons](docs/TEACHING.md) in class or collect JSON v1 results from trusted labs.
-Choose the terminal or the bilingual Tk desktop. No board, cloud account or API key is required.
+**[Download v0.3.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0)** · [Quick start](#quick-start) · [Upgrade](docs/TRIAL.md) · [Release notes](docs/RELEASE-0.3.0.md)
 
-**v0.3.0 trial candidate · unpublished** · [Install or upgrade](docs/TRIAL.md) · [Draft notes](docs/RELEASE-0.3.0.md)
+![Built-in viewer showing the 101 detector with cursors at 35 ns and 55 ns](docs/gui/waves.png)
 
-[Latest official release v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) · [Troubleshooting](docs/GUIDE.md#troubleshooting)
+**Why do two matches fit in five bits?** In `10101`, the middle 1 belongs to both matches. The captured simulation shows two rising edges of `tb.detected` separated by **20 ns**. [Measure it yourself](docs/GUI.md#built-in-viewer) · [Watch the 15-second GTKWave demo](docs/TEACHING.md#demo)
 
-Required CI covers Windows and Ubuntu with Python 3.10 and 3.14. **macOS remains unverified.**
-Run only trusted HDL. A timeout does not isolate a simulation.
+| Start here | Try this |
+| --- | --- |
+| Students | [Run the half-adder](#quick-start) and check all four input pairs against the truth table. |
+| Teachers | [Plan a 45–90 minute class](docs/TEACHING.md) using circuit diagrams, measured traces and exercises. |
+| FPGA beginners | [Trace the counter](examples/counter/README.md), then [edit a comparator](docs/CUSTOM.md) and reproduce a failing assertion before trying hardware. |
 
-**[Watch the 15-second FSM demo](docs/TEACHING.md#demo)** · [Eight illustrated lessons](examples/README.md)
-
-**[Built-in VCD viewer](docs/GUI.md#built-in-viewer)**
-
-Launch `hdl-labkit-gui` and choose **Open VCD…** or **View trace** after export.
-Measure two edges, compare buses and inspect X/Z locally without GTKWave.
-The published v0.2.0 wheel predates this feature. macOS remains unverified.
-
-**[Create your own four-bit comparator](docs/CUSTOM.md)** in the candidate
-desktop. Start from a combinational, sequential or blank template. Edit Verilog
-and tests, reproduce a failure, then inspect the repaired circuit's waveform.
-Use **Import** to work on a copy of a local project.
+Windows and Ubuntu passed release CI on Python 3.10 and 3.14. **macOS remains unverified.** Run only trusted HDL. Timeouts do not sandbox simulations.
 
 ## Quick start
 
 ### Prepare once
 
-Extract the three files from the [candidate artifact](docs/TRIAL.md) into an empty folder.
-[Check both SHA-256 hashes](docs/GUIDE.md#quick-start) before installing.
-Follow the [Windows](docs/GUIDE.md#windows-powershell) or [Ubuntu](docs/GUIDE.md#ubuntu)
-steps to prepare Python 3.10+, a virtual environment and Icarus in that folder.
+Save these three [v0.3.0 release files](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) in an empty folder.
+
+[Wheel](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0-py3-none-any.whl) · [Labs and lessons (.tar.gz)](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0.tar.gz) · [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/SHA256SUMS.txt)
+
+[Verify both hashes](docs/GUIDE.md#quick-start). Follow the [Windows](docs/GUIDE.md#windows-powershell) or [Ubuntu](docs/GUIDE.md#ubuntu) steps for Python 3.10+, a virtual environment and Icarus. Tk is optional for CLI users.
 
 ### Five minutes to a first waveform
 
@@ -67,20 +56,14 @@ hdl-labkit run examples/half_adder/lab.json --json --vcd half-adder.vcd
 ```
 
 Look for `"status": "pass"`, `"exit_code": 0` and a `vcd` path.
-With optional GTKWave, run `gtkwave half-adder.vcd`, expand `tb` and add
-`a`, `b`, `sum` and `carry`. At 3 ns both inputs are high. The sum falls to zero and carry rises to one.
-[Check the truth table](docs/TEACHING.md).
+Without Tk, open the exported file later in a VCD reader such as GTKWave.
 
-**3. Try the desktop.** With Tk and a graphical display, run
+**3. Read the waveform.** Launch `hdl-labkit-gui`, click **Open VCD…** and select `half-adder.vcd`.
+Find `tb.a`, `tb.b`, `tb.sum` and `tb.carry`. At 3 ns both inputs are high, the sum falls to 0 and carry rises to 1. [Compare the truth table](examples/half_adder/README.md).
 
-```sh
-python -m hdl_labkit.gui
-```
+**4. Make a change.** Choose **New** and template **1** for a [four-bit comparator](docs/CUSTOM.md). Edit the comparison, save and return to the simulator. Review the files before confirming trust. Run the testbench, check the JSON report and follow the failure back to the code. Use **Import** to edit a copy of an existing project.
 
-The [GUI](docs/GUI.md) scans `examples/`. Choose `half_adder`, review its files, confirm trust
-and click **Run simulation**. Expect **PASS**. Without Tk you can continue using the CLI.
-
-![The desktop shows eight labs and a passing PWM simulation](docs/gui/light.png)
+![Verilog editor with the comparator testbench and line numbers](docs/gui/editor.png)
 
 ## Eight original labs
 

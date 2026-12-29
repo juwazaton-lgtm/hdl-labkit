@@ -1,6 +1,6 @@
 # Installation and CLI guide
 
-[HDL LabKit v0.3.0 candidate](../README.md) · [中文快速入门](README.zh-CN.md)
+[HDL LabKit v0.3.0](../README.md) · [中文快速入门](README.zh-CN.md)
 
 ## Quick start
 
@@ -8,10 +8,10 @@ Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
 For the complete walkthrough see [Five minutes to a first waveform](../README.md#five-minutes-to-a-first-waveform).
 You do not need Git, a build tool or an account on a package index.
 
-1. Extract the [trial artifact](TRIAL.md) into an empty folder.
+1. Download three files from [GitHub Releases v0.3.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) into an empty folder.
    Choose `hdl_labkit-0.3.0-py3-none-any.whl`, `hdl_labkit-0.3.0.tar.gz` and `SHA256SUMS.txt`.
    GitHub's automatic source snapshots have different hashes.
-   Compare both files with the checksum list and the matching build summary.
+   Compare both files with the checksum list and the [published SHA256 values](RELEASE-0.3.0.md).
    Stop if either differs. In the download folder, use the command for your system.
 
    | System | Command | Expected result |

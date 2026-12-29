@@ -32,10 +32,10 @@ The GTKWave layout includes the internal state. Times in the trace are simulatio
 
 ## Measure two edges · 双游标练习
 
-Use the candidate [viewer](GUI.md#built-in-viewer) or [中文操作指南](GUI.zh-CN.md#内置查看器).
-The original demo above uses GTKWave with v0.2.0. With the v0.3.0 candidate you can
+Use the built-in [viewer](GUI.md#built-in-viewer) or [中文操作指南](GUI.zh-CN.md#内置查看器).
+The original demo above uses GTKWave with v0.2.0. With v0.3.0 you can
 replace each `gtkwave` command below with **Open VCD…**. macOS remains unverified.
-原演示使用正式版和 GTKWave。候选版可在 **打开 VCD…** 中选择下方命令生成的文件。
+原演示使用正式版和 GTKWave。v0.3.0 可在 **打开 VCD…** 中选择下方命令生成的文件。
 
 | Experiment · 实验 | Place A and B · 选点 | Check · 验证 |
 |---|---|---|

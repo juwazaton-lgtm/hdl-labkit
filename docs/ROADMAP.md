@@ -20,9 +20,9 @@ Validate before expanding:
 ## Current coverage
 
 - [Eight labs](../examples/README.md) include the [half-adder](../examples/half_adder/), [synchronous counter](../examples/counter/README.md) and [101 sequence detector](../examples/fsm/README.md).
-- All eight examples support [opt-in VCD export](GUIDE.md#export-a-vcd-waveform) for external viewers such as GTKWave.
+- All eight examples support [opt-in VCD export](GUIDE.md#export-a-vcd-waveform) for the [built-in viewer](GUI.md#built-in-viewer) and GTKWave.
 - The runner supports [JSON results v1](GUIDE.md#json-results-schema-version-1) via `run --json`. The test suite covers successful runs, compilation and simulation failures, missing tools, and timeouts.
-- [Installation guides](../README.md#quick-start) cover Windows, macOS and Ubuntu. The CI matrix checks clean installs of the same CI-built wheel with real Icarus on Python 3.10 and 3.14. Review the [release checklist](RELEASE.md) before any release decision.
+- [Installation guides](../README.md#quick-start) cover Windows and Ubuntu. macOS is experimental and unverified. The CI matrix checks clean installs of the same CI-built wheel with real Icarus on Python 3.10 and 3.14. Review the [release checklist](RELEASE.md) before any release decision.
 
 ## Later
 - Evaluate existing waveform viewers for browser use.
@@ -31,7 +31,7 @@ Validate before expanding:
 - Consider cocotb backend only after actual requests.
 - Security review before any untrusted-code execution or web service.
 
-## Candidate issues
+## Open questions
 1. Collect voluntary [first-run feedback](FEEDBACK.md) and label related issues.
 2. Check license notices and author attribution before release.
 

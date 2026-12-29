@@ -7,11 +7,11 @@ desktop invokes the same Python interpreter's `hdl_labkit run --json` command.
 It runs the CLI in a worker thread, without a shell. The CLI still works on
 machines without Tk or a display.
 
-![English light theme showing a successful PWM run and the Icarus log](gui/light.png)
+![Historical v0.2.0 English light theme showing a successful PWM run and the Icarus log](gui/light.png)
 
 ## Install and launch
 
-Follow the [v0.3.0 trial setup](GUIDE.md#quick-start) to install the wheel and unpack the examples.
+Follow the [v0.3.0 setup](GUIDE.md#quick-start) to install the wheel and unpack the examples.
 The v0.1.0 wheel predates the desktop.
 Use Python 3.10+ and a graphical desktop. Verify Tk first.
 
@@ -33,7 +33,7 @@ directory available separately. The wheel installs the app, not the examples.
 
 ## Edit a local project
 
-Use the v0.3.0 candidate for the editor and viewer. Earlier screenshots of the
+Use v0.3.0 for the editor and viewer. Earlier screenshots of the
 main window show the historical layout. The editor and viewer screenshots show
 the controls introduced since v0.2.0.
 

@@ -2,10 +2,10 @@
 
 [Desktop](GUI.md) · [桌面指南](GUI.zh-CN.md) · [Teaching guide](TEACHING.md)
 
-Install the [v0.3.0 trial](TRIAL.md) with Tk and Icarus. Start `hdl-labkit-gui`.
+Install the [v0.3.0 release](TRIAL.md) with Tk and Icarus. Start `hdl-labkit-gui`.
 The published v0.2.0 wheel predates the editor. macOS remains unverified.
 
-安装 [v0.3.0 试用包](TRIAL.md)，准备 Tk 和 Icarus，启动 `hdl-labkit-gui`。
+安装 [v0.3.0 正式包](TRIAL.md)，准备 Tk 和 Icarus，启动 `hdl-labkit-gui`。
 v0.2.0 正式包不含编辑器。macOS 尚未验证。
 
 ![Windows Tk editor showing the actual comparator bench · 比较器自检代码实拍](gui/editor.png)
