@@ -1,5 +1,15 @@
 # One-bit full adder · 一位全加器
 
+**Goal · 目标** Separate carry generation from propagation. / 区分进位产生与传递。
+
+![full_adder · 电路结构](circuit.svg)
+
+**RTL** Follow `propagate ^ cin` through the second XOR. Repeated input labels denote one net. / 同名输入相连，第二个异或门把传入进位计入和。
+
+**Icarus 13.0 · PASS · exit 0** All eight triples passed, including 111 → 11. / 八组输入均通过，111 对应进位和本位和都为 1。
+
+**Common mistake · 易错点** Omitting the propagate term loses the carry for 011. / 漏掉传递项会丢失 011 的进位。
+
 [All labs · 实验目录](../README.md) · [RTL](full_adder.v) · [Testbench · 自检](tb.v) · [Manifest](lab.json)
 
 ## Principle · 电路原理

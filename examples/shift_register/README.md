@@ -1,5 +1,15 @@
 # Serial-in parallel-out shift register · 串入并出移位寄存器
 
+**Goal · 目标** Predict a held value and the bit shifted out. / 判断保持值和移出的位。
+
+![shift_register · 电路结构](circuit.svg)
+
+**RTL** `q <= {q[2:0], serial_in}` samples old bits together. / 拼接取旧值，串行位进入最低位。
+
+**Icarus 13.0 · PASS · exit 0** At 35 ns q holds 0010, at 65 ns it shifts to 0110. / 35 ns 保持，65 ns 移位后为 0110。
+
+**Common mistake · 易错点** Putting serial_in on the left reverses the shift direction. / 把串行位放在拼接左端会反向移位。
+
 [All labs · 实验目录](../README.md) · [RTL](shift_register.v) · [Testbench · 自检](tb.v) · [Manifest](lab.json)
 
 ## Principle · 电路原理

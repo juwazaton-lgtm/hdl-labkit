@@ -9,7 +9,7 @@ for the five additional labs.
 
 | Order · 顺序 | Lab · 实验 | Predict before running · 先想一想 |
 | --- | --- | --- |
-| 1 | [Half-adder · 半加器](half_adder/) | When is carry high? 什么时候进位？ |
+| 1 | [Half-adder · 半加器](half_adder/README.md) | When is carry high? 什么时候进位？ |
 | 2 | [Full adder · 全加器](full_adder/README.md) | When does carry propagate? 何时传递进位？ |
 | 3 | [Multiplexer · 四选一](mux4/README.md) | Which bit reaches y? 哪一位到达输出？ |
 | 4 | [Counter · 计数器](counter/README.md) | What follows 11? 计数何时回绕？ |
@@ -20,7 +20,7 @@ for the five additional labs.
 
 ## Run · 运行
 
-[Setup](../docs/GUIDE.md#platform-setup) · [中文安装](../docs/README.zh-CN.md)
+[Demo and lesson plan · 演示与教案](../docs/TEACHING.md#demo) · [Setup](../docs/GUIDE.md#platform-setup) · [中文安装](../docs/README.zh-CN.md)
 
 Use Python 3.10+ and Icarus Verilog. Run from the repository root with the CLI
 installed. Each testbench has its own tb module. Use one manifest at a time.
@@ -48,9 +48,9 @@ GTKWave, expand tb, add the signals shown and zoom to the indicated interval.
 
 Run [the renderer](../scripts/render_waveforms.py) with
 `python scripts/render_waveforms.py` from the repository root. It uses the
-installed CLI and temporary VCDs to regenerate five SVGs. Run each lesson's
+installed CLI and temporary VCDs to regenerate seven SVGs. Run each lesson's
 export command to keep its full trace.
 
-从根目录执行上述脚本会用真实仿真结果更新五张教学图。如需保留完整波形，
+从根目录执行上述脚本会用真实仿真结果更新七张教学图。如需保留完整波形，
 请用各实验的导出命令。VCD 的时间单位为 1 ps，图中按 ns 标注。
 功能仿真不代表 FPGA 的实际传播延迟。

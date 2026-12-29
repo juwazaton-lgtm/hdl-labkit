@@ -8,4 +8,5 @@ recursive-include tests *.py
 include scripts/check_wheel.py
 include scripts/check_candidate.py
 
+include docs/media/fsm-demo.gif
 include docs/media/terminal.svg docs/media/fsm.svg

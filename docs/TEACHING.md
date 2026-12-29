@@ -9,6 +9,61 @@
 先预测结果，再运行，最后对照波形解释。只运行可信的本地 HDL。目标目录须支持硬链接。
 每次重跑选新文件名。GTKWave 需另装。
 
+## Demo
+
+**Find the shared 1 · 找出共用的 1** — Windows, Python 3.14.11, Tk 9, Icarus 13.0, HDL LabKit v0.2.0.
+
+![FSM selection, trusted export, running, PASS, JSON and the exported VCD in GTKWave · 从实验选择到查看波形](media/fsm-demo.gif)
+
+Six real window captures from one run, held for reading. Folder prefixes are hidden.
+The GTKWave layout includes the internal state. Times in the trace are simulation times.
+同一次运行的六帧窗口截图延长了停留时间，目录前缀已隐藏。波形横轴是仿真时间。
+
+1. Follow the [quick start](../README.md#quick-start), then run `python -m hdl_labkit.gui` from the source root.
+   完成[安装](README.zh-CN.md#快速入门)，在解压后的源码根目录启动界面。
+2. Select **fsm**, review [the circuit](../examples/fsm/sequence_detector.v) and [bench](../examples/fsm/tb.v).
+   Choose **Export VCD** and a fresh `detector.vcd`. Confirm trust only after review.
+   选中 fsm，检查源码和测试平台，选择导出到新文件，再勾选信任。
+3. Click **Run simulation**. Check **PASS**, `LABKIT_PASS` and the **JSON report**.
+   点击运行，核对日志和 JSON 中的 `status=pass`、`phase=simulate`、`exit_code=0` 及导出路径。
+4. Open the exported file in GTKWave. Add `tb.clk`, `tb.reset`, `tb.bit_in`, `tb.dut.state` and `tb.detected`.
+   Zoom to fit. 在 GTKWave 中加入上述信号，缩放到完整的 0–180 ns，核对 35、55、165 ns 三个上升沿。
+   Without GTKWave use the plot in section 3. 没有查看器时可对照第 3 节实测图。
+
+## Teaching plan · 课堂安排
+
+This is a functional simulation course for beginning digital logic, EDA and Verilog students.
+Use only trusted local sources. The diagrams show logic before synthesis. On clocked blocks
+D denotes next values, Q the stored values and R synchronous active-high reset.
+Show the chart only after students record their predictions. Windows and Ubuntu are the
+tested teaching platforms. **macOS remains unverified for v0.2.0.**
+
+结构图展示综合前的逻辑，D 表示下一拍数据，Q 表示寄存器值，R 表示高有效同步复位。
+先遮住结果让学生预测，再展示实测图。建议使用 Windows 或 Ubuntu。**v0.2.0 尚未验证 macOS。**
+
+| Course · 课程 | Suggested progression · 推荐顺序 | Evidence · 提交内容 |
+| --- | --- | --- |
+| Digital logic · 数字电路 | half_adder, full_adder, mux4, counter | Truth table and rollover edge · 真值表及回绕沿 |
+| Verilog | counter, shift_register, fsm | Mark old and new state · 标注沿前与沿后状态 |
+| EDA | half_adder, clock_divider, pwm, fsm | Match a JSON verdict to VCD measurements · 用波形测量验证自检结果 |
+
+Use the [eight lessons](../examples/README.md) across the term. Each has an exercise with a collapsible answer.
+Pick one row above per class. Install tools before class. / 全学期按实验目录推进，每课任选一条路线，课前完成安装。每个实验均附可展开的解答。
+
+| Minutes · 分钟 | Instructor · 教师 | Students · 学生 |
+| --- | --- | --- |
+| 0–5 | Demonstrate doctor and one trusted lab · 演示工具检查 | Confirm both executables · 确认两个工具 |
+| 5–15 | Hide outputs and trace one input · 遮住输出推演一组输入 | Predict a table row or edge · 写出预测 |
+| 15–30 | Explain the self-check and JSON phase · 讲解自检和阶段 | Run and export VCD · 仿真并导出波形 |
+| 30–40 | Ask where output changes · 追问变化时刻 | Annotate one interval with units · 标注区间与单位 |
+| 40–45 | Collect exit tickets · 收取课堂作业 | Submit prediction, evidence and explanation · 提交预测、证据与解释 |
+| 45–60 | Optional second lab · 选做第二个实验 | Compare two circuits · 比较两种电路 |
+| 60–80 | Ask for a counterexample · 要求举反例 | Solve an exercise, then reveal the answer · 先作答再核验 |
+| 80–90 | Review a mismatch · 讲评差异 | Explain one common mistake · 解释一个易错点 |
+
+Stop at 45 minutes or extend to 90. Award one point each for a prediction, a timestamped observation and an RTL explanation.
+45 分钟可直接收课。延长到 90 分钟时加入第二个实验。预测、带时间的观察和代码解释各 1 分。
+
 ## 1 · 半加器 / Half-adder
 
 ```sh
@@ -88,4 +143,4 @@ From a repository checkout with the CLI and Icarus on PATH, run
 temporary directory. It displays relative commands, the actual pass marker and selected
 JSON fields. It plots four scalar signals from the FSM VCD at 1 ps resolution with
 time labels in ns. The initial unknown is marked x. Review both files in docs/media.
-The repository-only demo script is separate from `python scripts/render_waveforms.py`, which regenerates the five additional plots.
+The repository-only demo script is separate from `python scripts/render_waveforms.py`, which regenerates the seven other VCD plots.

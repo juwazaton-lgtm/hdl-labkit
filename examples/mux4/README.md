@@ -1,5 +1,15 @@
 # 4-to-1 multiplexer · 四选一多路选择器
 
+**Goal · 目标** Trace one channel through both stages. / 追踪一路数据如何通过两级选择器。
+
+![mux4 · 电路结构](circuit.svg)
+
+**RTL** `sel[1] ? high_pair : low_pair` selects the final branch. / 条件为真取冒号前的高组，低位先选组内通道。
+
+**Icarus 13.0 · PASS · exit 0** All 64 combinations passed. At 11 ns, 1000 with sel 11 gives 1. / 64 组全部通过，11 ns 选中最高位。
+
+**Common mistake · 易错点** Swapping the select bits exchanges channels 1 and 2. / 选择位顺序写反会互换通道 1、2。
+
 [All labs · 实验目录](../README.md) · [RTL](mux4.v) · [Testbench · 自检](tb.v) · [Manifest](lab.json)
 
 ## Principle · 电路原理

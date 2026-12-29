@@ -1,5 +1,15 @@
 # PWM generator · 脉宽调制发生器
 
+**Goal · 目标** Relate frame length to pulse width. / 区分帧长和高电平宽度。
+
+![pwm · 电路结构](circuit.svg)
+
+**RTL** `active_duty <= duty` samples the request at phase zero. / 第零拍直接判断新请求，后续拍使用锁存值。
+
+**Icarus 13.0 · PASS · exit 0** The 260 ns change produces a 335–405 ns high interval. / 260 ns 的请求在下一帧产生 70 ns 高电平。
+
+**Common mistake · 易错点** Using `<=` instead of `<` in the phase comparison extends short pulses. / 比较条件误写成小于等于会使短脉冲多一拍。
+
 [All labs · 实验目录](../README.md) · [RTL](pwm.v) · [Testbench · 自检](tb.v) · [Manifest](lab.json)
 
 ## Principle · 电路原理
