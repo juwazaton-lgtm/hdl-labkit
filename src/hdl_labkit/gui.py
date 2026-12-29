@@ -39,8 +39,8 @@ TEXT = {
     "trust": ("I trust this local HDL and its sources", "我信任此本地 HDL 及其源文件"),
     "unsafe": ("No sandbox. Review the sources first.", "无沙箱隔离，请先检查源文件。"),
     "viewer": ("Open in GTKWave", "用 GTKWave 打开"),
-    "unavailable": ("GTKWave is optional. Install it and restart to open traces here.",
-                    "GTKWave 为可选工具。安装后重启，即可在这里打开波形。"),
+    "unavailable": ("GTKWave is optional. Use View trace for the built-in viewer.",
+                    "GTKWave 为可选工具。点击“查看波形”可使用内置查看器。"),
     "running": ("Simulating…", "正在仿真…"),
     "scanning": ("Scanning…", "正在扫描…"),
     "wait": ("Wait for the current task to finish before closing.", "请等待当前任务结束再关闭窗口。"),
@@ -133,7 +133,8 @@ class Workbench:
         self.c = palette(self.dark)
         self.font = ("Microsoft YaHei UI" if self.zh else "Segoe UI") if sys.platform == "win32" else "TkDefaultFont"
         for widget in self.root.winfo_children():
-            widget.destroy()
+            if not isinstance(widget, tk.Toplevel):
+                widget.destroy()
         self.root.configure(bg=self.c["bg"])
         header = self.box(self.root)
         header.pack(fill="x")
@@ -148,6 +149,8 @@ class Workbench:
         self.button(header, "English" if self.zh else "中文", self.language,
                     lock=False).pack(side="right")
         self.label(header, "v" + __version__, 10, "soft").pack(side="right", padx=18)
+        self.button(header, "打开 VCD…" if self.zh else "Open VCD…",
+                    self.open_vcd, lock=False).pack(side="right")
         body = self.box(self.root, "bg")
         body.pack(fill="both", expand=True, padx=22, pady=20)
         sidebar = self.box(body, border=True)
@@ -269,6 +272,9 @@ class Workbench:
         if self.trace:
             saved = self.box(card)
             saved.pack(fill="x", padx=20, pady=(0, 6))
+            self.wave_button = self.button(saved, "查看波形" if self.zh else "View trace",
+                                           lambda: self.waveform(self.trace), active=True)
+            self.wave_button.pack(side="right")
             self.label(saved, self.t("exported"), 10, "good", True).pack(side="left")
             self.path_label(saved, self.trace.path).pack(side="left", fill="x", expand=True, padx=8)
         message = self.notice
@@ -432,6 +438,15 @@ class Workbench:
                 except (OSError, ValueError) as exc:
                     self.notice = str(exc)
         self.draw()
+
+    def open_vcd(self):
+        name = filedialog.askopenfilename(parent=self.root, filetypes=[("VCD", "*.vcd")])
+        if name:
+            self.waveform(Path(name))
+
+    def waveform(self, source):
+        from .viewer import Viewer
+        self.wave = Viewer(self.root, source, self.zh, self.dark)
 
     def open_viewer(self):
         if self.trace and not self.busy:

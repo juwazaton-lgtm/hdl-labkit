@@ -19,6 +19,11 @@ Windows 和 Ubuntu 已通过 Python 3.10、3.14 的 CI。**v0.2.0 在 macOS 上�
 
 **[观看 15 秒 FSM 操作演示](TEACHING.md#demo)** · [八个图解实验](../examples/README.md)
 
+**开发版预览 · [内置 VCD 查看器](GUI.zh-CN.md#内置查看器)**
+
+在带 Tk 的新虚拟环境中，从本分支源码根目录运行 `python -m pip install .`，再启动
+`hdl-labkit-gui`。点击 **打开 VCD…**，或成功导出后点击 **查看波形**，即可在本机测量两个边沿的时间差、比较总线及观察 X/Z。已发布的 v0.2.0 安装包不含此功能。macOS 尚未验证。
+
 ## 快速入门
 
 ### 首次准备
@@ -162,7 +167,7 @@ python3.14 -m venv .venv
 
 [八个实验的教学目录](../examples/README.md)包含五个在 v0.1.0 发布后新增的实验。
 请在 v0.2.0 源码包根目录运行。历史版本 v0.1.0 只包含三个实验。
-八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。工具不含内置波形查看器。
+八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。本分支也可直接用内置查看器。
 
 ```sh
 hdl-labkit run examples/fsm/lab.json --vcd detector.vcd --json

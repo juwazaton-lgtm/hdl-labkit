@@ -102,5 +102,15 @@ jobs:
           gui_python="$RUNNER_TEMP/gui-env/bin/python"
           "$gui_python" -m pip install --no-index --no-deps dist/*.whl
           xvfb-run -a "$gui_python" -I scripts/check_gui.py
+      - name: Exercise installed Tk windows on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv "$env:RUNNER_TEMP/gui-env"
+          $gui = "$env:RUNNER_TEMP/gui-env/Scripts/python.exe"
+          $wheel = (Get-Item dist/*.whl).FullName
+          & $gui -m pip install --no-index --no-deps $wheel
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $gui -I scripts/check_gui.py
       - name: Confirm unchanged artifacts after ${{ steps.verify.outputs.suite }}
         run: python scripts/check_candidate.py --verify
