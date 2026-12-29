@@ -27,6 +27,11 @@ Launch `hdl-labkit-gui` and choose **Open VCD…** or **View trace** after expor
 Measure two edges, compare buses and inspect X/Z locally without GTKWave.
 The published v0.2.0 wheel predates this feature. macOS remains unverified.
 
+**[Create your own four-bit comparator](docs/CUSTOM.md)** in the development
+desktop. Start from a combinational, sequential or blank template. Edit Verilog
+and tests, reproduce a failure, then inspect the repaired circuit's waveform.
+Use **Import** to work on a copy of a local project.
+
 ## Quick start
 
 ### Prepare once
