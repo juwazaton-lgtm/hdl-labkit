@@ -6,6 +6,14 @@ All issues, PRs, commits and CI logs are public. Configure your GitHub-provided
 no-reply email before committing. Omit names, private paths, secrets, classroom
 files and unredacted output. Never post sensitive security details publicly.
 
+To help with an existing trial report, link the original issue and offer one
+small check, such as repeating the first lab from a clean directory. Share
+the result even if you cannot reproduce the problem. Before editing, agree
+on one acceptance criterion and link the issue in your PR.
+
+想跟进试用反馈，可以先在原问题下认领一次复测，例如从空目录重走入门流程。
+无法复现也请注明环境和结果。改动前先约定一条验收条件，提交 PR 时关联原问题。
+
 ## Start with an issue · 先提问题
 
 [Bug report](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml) · [Feature request](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=feature.yml) · [Usage feedback](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=first-run.yml)
