@@ -1,5 +1,27 @@
 # Overlapping 101 detector / 可重叠的 101 序列检测器
 
+**Goal · 目标** Track the shared bit in overlapping matches. / 找出重叠匹配共用的输入位。
+
+![fsm · 电路结构](circuit.svg)
+
+**RTL** `detected <= (state == ONE_ZERO) && bit_in` checks the old state. / 判定依据是更新前的状态和当前输入。
+
+**Icarus 13.0 · PASS · exit 0** Rising edges at 35, 55 and 165 ns. / 检测脉冲在 35、55、165 ns 开始。
+
+**Common mistake · 易错点** Returning to IDLE after a match drops the shared 1. / 匹配后直接回到初态会漏掉第二次检测。
+
+[Catalog · 目录](../README.md) · [RTL](sequence_detector.v) · [Testbench](tb.v) · [Manifest](lab.json)
+
+![Three registered matches · 三个检测脉冲](../../docs/media/fsm.svg)
+
+**Exercise · 练习** After reset, which sample numbers match in 10101? / 复位后输入 10101，第几拍检测成功？
+
+<details><summary>Answer · 答案</summary>
+
+Samples 3 and 5. At sample 3 the next state is ONE, so the next 01 completes a second match. / 第 3、5 拍。第 3 拍后保留 ONE，再收到 01 就能再次匹配。
+
+</details>
+
 ## English
 
 The synchronous FSM in `sequence_detector.v` samples one bit per rising

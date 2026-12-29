@@ -17,6 +17,8 @@
 Windows 和 Ubuntu 已通过 Python 3.10、3.14 的 CI。**v0.2.0 在 macOS 上尚未验证。**
 只运行可信的 HDL。超时限制不能隔离恶意代码。
 
+**[观看 15 秒 FSM 操作演示](TEACHING.md#demo)** · [八个图解实验](../examples/README.md)
+
 ## 快速入门
 
 ### 首次准备
@@ -73,7 +75,7 @@ python -m hdl_labkit.gui
 
 | 实验 | `examples/` 下的目录 | 运行前先想一想 |
 | --- | --- | --- |
-| [半加器](../examples/half_adder/half_adder.v) | `half_adder` | 为什么 1 + 1 会产生进位？ |
+| [半加器](../examples/half_adder/README.md) | `half_adder` | 为什么 1 + 1 会产生进位？ |
 | [全加器](../examples/full_adder/README.md) | `full_adder` | 输入进位如何影响结果？ |
 | [四选一多路选择器](../examples/mux4/README.md) | `mux4` | 选择信号让哪一路通过？ |
 | [二位计数器](../examples/counter/README.md) | `counter` | 二进制 11 之后是什么？ |

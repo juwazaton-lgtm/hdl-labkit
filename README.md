@@ -19,6 +19,8 @@ Choose the terminal or the bilingual Tk desktop. No board, cloud account or API 
 Windows and Ubuntu passed CI with Python 3.10 and 3.14. **macOS is unverified for v0.2.0.**
 Run only trusted HDL. A timeout does not isolate a simulation.
 
+**[Watch the 15-second FSM demo](docs/TEACHING.md#demo)** · [Eight illustrated lessons](examples/README.md)
+
 ## Quick start
 
 ### Prepare once
@@ -73,7 +75,7 @@ and click **Run simulation**. Expect **PASS**. Without Tk you can continue using
 
 | Lab | Folder under `examples/` | Predict before running |
 | --- | --- | --- |
-| [Half-adder](examples/half_adder/half_adder.v) | `half_adder` | Why does 1 + 1 set carry? |
+| [Half-adder](examples/half_adder/README.md) | `half_adder` | Why does 1 + 1 set carry? |
 | [Full adder](examples/full_adder/README.md) | `full_adder` | How does carry-in change the sum? |
 | [4-to-1 multiplexer](examples/mux4/README.md) | `mux4` | Which input reaches the output? |
 | [Two-bit counter](examples/counter/README.md) | `counter` | What follows binary 11? |

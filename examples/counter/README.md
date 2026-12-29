@@ -1,5 +1,29 @@
 # Two-bit synchronous counter / 两位同步计数器
 
+**Goal · 目标** Distinguish overflow from synchronous reset. / 区分溢出回绕与同步复位。
+
+![counter · 电路结构](circuit.svg)
+
+**RTL** `count <= count + 2'd1` keeps two bits on the rising edge. / 上升沿只保存加一结果的低两位。
+
+**Icarus 13.0 · PASS · exit 0** Wrap at 45 ns, reset at 65 ns. / 45 ns 回绕，65 ns 复位。
+
+**Common mistake · 易错点** Reset rises at 60 ns but count stays 01 for another 5 ns. / 复位拉高不等于立即清零。
+
+[Catalog · 目录](../README.md) · [RTL](counter.v) · [Testbench](tb.v) · [Manifest](lab.json)
+
+![Rising edges, synchronous reset and count · 计数与复位](waveform.svg)
+
+`hdl-labkit run examples/counter/lab.json --vcd count.vcd`
+
+**Exercise · 练习** Which rising edge resumes counting after the second reset? / 第二次复位后在哪个沿恢复计数？
+
+<details><summary>Answer · 答案</summary>
+
+At 75 ns, count changes from 00 to 01. / 在 75 ns，计数从 00 变为 01。
+
+</details>
+
 ## English
 
 Use this lab to observe when a register changes and how a two-bit value wraps.

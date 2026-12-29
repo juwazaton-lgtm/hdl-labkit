@@ -15,7 +15,10 @@ WHEEL = DIST / f"{NAME}-py3-none-any.whl"
 SDIST = DIST / f"{NAME}.tar.gz"
 MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py", "desktop.py", "gui.py"}
 SCREENSHOTS = {"docs/gui/light.png", "docs/gui/dark.png"}
+DEMO = "docs/media/fsm-demo.gif"
 SOURCES = {
+    DEMO, "examples/half_adder/README.md", "examples/half_adder/waveform.svg",
+    "examples/counter/waveform.svg",
     "docs/GUI.md", "docs/GUI.zh-CN.md", "scripts/check_gui.py", "tests/test_gui.py",
     *SCREENSHOTS, "docs/TRIAL.md", "docs/RELEASE-0.2.0.md",
     "pyproject.toml", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
@@ -31,13 +34,17 @@ SOURCES.update({"examples/README.md", "scripts/render_waveforms.py", "tests/test
 for lab in NEW_LABS:
     SOURCES.update(f"examples/{lab}/{name}" for name in (f"{lab}.v", "README.md", "waveform.svg"))
 for lab in LABS:
-    SOURCES.update({f"examples/{lab}/tb.v", f"examples/{lab}/lab.json"})
+    SOURCES.update({f"examples/{lab}/tb.v", f"examples/{lab}/lab.json", f"examples/{lab}/circuit.svg"})
 
 
 def check_files(files, expected, generated):
     require(files.keys() == expected.keys() | generated,
             f"Unexpected or missing package files: {files.keys() ^ (expected.keys() | generated)}")
     for path, data in files.items():
+        if path == DEMO:
+            require(data.startswith(b"GIF89a") and data == (ROOT / DEMO).read_bytes(),
+                    "Unexpected demo GIF")
+            continue
         if path in SCREENSHOTS:
             require(data.startswith(b"\x89PNG\r\n\x1a\n") and data == (ROOT / path).read_bytes(),
                     f"Unexpected GUI screenshot: {path}")

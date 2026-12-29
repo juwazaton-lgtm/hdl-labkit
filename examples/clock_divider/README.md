@@ -1,5 +1,15 @@
 # Parameterized clock divider · 参数化时钟分频器
 
+**Goal · 目标** Measure period and duty independently. / 分别测量周期和占空比。
+
+![clock_divider · 电路结构](circuit.svg)
+
+**RTL** `count == DIVISOR / 2 - 1` tests the pre-edge count. / 整数除法向下取整，比较的是沿前计数值。
+
+**Icarus 13.0 · PASS · exit 0** div5 rises at 25 and 75 ns, high for 30 ns. / 五分频周期 50 ns，高电平 30 ns。
+
+**Common mistake · 易错点** Assuming 50% duty for odd N ignores the extra high tick. / 奇数分频时高电平多一拍。
+
 [All labs · 实验目录](../README.md) · [RTL](clock_divider.v) · [Testbench · 自检](tb.v) · [Manifest](lab.json)
 
 ## Principle · 电路原理

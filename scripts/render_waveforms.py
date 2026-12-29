@@ -1,4 +1,4 @@
-"""Draw the published timing diagrams from the five Icarus testbenches.
+"""Draw the published timing diagrams from the seven Icarus testbenches.
 
 Run from a trusted checkout with an installed hdl-labkit and Icarus on PATH.
 This small reader handles the scalar and binary signals in these fixtures only.
@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Each view starts at 0 ns. Keep the complete simulation in the exported VCD.
 VIEWS = {
+    "half_adder": (4, 1, ("a", "b", "sum", "carry")),
+    "counter": (80, 10, ("clk", "reset", "count")),
     "full_adder": (8, 1, ("a", "b", "cin", "sum", "cout")),
     "mux4": (16, 2, ("data", "sel", "y")),
     "shift_register": (80, 10, ("clk", "reset", "enable", "serial_in", "q")),
@@ -74,7 +76,7 @@ def render(lab, path):
                 f'<text x="{grid}" y="32" text-anchor="middle">{ns}</text>']
     for row, name in enumerate(names):
         y = 75 + 54 * row
-        color = "#ffce76" if name in ("sum", "cout", "q", "y", "pulse") or name.startswith("div") else "#6de2d0"
+        color = "#ffce76" if name in ("sum", "carry", "cout", "count", "q", "y", "pulse") or name.startswith("div") else "#6de2d0"
         svg.append(f'<text x="24" y="{y+6}">{name}</text>')
         samples = [(t, v) for t, v in events[name].items() if t < end * 1000]
         points = []

@@ -43,7 +43,7 @@ class TeachingLabs(unittest.TestCase):
         return data
 
     def test_teaching_figures_match_real_vcd(self):
-        for lab in FAULTS:
+        for lab in ("half_adder", "counter", *FAULTS):
             with self.subTest(lab=lab):
                 folder = EXAMPLES / lab
                 target = self.work / f"{lab}.vcd"

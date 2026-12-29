@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 282">
+<title>half_adder | Icarus Verilog | 0–4 ns</title>
+<rect width="100%" height="100%" rx="12" fill="#112238"/>
+<g font-family="Consolas,monospace" font-size="17" fill="#e5efff">
+<text x="24" y="32">ns</text>
+<path d="M140.0 44V262" stroke="#344d68"/>
+<text x="140.0" y="32" text-anchor="middle">0</text>
+<path d="M365.0 44V262" stroke="#344d68"/>
+<text x="365.0" y="32" text-anchor="middle">1</text>
+<path d="M590.0 44V262" stroke="#344d68"/>
+<text x="590.0" y="32" text-anchor="middle">2</text>
+<path d="M815.0 44V262" stroke="#344d68"/>
+<text x="815.0" y="32" text-anchor="middle">3</text>
+<path d="M1040.0 44V262" stroke="#344d68"/>
+<text x="1040.0" y="32" text-anchor="middle">4</text>
+<text x="24" y="81">a</text>
+<polyline points="140.0,89 590.0,89 590.0,61 1040.0,61" fill="none" stroke="#6de2d0" stroke-width="2"/>
+<text x="24" y="135">b</text>
+<polyline points="140.0,143 365.0,143 365.0,115 590.0,115 590.0,143 815.0,143 815.0,115 1040.0,115" fill="none" stroke="#6de2d0" stroke-width="2"/>
+<text x="24" y="189">sum</text>
+<polyline points="140.0,197 365.0,197 365.0,169 815.0,169 815.0,197 1040.0,197" fill="none" stroke="#ffce76" stroke-width="2"/>
+<text x="24" y="243">carry</text>
+<polyline points="140.0,251 815.0,251 815.0,223 1040.0,223" fill="none" stroke="#ffce76" stroke-width="2"/>
+</g>
+</svg>
