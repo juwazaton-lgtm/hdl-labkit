@@ -1,11 +1,11 @@
 # Voluntary trial · v0.2.0 自愿试用
 
-Use trusted candidate files from one build. Keep the old installation separate.
+Download the three [v0.2.0 assets](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) together. Keep the old installation separate.
 [English setup and checksum commands](GUIDE.md#quick-start) · [中文环境与校验](README.zh-CN.md#快速入门)
 
 1. Create a fresh virtual environment. Install Icarus and check the wheel and source hashes
    against SHA256SUMS.txt and the build record. 使用新虚拟环境，确认两个包和校验清单来自同一构建。
-2. Run the commands below from the unzipped candidate directory. 在候选文件夹运行以下命令。
+2. Run the commands below from the download folder. 在保存三个正式版附件的目录运行以下命令。
 
 ```sh
 python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl

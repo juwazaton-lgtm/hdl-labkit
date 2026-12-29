@@ -1,6 +1,6 @@
 # Release checklist
 
-[v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) is public. Keep its tag and files intact.
+[v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) and [v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) are public. Preserve both tags and all release assets.
 Review [v0.2.0](RELEASE-0.2.0.md) and the [trial guide](TRIAL.md).
 - [ ] Confirm GUI discovery, JSON v1 and VCD exports for all eight labs. Review both PNGs for private paths.
 - [ ] Check clean install, upgrade from v0.1.0, uninstall and legacy CLI behavior. Record real trial blockers only.
