@@ -1,6 +1,6 @@
 # Installation and CLI guide
 
-[HDL LabKit v0.2.0](../README.md) · [中文快速入门](README.zh-CN.md)
+[HDL LabKit v0.3.0 candidate](../README.md) · [中文快速入门](README.zh-CN.md)
 
 ## Quick start
 
@@ -8,10 +8,10 @@ Use Python 3.10+ and Icarus Verilog (`iverilog` and `vvp` on PATH).
 For the complete walkthrough see [Five minutes to a first waveform](../README.md#five-minutes-to-a-first-waveform).
 You do not need Git, a build tool or an account on a package index.
 
-1. Save the three [v0.2.0 release assets](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) in one empty folder.
-   Choose `hdl_labkit-0.2.0-py3-none-any.whl`, `hdl_labkit-0.2.0.tar.gz` and `SHA256SUMS.txt`.
+1. Extract the [trial artifact](TRIAL.md) into an empty folder.
+   Choose `hdl_labkit-0.3.0-py3-none-any.whl`, `hdl_labkit-0.3.0.tar.gz` and `SHA256SUMS.txt`.
    GitHub's automatic source snapshots have different hashes.
-   Compare both files with the checksum list and [release notes](RELEASE-0.2.0.md).
+   Compare both files with the checksum list and the matching build summary.
    Stop if either differs. In the download folder, use the command for your system.
 
    | System | Command | Expected result |
@@ -22,18 +22,18 @@ You do not need Git, a build tool or an account on a package index.
 
 2. Follow the [platform steps](#platform-setup) in that folder. Keep the virtual environment active.
    Install the wheel for the CLI. Unpack the source archive for the eight
-   labs under `hdl_labkit-0.2.0/examples/`. The wheel alone has no lab files.
+   labs under `hdl_labkit-0.3.0/examples/`. The wheel alone has no lab files.
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.3.0-py3-none-any.whl
 python -m pip show hdl-labkit
 hdl-labkit doctor
-tar -xf hdl_labkit-0.2.0.tar.gz
-cd hdl_labkit-0.2.0
+tar -xf hdl_labkit-0.3.0.tar.gz
+cd hdl_labkit-0.3.0
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-Expect version `0.2.0`, both tool paths and a line containing `LABKIT_PASS`.
+Expect version `0.3.0`, both tool paths and a line containing `LABKIT_PASS`.
 Stay in this directory to try a JSON report and export a waveform to a new file.
 
 ```sh
@@ -84,7 +84,7 @@ python3 -m venv .venv
 
 ### macOS (Apple silicon)
 
-**macOS is unverified for v0.2.0.** These instructions are provisional. Use [Homebrew](https://formulae.brew.sh/formula/icarus-verilog) from a native terminal.
+**macOS is unverified for v0.3.0.** These instructions are provisional. Use [Homebrew](https://formulae.brew.sh/formula/icarus-verilog) from a native terminal.
 
 ```sh
 brew install python@3.14 icarus-verilog
@@ -94,12 +94,10 @@ python3.14 -m venv .venv
 
 ### Verification scope
 
-| Environment | Python | Icarus Verilog |
+| Environment | Python | Scope |
 | --- | --- | --- |
-| Ubuntu 26.04 x86-64 | 3.10, 3.14 | 12.0 |
-| macOS arm64 (experimental) | 3.10, 3.14 | v0.2.0 unverified |
-| Windows Server 2025 x64 | 3.10, 3.14 | 13.0 UCRT64 |
-| Windows 11 x64 | 3.13 | 13.0 MINGW64 |
+| Ubuntu, Windows | 3.10, 3.14 | Required CI |
+| macOS | 3.10, 3.14 | Experimental, unverified |
 
 Check the CI run for the exact revision and any test skips. Other OS versions
 and architectures are unverified. To build from source or repeat the checks,
@@ -116,7 +114,7 @@ source directory with Tkinter and a graphical display. See the [desktop guide](G
 | --- | --- |
 | Python is missing or too old | On Windows check `py --list`. On Ubuntu check `python3 --version` and install `python3-venv` if environment creation fails. Recreate the environment with Python 3.10+ in a fresh folder. |
 | The install succeeded but the command is missing | Run `python -m pip show hdl-labkit` in the active environment. Try `python -m hdl_labkit doctor`. On Ubuntu use `command -v iverilog vvp` to check PATH. |
-| The GUI is empty | Start inside `hdl_labkit-0.2.0` or use **Choose folder** and point to the unpacked `examples` directory. |
+| The GUI is empty | Start inside `hdl_labkit-0.3.0` or use **Choose folder** and point to the unpacked `examples` directory. |
 | Tk fails to open | Test `python -m tkinter` on a graphical desktop. Enable Tcl/Tk in the Windows Python installer or install `python3-tk` for Ubuntu system Python. Use the CLI over a headless connection. |
 | GTKWave is missing or blank | VCD export works without a viewer. Install GTKWave separately, put `gtkwave` on PATH and restart the GUI. Open the file, expand `tb`, add signals and zoom to fit. |
 | The lab fails | Read the first compiler or testbench error. Use `--json` to distinguish a failing circuit (exit 1) from setup or export errors (exit 2). |
@@ -160,7 +158,7 @@ After installation, run `python -m unittest discover -s tests -v`. Real Icarus t
 ## Export a VCD waveform
 
 The [eight-lab catalog](../examples/README.md) includes five lessons added after v0.1.0.
-Use the v0.2.0 source distribution for all eight. Only three shipped in v0.1.0.
+Use the v0.3.0 source distribution for all eight. Only three shipped in v0.1.0.
 All eight examples support `--vcd FILE`. Without it, they skip dumping.
 Choose a new destination in an existing directory. Relative destinations
 start at the directory where you run the command. GTKWave is optional.

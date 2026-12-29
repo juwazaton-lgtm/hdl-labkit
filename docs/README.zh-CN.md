@@ -12,32 +12,31 @@
 电子信息、数字电路和 FPGA 初学者可以从真值表开始，无需开发板。教师可以使用[教学指南](TEACHING.md)组织课堂练习，
 也可用 JSON v1 批量检查可信实验。命令行和中英文桌面界面都在本地运行，无需云账号或 API 密钥。
 
-**[下载 v0.2.0 正式版](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0)** · [发布说明](RELEASE-0.2.0.md) · [常见问题](#常见问题)
+**v0.3.0 试用候选版，尚未正式发布** · [安装与升级](TRIAL.md) · [发布说明草案](RELEASE-0.3.0.md)
 
-Windows 和 Ubuntu 已通过 Python 3.10、3.14 的 CI。**v0.2.0 在 macOS 上尚未验证。**
+[最新正式版 v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) · [常见问题](#常见问题)
+
+必需 CI 覆盖 Windows 和 Ubuntu 的 Python 3.10、3.14。**macOS 尚未验证。**
 只运行可信的 HDL。超时限制不能隔离恶意代码。
 
 **[观看 15 秒 FSM 操作演示](TEACHING.md#demo)** · [八个图解实验](../examples/README.md)
 
-**开发版预览 · [内置 VCD 查看器](GUI.zh-CN.md#内置查看器)**
+**[内置 VCD 查看器](GUI.zh-CN.md#内置查看器)**
 
-在带 Tk 的新虚拟环境中，从本分支源码根目录运行 `python -m pip install .`，再启动
-`hdl-labkit-gui`。点击 **打开 VCD…**，或成功导出后点击 **查看波形**，即可在本机测量两个边沿的时间差、比较总线及观察 X/Z。已发布的 v0.2.0 安装包不含此功能。macOS 尚未验证。
+安装候选版后启动 `hdl-labkit-gui`。点击 **打开 VCD…**，或成功导出后点击 **查看波形**，即可在本机测量两个边沿的时间差、比较总线及观察 X/Z。已发布的 v0.2.0 安装包不含此功能。macOS 尚未验证。
 
-**[动手创建四位比较器](CUSTOM.md)**。开发版桌面支持组合逻辑、时序逻辑和空白模板。
+**[动手创建四位比较器](CUSTOM.md)**。候选版桌面支持组合逻辑、时序逻辑和空白模板。
 编写 Verilog 和自检代码，复现失败，再用波形验证修复。用 **导入** 建立本地工程副本。
 
 ## 快速入门
 
 ### 首次准备
 
-1. 在同一个空文件夹中保存 [wheel 安装包](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0-py3-none-any.whl)、
-   [实验源码包](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0.tar.gz) 和
-   [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/SHA256SUMS.txt)。这三个文件均在 GitHub Release 的 Assets 中。
+1. 将[试用包](TRIAL.md)中的 wheel、源码包和 SHA256SUMS.txt 解压到同一个空文件夹。
    请选用文件名以 `hdl_labkit-` 开头的两个包，GitHub 自动生成的 Source code 压缩包不在校验清单中。
    在该目录运行 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` 并逐项比对，
    macOS 使用 `shasum -a 256 -c SHA256SUMS.txt`，Linux 使用 `sha256sum -c SHA256SUMS.txt`。
-   两个摘要均须与[发布说明](RELEASE-0.2.0.md)一致。若不一致，请停止安装。
+   两个摘要均须与同一次 CI 构建摘要及校验清单一致。若不一致，请停止安装。
 
 2. 按 [Windows](#windows) 或 [Ubuntu](#ubuntu) 步骤准备 Python 3.10+、虚拟环境和 Icarus Verilog。
    在下载目录打开终端，完成准备后保持在同一窗口。
@@ -47,15 +46,15 @@ Windows 和 Ubuntu 已通过 Python 3.10、3.14 的 CI。**v0.2.0 在 macOS 上�
 **1. 安装并运行半加器。** wheel 包用于安装程序，源码包解压后提供八个实验。
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.3.0-py3-none-any.whl
 python -m pip show hdl-labkit
-tar -xf hdl_labkit-0.2.0.tar.gz
-cd hdl_labkit-0.2.0
+tar -xf hdl_labkit-0.3.0.tar.gz
+cd hdl_labkit-0.3.0
 hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-确认版本为 `0.2.0`，环境检查列出了 `iverilog` 和 `vvp` 的路径。
+确认版本为 `0.3.0`，环境检查列出了 `iverilog` 和 `vvp` 的路径。
 看到单独一行 **`LABKIT_PASS`**，说明半加器的四组输入都通过了自检。
 
 **2. 导出并查看结果。** 留在解压后的目录，在支持硬链接的本地磁盘使用新文件名。
@@ -138,7 +137,7 @@ python3 -m venv .venv
 
 ### macOS（Apple 芯片）
 
-**v0.2.0 尚未验证此平台。** 以下命令仅供试用。在原生终端中使用 [Homebrew](https://formulae.brew.sh/formula/icarus-verilog)。
+**v0.3.0 尚未验证此平台。** 以下命令仅供试用。在原生终端中使用 [Homebrew](https://formulae.brew.sh/formula/icarus-verilog)。
 
 ```sh
 brew install python@3.14 icarus-verilog
@@ -148,12 +147,10 @@ python3.14 -m venv .venv
 
 ### 验证范围
 
-| 环境 | Python | Icarus Verilog |
+| 环境 | Python | 验收范围 |
 | --- | --- | --- |
-| Ubuntu 26.04 x86-64 | 3.10、3.14 | 12.0 |
-| macOS arm64（实验性） | 3.10、3.14 | v0.2.0 未验证 |
-| Windows Server 2025 x64 | 3.10、3.14 | 13.0 UCRT64 |
-| Windows 11 x64 | 3.13 | 13.0 MINGW64 |
+| Ubuntu、Windows | 3.10、3.14 | 必需 CI |
+| macOS | 3.10、3.14 | 独立实验性检查，尚未验证 |
 
 具体结果和跳过原因见对应提交的 CI 记录。其他系统版本和架构尚未验证。
 
@@ -169,8 +166,8 @@ python3.14 -m venv .venv
 ## 导出和查看 VCD 波形
 
 [八个实验的教学目录](../examples/README.md)包含五个在 v0.1.0 发布后新增的实验。
-请在 v0.2.0 源码包根目录运行。历史版本 v0.1.0 只包含三个实验。
-八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。本分支也可直接用内置查看器。
+请在 v0.3.0 候选源码包根目录运行。历史版本 v0.1.0 只包含三个实验。
+八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。候选版也可直接用内置查看器。
 
 ```sh
 hdl-labkit run examples/fsm/lab.json --vcd detector.vcd --json
@@ -203,7 +200,7 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
 | --- | --- |
 | 找不到 Python 或版本过低 | Windows 用 `py --list`，Ubuntu 用 `python3 --version`。选择 3.10 以上版本（含 3.10），在新目录创建虚拟环境。如果 Ubuntu 缺少 venv，安装 `python3-venv`。 |
 | 安装后命令仍不可用 | 在已启用的环境运行 `python -m pip show hdl-labkit` 和 `python -m hdl_labkit doctor`。Ubuntu 用 `command -v iverilog vvp` 检查 PATH。 |
-| 界面没有实验 | 确认已解压源码包，从 `hdl_labkit-0.2.0` 启动，或点击 **选择目录** 并选中 `examples`。 |
+| 界面没有实验 | 确认已解压源码包，从 `hdl_labkit-0.3.0` 启动，或点击 **选择目录** 并选中 `examples`。 |
 | Tkinter 窗口打不开 | 在图形桌面执行 `python -m tkinter`。Windows 在 Python 安装器中启用 Tcl/Tk，Ubuntu 系统 Python 安装 `python3-tk`。无图形桌面可用命令行。 |
 | GTKWave 找不到或没有曲线 | 导出 VCD 不需要查看器。另装 GTKWave，把 `gtkwave` 加入 PATH 后重启 GUI。打开文件，展开 `tb`，添加信号并缩放至全程。 |
 | 实验失败 | 先读第一条编译或自检错误。用 `--json` 区分编译或仿真失败（1）与环境或导出错误（2）。 |
@@ -221,6 +218,6 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
   检查元数据、许可证、当前源码中的全部实验和完整测试套件。缺少 Icarus 会导致验证失败。
   Windows 账户权限不足时允许跳过符号链接创建测试，目录联接测试仍须通过。
 
-遇到可复现的问题，请[提交已脱敏的缺陷报告](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml)。参见 [v0.2.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
+遇到可复现的问题，请[提交已脱敏的缺陷报告](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml)。参见 [v0.3.0 发布检查清单](RELEASE.md)和[更新日志](../CHANGELOG.md)。
 
 只运行可信的本地代码；超时和临时目录不等于安全沙箱。禁止将原型直接部署成陌生人代码提交服务。

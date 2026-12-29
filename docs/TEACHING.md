@@ -32,10 +32,10 @@ The GTKWave layout includes the internal state. Times in the trace are simulatio
 
 ## Measure two edges · 双游标练习
 
-Use the development [viewer](GUI.md#built-in-viewer) or [中文操作指南](GUI.zh-CN.md#内置查看器).
-The original demo above uses GTKWave with v0.2.0. In a source build you can
+Use the candidate [viewer](GUI.md#built-in-viewer) or [中文操作指南](GUI.zh-CN.md#内置查看器).
+The original demo above uses GTKWave with v0.2.0. With the v0.3.0 candidate you can
 replace each `gtkwave` command below with **Open VCD…**. macOS remains unverified.
-原演示使用正式版和 GTKWave。开发版可在 **打开 VCD…** 中选择下方命令生成的文件。
+原演示使用正式版和 GTKWave。候选版可在 **打开 VCD…** 中选择下方命令生成的文件。
 
 | Experiment · 实验 | Place A and B · 选点 | Check · 验证 |
 |---|---|---|
@@ -71,10 +71,10 @@ This is a functional simulation course for beginning digital logic, EDA and Veri
 Use only trusted local sources. The diagrams show logic before synthesis. On clocked blocks
 D denotes next values, Q the stored values and R synchronous active-high reset.
 Show the chart only after students record their predictions. Windows and Ubuntu are the
-tested teaching platforms. **macOS remains unverified for v0.2.0.**
+tested teaching platforms. **macOS remains unverified for v0.3.0.**
 
 结构图展示综合前的逻辑，D 表示下一拍数据，Q 表示寄存器值，R 表示高有效同步复位。
-先遮住结果让学生预测，再展示实测图。建议使用 Windows 或 Ubuntu。**v0.2.0 尚未验证 macOS。**
+先遮住结果让学生预测，再展示实测图。建议使用 Windows 或 Ubuntu。**v0.3.0 尚未验证 macOS。**
 
 | Course · 课程 | Suggested progression · 推荐顺序 | Evidence · 提交内容 |
 | --- | --- | --- |

@@ -1,12 +1,21 @@
 # Changelog
 
+## v0.3.0 · Unreleased candidate / 未发布候选版
+
+- Inspect local digital VCD files in Tk with signal filtering, bus formats, zoom and dual cursors.
+- Create or import labs, edit Verilog and testbenches, and locate recognized Icarus failures. Added comparator, toggle and blank templates.
+- Expanded bilingual setup and teaching guides with circuit drawings, measured traces, an FSM demo and classroom exercises.
+- Added repository Skills for maintainers and installed Tk checks on Windows alongside Ubuntu.
+- 保留八个实验、CLI、JSON v1 和退出码。新增内置波形查看器、自定义工程与编辑器，补充双语教学素材和自动化验收。
+- [Draft notes / 说明草案](docs/RELEASE-0.3.0.md) · [Trial / 试用](docs/TRIAL.md)
+
 ## [v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) — 2026-12-28
 
 - Add an optional bilingual Tk desktop with asynchronous execution, discovery, tool checks, JSON and waveform viewing through external GTKWave.
 - Add the full adder, mux4, shift register, clock divider and PWM labs with self-checks, real traces, exercises and bilingual lessons.
 - Add community templates, contribution guidance, reproducible demos and isolated experimental macOS CI.
 - Keep CLI syntax, JSON v1, exit codes and trusted-local execution requirements unchanged.
-- [Release notes](docs/RELEASE-0.2.0.md) · [Trial guide](docs/TRIAL.md)
+- [Release notes](docs/RELEASE-0.2.0.md) · [Historical trial guide](https://github.com/juwazaton-lgtm/hdl-labkit/blob/v0.2.0/docs/TRIAL.md)
 
 ## [v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0)
 

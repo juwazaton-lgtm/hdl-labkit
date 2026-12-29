@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import tkinter as tk
 
+from hdl_labkit import __version__
 from hdl_labkit.gui import Workbench
 
 
@@ -172,6 +173,10 @@ def exercise(root, folder):
     app = Workbench(root, folder)
     wait(root, app)
     assert app.selected is None
+    expected = "v" + __version__
+    assert any(isinstance(w, tk.Label) and w["text"] == expected
+               for frame in root.winfo_children() for w in frame.winfo_children()), expected
+    print("Displayed GUI version matches module", expected)
     example = Path(__file__).resolve().parents[1] / "examples" / "counter"
     lab = folder / "new lab"
     shutil.copytree(example, lab)
@@ -247,8 +252,11 @@ def exercise(root, folder):
 
 if __name__ == "__main__":
     window = tk.Tk()
+    callback_errors = []
+    window.report_callback_exception = lambda kind, exc, tb: callback_errors.append(kind.__name__)
     try:
         with tempfile.TemporaryDirectory() as tmp:
             exercise(window, Path(tmp).resolve())
     finally:
         window.destroy()
+    assert not callback_errors, callback_errors

@@ -1,5 +1,9 @@
 # Usage feedback / 使用反馈
 
+For the v0.3.0 trial, specify the CI run or local build, OS, Python, Icarus and whether this was a fresh install or upgrade. Include expected and observed results, e.g. whether the editor opened the failing line and both cursors moved. No telemetry is collected.
+
+v0.3.0 试用请注明 CI 运行编号或本地构建、系统、Python、Icarus 和安装方式。说明操作、预期与实测，例如编辑器是否定位、双游标能否移动。工具不采集遥测。
+
 [Bug report](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml) · [Feature request](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=feature.yml) · [Usage feedback](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=first-run.yml)
 
 Choose the form that fits. Your submission will be public.

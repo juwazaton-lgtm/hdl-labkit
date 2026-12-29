@@ -1,11 +1,11 @@
 # Verilog lab catalog · Verilog 实验目录
 
 This checkout has eight labs. The original v0.1.0 archive has only the half-adder,
-counter and sequence detector. Use the v0.2.0 release with the CLI or GUI
+counter and sequence detector. Use the v0.3.0 candidate with the CLI or GUI
 for the five additional labs.
 
 当前源码包含八个实验。历史 v0.1.0 发行包只含半加器、计数器和序列检测器。
-安装 v0.2.0 wheel 后，在解压的源码包根目录启动 GUI 或使用 CLI。
+安装 v0.3.0 候选 wheel 后，在解压的源码包根目录启动 GUI 或使用 CLI。
 
 | Order · 顺序 | Lab · 实验 | Predict before running · 先想一想 |
 | --- | --- | --- |

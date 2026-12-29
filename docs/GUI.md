@@ -11,7 +11,7 @@ machines without Tk or a display.
 
 ## Install and launch
 
-Follow the [v0.2.0 quick start](GUIDE.md#quick-start) to install the wheel and unpack the examples.
+Follow the [v0.3.0 trial setup](GUIDE.md#quick-start) to install the wheel and unpack the examples.
 The v0.1.0 wheel predates the desktop.
 Use Python 3.10+ and a graphical desktop. Verify Tk first.
 
@@ -22,7 +22,7 @@ python -m tkinter
 Close the test window. On Windows enable Tcl/Tk in the Python installer if
 needed. For Ubuntu's system Python install `python3-tk`. With Homebrew install
 the matching Tk package, for example `python-tk@3.14` for Python 3.14.
-From the unpacked `hdl_labkit-0.2.0` directory, start the installed GUI.
+From the unpacked `hdl_labkit-0.3.0` directory, start the installed GUI.
 
 ```sh
 python -m hdl_labkit.gui
@@ -33,8 +33,10 @@ directory available separately. The wheel installs the app, not the examples.
 
 ## Edit a local project
 
-Install this checkout with `python -m pip install .` in a fresh environment and
-launch `hdl-labkit-gui`. The editor is absent from the historical v0.2.0 wheel.
+Use the v0.3.0 candidate for the editor and viewer. Earlier screenshots of the
+main window show the historical layout. The editor and viewer screenshots show
+the controls introduced since v0.2.0.
+
 **New** creates a template in a new folder. **Import** creates a separate copy.
 **Open lab.json** then **Edit** works in place. Use **Choose folder** and
 **Rescan** for a custom library or the original examples directory.
@@ -82,9 +84,7 @@ absolute paths. Redact these and any personal or course information before shari
 
 ## Built-in viewer
 
-This is a source checkout feature, absent from the published v0.2.0 wheel.
-In a fresh virtual environment run `python -m pip install .` from this checkout,
-then `hdl-labkit-gui`. Tk is required. macOS is unverified.
+Start `hdl-labkit-gui` with Tk. macOS is unverified.
 
 1. Use **Open VCD…** for an existing local file. Alternatively select the FSM lab,
    choose a fresh **Export VCD…** destination, confirm trusted HDL, run and

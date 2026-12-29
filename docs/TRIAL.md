@@ -1,33 +1,77 @@
-# Voluntary trial · v0.2.0 自愿试用
+# v0.3.0 trial · 候选版试用清单
 
-Download the three [v0.2.0 assets](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) together. Keep the old installation separate.
-[English setup and checksum commands](GUIDE.md#quick-start) · [中文环境与校验](README.zh-CN.md#快速入门)
+[Draft notes / 发布说明草案](RELEASE-0.3.0.md) · [English setup](GUIDE.md#platform-setup) · [中文环境准备](README.zh-CN.md#准备环境)
 
-1. Create a fresh virtual environment. Install Icarus and check the wheel and source hashes
-   against SHA256SUMS.txt and the build record. 使用新虚拟环境，确认两个包和校验清单来自同一构建。
-2. Run the commands below from the download folder. 在保存三个正式版附件的目录运行以下命令。
+## Get one build · 取得同一次构建
+
+1. Follow the maintainer's link to the required [CI run](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml).
+   Check the commit and all four Windows/Ubuntu jobs. Sign in to GitHub to
+   download **hdl-labkit-candidate** under Artifacts. Extract the ZIP into an
+   empty folder. The artifact expires after 14 days. For a local build use
+   its own three files and the hashes supplied separately by the maintainer.
+   请从维护者给出的必需 CI 运行页核对提交及四项测试。登录后下载同名构建产物，
+   解压到空目录。产物保留 14 天。本地构建应使用随附的三个文件和维护者另给的摘要。
+2. Expect `hdl_labkit-0.3.0-py3-none-any.whl`, `hdl_labkit-0.3.0.tar.gz` and
+   `SHA256SUMS.txt`. On Ubuntu run `sha256sum -c SHA256SUMS.txt`. On Windows
+   run `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell.
+   Match **both** hashes against the list and the corresponding build summary.
+   Stop on mismatch. Separate builds can differ. Do not mix files.
+   两个摘要均须与清单和对应构建记录一致。不同构建的摘要可能不同。不要混用，校验失败请停止。
+
+## Offline installation · 离线安装
+
+Prepare Python 3.10+, Icarus and optionally Tk first. From the download
+directory create a disposable environment with `python -m venv trial-env`.
+Activate it with `.\trial-env\Scripts\Activate.ps1` in PowerShell or
+`source trial-env/bin/activate` in Bash. Keep the same terminal open.
+
+请先准备 Python、Icarus 和可选的 Tk。在下载目录新建并激活独立虚拟环境。
+以下安装命令无需访问软件包索引。请先确认解压目标目录不存在。
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.3.0-py3-none-any.whl
 python -m pip check
-tar -xf hdl_labkit-0.2.0.tar.gz
-cd hdl_labkit-0.2.0
+python -m pip show hdl-labkit
 hdl-labkit doctor
+tar -xf hdl_labkit-0.3.0.tar.gz
+cd hdl_labkit-0.3.0
 hdl-labkit run examples/half_adder/lab.json
 hdl-labkit run examples/pwm/lab.json --json --vcd trial.vcd
-python -m hdl_labkit.gui
+hdl-labkit-gui
 ```
 
-3. Expect both tools, LABKIT_PASS, a JSON pass and a nonempty trace. Use a new filename
-   for each export. 记录实际结果，已有波形请换名，不要覆盖。没有 Tk 时可只试用 CLI。
-4. In the [GUI](GUI.md), check that eight labs appear. Review the sources, confirm trust,
-   choose a new VCD path and run a lab. Compare the log and JSON. Try switching themes.
-   [中文界面](GUI.zh-CN.md)应显示八个实验。核对波形，例如移位寄存器在 35 ns 保持 0010。
-5. Return to the parent directory and run `python -m pip uninstall hdl-labkit` in
-   this disposable environment. 卸载不会删除解压的实验和自己导出的波形。
+## Upgrade · 从 v0.2.0 升级
 
-Feedback is optional. Record only first-hand outcomes, including setup failures.
-Use the [feedback questions](FEEDBACK.md). Public issues can be read by anyone.
-Do not include personal paths, names, credentials, private HDL or raw logs.
-仅反馈亲自试用的情况。记录系统、版本、耗时、最小复现步骤和期望结果。
-公开前先脱敏，不愿公开时请勿创建 Issue。未经同意不要转发试用记录。
+For a separate test, install the [verified v0.2.0 wheel](RELEASE-0.2.0.md)
+in another disposable environment. Close the GUI and back up personal projects.
+From the candidate download folder run the commands below. Extract the matching
+0.3.0 examples separately. Avoid reusing an older examples folder.
+
+在另一独立环境中先安装已校验的 v0.2.0 wheel，关闭 GUI，备份个人工程。
+从候选包目录运行下列命令。请单独解压配套实验目录，不要覆盖旧实验。
+
+```sh
+python -m pip install --no-index --no-deps --upgrade ./hdl_labkit-0.3.0-py3-none-any.whl
+python -m pip check
+python -m pip show hdl-labkit
+hdl-labkit doctor
+```
+
+## Try both environments · 两种安装方式均请核对
+
+- [ ] Version 0.3.0, both simulators visible, half-adder LABKIT_PASS and PWM JSON
+      v1 pass with a nonempty VCD. Use a fresh filename on each run.
+      确认版本、工具、半加器自检、PWM 报告和非空波形，每次导出换新文件名。
+- [ ] Start the GUI in the extracted folder. Confirm eight labs, both languages
+      and both themes. Review trusted HDL before running. Compare log and JSON.
+      从解压目录启动，确认八个实验、中英文及深浅主题。审阅代码再确认信任，核对日志与 JSON。
+- [ ] Export the FSM trace, open the viewer and measure 35 to 55 ns on
+      `tb.detected`. Expect Δt = 20 ns. 导出 FSM 波形，用双游标核对前两个上升沿。
+- [ ] Follow the [comparator exercise](CUSTOM.md). Create, save, break, locate,
+      repair, re-run and view the export. Import a copy and check trust is cleared.
+      按教程复现通过、失败、定位、修复和查看波形。导入副本后确认未自动勾选信任。
+- [ ] Close the app. Outside the extracted folder run `python -m pip uninstall hdl-labkit`
+      in the disposable environment. Confirm `python -m pip show hdl-labkit`
+      no longer finds the package. 卸载应保留个人工程、解压文件和导出波形。
+- [ ] Share optional [first-hand feedback](FEEDBACK.md). Redact personal details
+      and paths. 自愿反馈，勿上传私人代码、原始日志或凭据。

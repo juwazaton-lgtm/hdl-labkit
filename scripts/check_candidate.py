@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import tarfile
+from configparser import ConfigParser
 from email.parser import BytesParser
 from pathlib import Path
 from zipfile import ZipFile
@@ -9,7 +10,7 @@ from zipfile import ZipFile
 from check_wheel import LABS, NEW_LABS, ROOT, check_metadata, require
 
 DIST = ROOT / "dist"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 NAME = f"hdl_labkit-{VERSION}"
 WHEEL = DIST / f"{NAME}-py3-none-any.whl"
 SDIST = DIST / f"{NAME}.tar.gz"
@@ -22,7 +23,7 @@ SOURCES = {
     DEMO, "examples/half_adder/README.md", "examples/half_adder/waveform.svg",
     "examples/counter/waveform.svg",
     "docs/GUI.md", "docs/GUI.zh-CN.md", "scripts/check_gui.py", "tests/test_gui.py",
-    *SCREENSHOTS, "docs/TRIAL.md", "docs/RELEASE-0.2.0.md",
+    *SCREENSHOTS, "docs/TRIAL.md", "docs/RELEASE-0.2.0.md", "docs/RELEASE-0.3.0.md",
     "pyproject.toml", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
     "MANIFEST.in", "scripts/check_wheel.py", "scripts/check_candidate.py",
     "docs/TEACHING.md", "docs/media/fsm.svg", "docs/media/terminal.svg",
@@ -60,7 +61,8 @@ def check_files(files, expected, generated):
 
 def audit():
     require(check_metadata(WHEEL) == VERSION, "Wrong candidate version")
-    for path in ("README.md", "docs/README.zh-CN.md", "CHANGELOG.md"):
+    for path in ("README.md", "docs/README.zh-CN.md", "CHANGELOG.md",
+                 "docs/TRIAL.md", f"docs/RELEASE-{VERSION}.md"):
         require(f"v{VERSION}" in (ROOT / path).read_text(encoding="utf-8"),
                 f"Missing candidate version in {path}")
 
@@ -72,6 +74,12 @@ def audit():
         files = {item.filename: archive.read(item) for item in archive.infolist()}
         require(len(files) == len(archive.infolist()), "Duplicate wheel member")
         check_files(files, expected, generated)
+        points = ConfigParser(interpolation=None)
+        points.read_string(files[info + "entry_points.txt"].decode("utf-8"))
+        require(dict(points["console_scripts"]) == {
+            "hdl-labkit": "hdl_labkit.cli:main",
+            "hdl-labkit-gui": "hdl_labkit.gui:main",
+        }, "Unexpected CLI or GUI entry point")
 
     with tarfile.open(SDIST) as archive:
         files = {}
