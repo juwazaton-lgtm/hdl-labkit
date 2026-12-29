@@ -7,7 +7,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import __version__, desktop
+from . import __version__, desktop, projects
 
 # Import Tk only for the desktop command. Headless builds can use the full CLI.
 try:
@@ -75,6 +75,8 @@ def palette(dark):
 class Workbench:
     def __init__(self, root, folder=None):
         self.root = root
+        self.editor = None
+        self.lab_name = None
         self.icon = tk.PhotoImage(master=root, width=32, height=32)
         self.icon.put("#007770", to=(0, 0, 32, 32))
         for rect in [(4, 18, 11, 21), (9, 9, 12, 21), (10, 9, 19, 12),
@@ -174,6 +176,14 @@ class Workbench:
         self.button(actions, self.t("refresh"), lambda: self.scan(self.folder),
                     enabled=bool(self.folder)).pack(side="right")
         self.button(bar, self.t("file"), self.choose_file, active=True).pack(fill="x", padx=16, pady=10)
+        row = self.box(bar)
+        row.pack(fill="x", padx=16, pady=(0, 6))
+        self.button(row, "新建" if self.zh else "New", self.new_lab).pack(side="left")
+        self.button(row, "导入" if self.zh else "Import",
+                    lambda: self.new_lab(True)).pack(side="left", padx=4)
+        self.edit_button = self.button(row, "编辑" if self.zh else "Edit",
+                                       self.edit_lab, enabled=bool(self.selected))
+        self.edit_button.pack(side="right")
         tools = self.box(bar)
         tools.pack(side="bottom", fill="x", padx=16, pady=(8, 16))
         self.box(tools, "edge").pack(fill="x", ipady=1, pady=(0, 12))
@@ -219,7 +229,7 @@ class Workbench:
         self.run_button = self.button(top, self.t("running" if self.busy == "running" else "run"),
                                       self.run, primary=True, enabled=bool(self.selected))
         self.run_button.pack(side="right")
-        name = self.selected.parent.name if self.selected else self.t("empty")
+        name = (self.lab_name or self.selected.parent.name) if self.selected else self.t("empty")
         self.label(top, name, 17 if self.selected else 12, bold=True).pack(side="left", fill="x", expand=True)
         self.path_label(card, self.selected or self.folder or "lab.json").pack(fill="x", padx=20, pady=(1, 12))
         settings = self.box(card)
@@ -334,6 +344,25 @@ class Workbench:
         if name:
             self.scan(Path(name))
 
+    def new_lab(self, importing=False):
+        from .editor import create
+        create(self, importing)
+
+    def edit_lab(self):
+        from .editor import open_editor
+        open_editor(self)
+
+    def preferences(self):
+        self.lab_name = None
+        self.timeout.set("15")
+        if self.selected:
+            try:
+                doc = projects.settings(self.selected)
+                self.lab_name = doc.get("name")
+                self.timeout.set(str(doc.get("timeout", 15)))
+            except (ValueError, OSError):
+                pass  # Validation errors are reported on edit or run.
+
     def choose_file(self):
         name = filedialog.askopenfilename(parent=self.root, filetypes=[("lab.json", "lab.json")])
         if name:
@@ -364,6 +393,7 @@ class Workbench:
 
     def select(self, path):
         self.selected = path
+        self.preferences()
         self.output = None
         self.trust.set(False)
         self.reset_results()
@@ -397,7 +427,7 @@ class Workbench:
             self.draw()
             return
         self.environment = desktop.tools()
-        self.start("running", desktop.simulate, self.selected, int(self.timeout.get()),
+        self.start("running", projects.run, self.selected, int(self.timeout.get()),
                    self.output, trusted=self.trust.get())
 
     def start(self, kind, function, *args, **kwargs):
@@ -428,6 +458,7 @@ class Workbench:
         elif kind == "scanning":
             self.labs = value
             self.selected = value[0] if value else None
+            self.preferences()
         else:
             self.report = value
             self.elapsed = time.monotonic() - self.started
@@ -459,6 +490,10 @@ class Workbench:
             self.draw()
 
     def close(self):
+        if self.editor and self.editor.winfo_exists():
+            self.editor.finish()
+            if self.editor.winfo_exists():
+                return
         if self.busy:
             self.notice = self.t("wait")
             self.draw()

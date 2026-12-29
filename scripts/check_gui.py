@@ -78,6 +78,96 @@ def check_viewer(root, app, trace):
     print("Tk viewer: export, selection, cursors, zoom, pan, theme, reopen, cancel, error OK")
 
 
+def check_editor(root, app, folder):
+    with patch("tkinter.simpledialog.askinteger", return_value=None):
+        app.new_lab()
+    original = app.selected
+    with patch("tkinter.simpledialog.askinteger", return_value=1), \
+            patch("tkinter.simpledialog.askstring", return_value="classroom"), \
+            patch("tkinter.filedialog.askdirectory", return_value=str(folder)):
+        app.new_lab()
+    root.update()
+    assert app.selected != original and not app.trust.get()
+    editor = app.editor
+    assert editor.name == "compare4.v" and editor.gutter.find_all()
+    assert editor.text.tag_ranges("keyword")
+    editor.style("dark")
+    editor.style("zh")
+    editor.text.insert("end", "// unsaved")
+    with patch("tkinter.messagebox.askyesnocancel", return_value=None):
+        editor.finish()
+    assert editor.winfo_exists() and editor.dirty()
+    with patch("tkinter.messagebox.askyesnocancel", return_value=False):
+        editor.files.selection_clear(0, "end")
+        editor.files.selection_set(0)
+        editor.files.event_generate("<<ListboxSelect>>")
+        root.update()
+    assert editor.name == "lab.json"
+    config = json.loads(editor.content())
+    config.update(timeout=20, name="Comparator")
+    editor.text.delete("1.0", "end")
+    editor.text.insert("1.0", json.dumps(config))
+    assert editor.save()
+    with patch("tkinter.simpledialog.askstring", return_value="notes.sv"):
+        editor.new()
+    assert editor.name == "notes.sv"
+    editor.text.insert("end", "// additional source")
+    assert editor.save()
+    editor.finish()
+    assert app.timeout.get() == "20" and app.lab_name == "Comparator"
+    app.run_button.invoke()
+    assert app.error and not app.report
+    app.trust.set(True)
+    app.run_button.invoke()
+    wait(root, app)
+    assert app.report["status"] == "pass"
+    app.edit_button.invoke()
+    editor = app.editor
+    assert not app.trust.get()
+    good = editor.content()
+    editor.text.delete("1.0", "end")
+    editor.text.insert("1.0", good.replace("a > b", "a >= b"))
+    with patch("tkinter.messagebox.askyesnocancel", return_value=True):
+        editor.finish()
+    assert not app.report
+    app.trust.set(True)
+    app.run_button.invoke()
+    wait(root, app)
+    assert app.report["status"] == "fail"
+    app.edit_button.invoke()
+    editor = app.editor
+    assert editor.name == "tb.v" and editor.text.index("insert") == "22.0"
+    with patch("tkinter.filedialog.askopenfilename",
+               return_value=str(app.selected.parent / "compare4.v")):
+        editor.browse()
+    editor.text.delete("1.0", "end")
+    editor.text.insert("1.0", good)
+    assert editor.save()
+    editor.finish()
+    target = folder / "repaired.vcd"
+    with patch("tkinter.filedialog.asksaveasfilename", return_value=str(target)):
+        app.choose_output()
+    app.trust.set(True)
+    app.run_button.invoke()
+    wait(root, app)
+    app.show("json")
+    assert json.loads(app.console.get("1.0", "end"))["status"] == "pass"
+    app.wave_button.invoke()
+    wait(root, app.wave)
+    assert app.wave.wave.time(app.wave.wave.end, "ns") == 256 and app.wave.canvas.find_all()
+    app.wave.destroy()
+    with patch("tkinter.filedialog.askopenfilename", return_value=str(app.selected)), \
+            patch("tkinter.simpledialog.askstring", return_value="copy"), \
+            patch("tkinter.filedialog.askdirectory", return_value=str(folder)):
+        app.new_lab(True)
+    assert not app.trust.get() and not app.report
+    app.editor.finish()
+    app.scan(folder)
+    wait(root, app)
+    assert {"classroom", "copy"} <= {path.parent.name for path in app.labs}
+    print("Tk editor: create, edit, trust, PASS/FAIL/repair, JSON, viewer, import, rescan OK")
+
+
 def exercise(root, folder):
     app = Workbench(root, folder)
     wait(root, app)
@@ -151,6 +241,7 @@ def exercise(root, folder):
         assert Path(report["vcd"]) == target == app.trace.path
         assert b"$dumpvars" in target.read_bytes()
         print(path.parent.name, "Tk PASS, JSON v1, VCD bytes", target.stat().st_size)
+    check_editor(root, app, folder)
     print("Tk scan, trust, timeout, languages, themes, log, JSON, VCD, PASS/FAIL/ERROR OK")
 
 

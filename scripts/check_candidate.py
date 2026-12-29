@@ -13,10 +13,12 @@ VERSION = "0.2.0"
 NAME = f"hdl_labkit-{VERSION}"
 WHEEL = DIST / f"{NAME}-py3-none-any.whl"
 SDIST = DIST / f"{NAME}.tar.gz"
-MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py", "desktop.py", "gui.py", "waveform.py", "viewer.py"}
-SCREENSHOTS = {"docs/gui/light.png", "docs/gui/dark.png", "docs/gui/waves.png"}
+MODULES = {"__init__.py", "__main__.py", "cli.py", "vcd.py", "desktop.py", "gui.py", "waveform.py", "viewer.py",
+           "projects.py", "editor.py", "templates.py"}
+SCREENSHOTS = {"docs/gui/light.png", "docs/gui/dark.png", "docs/gui/waves.png", "docs/gui/editor.png"}
 DEMO = "docs/media/fsm-demo.gif"
 SOURCES = {
+    "docs/CUSTOM.md", "tests/test_projects.py",
     DEMO, "examples/half_adder/README.md", "examples/half_adder/waveform.svg",
     "examples/counter/waveform.svg",
     "docs/GUI.md", "docs/GUI.zh-CN.md", "scripts/check_gui.py", "tests/test_gui.py",

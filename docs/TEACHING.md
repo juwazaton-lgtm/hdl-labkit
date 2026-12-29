@@ -47,6 +47,24 @@ replace each `gtkwave` command below with **Open VCD…**. macOS remains unverif
 Ask why the first two FSM pulses are only two clocks apart. The last 1 of 101
 also starts the next match. 为什么两次检测只相隔两拍？第一个 101 末尾的 1 也是下一次匹配的起点。
 
+## Custom lab · 自定义实验
+
+Allow 15 minutes after the adders for the [four-bit comparator](CUSTOM.md).
+Ask students to predict the three flags for (0, 0), (1, 0) and (0, 1), then
+run all 256 pairs. Replace strict greater with greater-or-equal in a personal
+copy. Explain why the error points at the bench. Restore the design and show
+the 16 ns → 17 ns transition. Collect only a redacted observation table.
+
+加法器之后可安排 15 分钟完成[四位比较器](CUSTOM.md)。先预测三组输入，再跑 256 组自检。
+在个人副本中把严格大于改成大于等于，解释为什么报错位置在测试平台。修复后观察 16 ns
+到 17 ns 的变化。只提交脱敏后的观察表。
+
+| a, b | greater, equal, less · 参考答案 |
+|---|---|
+| 0, 0 | 010 |
+| 1, 0 | 100 |
+| 0, 1 | 001 |
+
 ## Teaching plan · 课堂安排
 
 This is a functional simulation course for beginning digital logic, EDA and Verilog students.

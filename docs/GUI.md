@@ -31,6 +31,22 @@ python -m hdl_labkit.gui
 The `hdl-labkit-gui` command opens the same window. Keep the trusted lab
 directory available separately. The wheel installs the app, not the examples.
 
+## Edit a local project
+
+Install this checkout with `python -m pip install .` in a fresh environment and
+launch `hdl-labkit-gui`. The editor is absent from the historical v0.2.0 wheel.
+**New** creates a template in a new folder. **Import** creates a separate copy.
+**Open lab.json** then **Edit** works in place. Use **Choose folder** and
+**Rescan** for a custom library or the original examples directory.
+
+Select a file on the left, edit and press Ctrl+S. Set the name, simulation top,
+ordered source list and timeout in lab.json. **Back to simulator** returns to
+the usual trust, export and JSON controls. After a failure click **Edit** to
+follow a recognized diagnostic. Check the original log when no location matches.
+See the [comparator walkthrough and file limits](CUSTOM.md).
+
+![Verilog editor with the original self-checking comparator bench](gui/editor.png)
+
 ## Run a lab
 
 1. **Check** shows the active Python version and whether the executable
