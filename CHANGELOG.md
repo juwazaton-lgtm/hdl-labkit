@@ -1,13 +1,13 @@
 # Changelog
 
-## v0.3.0 · Unreleased candidate / 未发布候选版
+## [v0.3.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) — 2026-12-29
 
 - Inspect local digital VCD files in Tk with signal filtering, bus formats, zoom and dual cursors.
 - Create or import labs, edit Verilog and testbenches, and locate recognized Icarus failures. Added comparator, toggle and blank templates.
 - Expanded bilingual setup and teaching guides with circuit drawings, measured traces, an FSM demo and classroom exercises.
 - Added repository Skills for maintainers and installed Tk checks on Windows alongside Ubuntu.
 - 保留八个实验、CLI、JSON v1 和退出码。新增内置波形查看器、自定义工程与编辑器，补充双语教学素材和自动化验收。
-- [Draft notes / 说明草案](docs/RELEASE-0.3.0.md) · [Trial / 试用](docs/TRIAL.md)
+- [Release notes / 发布说明](docs/RELEASE-0.3.0.md) · [Trial / 试用](docs/TRIAL.md)
 
 ## [v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) — 2026-12-28
 

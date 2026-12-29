@@ -6,40 +6,32 @@
 
 [English](../README.md) · [教学指南](TEACHING.md) · [命令行参考](GUIDE.md)
 
-**在自己的电脑上跑通第一个 Verilog 电路。** HDL LabKit 用 Icarus Verilog 仿真八个原创数字电路。
-每个实验都带自检式测试平台，既能告诉你结果是否正确，也能导出波形，让你逐拍观察信号变化。
+**在自己的电脑上编写、仿真和调试 Verilog 电路。** 从八个原创自检实验开始，或在中英文 Verilog 编辑器里创建自己的工程。使用 Icarus Verilog 仿真后，打开内置 VCD 波形查看器，用双游标测量两个边沿的时间差。无需 FPGA 开发板或云账号。
 
-电子信息、数字电路和 FPGA 初学者可以从真值表开始，无需开发板。教师可以使用[教学指南](TEACHING.md)组织课堂练习，
-也可用 JSON v1 批量检查可信实验。命令行和中英文桌面界面都在本地运行，无需云账号或 API 密钥。
+**[下载 v0.3.0 正式版](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0)** · [快速入门](#快速入门) · [安装与升级](TRIAL.md) · [发布说明](RELEASE-0.3.0.md)
 
-**v0.3.0 试用候选版，尚未正式发布** · [安装与升级](TRIAL.md) · [发布说明草案](RELEASE-0.3.0.md)
+![内置查看器实测 101 检测器，游标位于 35 ns 和 55 ns](gui/waves.png)
 
-[最新正式版 v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) · [常见问题](#常见问题)
+**为什么五位输入能匹配两次？** `10101` 中间的 1 被两次匹配共用。图中 `tb.detected` 的前两个上升沿相隔 **20 ns**。[动手测量](GUI.zh-CN.md#内置查看器) · [观看 15 秒 GTKWave 演示](TEACHING.md#demo)
 
-必需 CI 覆盖 Windows 和 Ubuntu 的 Python 3.10、3.14。**macOS 尚未验证。**
-只运行可信的 HDL。超时限制不能隔离恶意代码。
+| 适用人群 | 建议起点 |
+| --- | --- |
+| 学生 | [运行半加器](#快速入门)，用真值表核对四组输入。 |
+| 教师 | 用结构图、实测波形和练习安排一节 [45–90 分钟实验课](TEACHING.md)。 |
+| FPGA 初学者 | 先观察[计数器回绕与复位](../examples/counter/README.md)，再[修改比较器](CUSTOM.md)，上板前练习定位自检失败。 |
 
-**[观看 15 秒 FSM 操作演示](TEACHING.md#demo)** · [八个图解实验](../examples/README.md)
-
-**[内置 VCD 查看器](GUI.zh-CN.md#内置查看器)**
-
-安装候选版后启动 `hdl-labkit-gui`。点击 **打开 VCD…**，或成功导出后点击 **查看波形**，即可在本机测量两个边沿的时间差、比较总线及观察 X/Z。已发布的 v0.2.0 安装包不含此功能。macOS 尚未验证。
-
-**[动手创建四位比较器](CUSTOM.md)**。候选版桌面支持组合逻辑、时序逻辑和空白模板。
-编写 Verilog 和自检代码，复现失败，再用波形验证修复。用 **导入** 建立本地工程副本。
+Windows 和 Ubuntu 已通过 Python 3.10、3.14 发布验收。**macOS 尚未验证。** 只运行可信 HDL，超时限制不是安全沙箱。
 
 ## 快速入门
 
 ### 首次准备
 
-1. 将[试用包](TRIAL.md)中的 wheel、源码包和 SHA256SUMS.txt 解压到同一个空文件夹。
-   请选用文件名以 `hdl_labkit-` 开头的两个包，GitHub 自动生成的 Source code 压缩包不在校验清单中。
-   在该目录运行 PowerShell 命令 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` 并逐项比对，
-   macOS 使用 `shasum -a 256 -c SHA256SUMS.txt`，Linux 使用 `sha256sum -c SHA256SUMS.txt`。
-   两个摘要均须与同一次 CI 构建摘要及校验清单一致。若不一致，请停止安装。
+1. 从 [v0.3.0 正式版](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) 将以下三个文件保存到同一空目录。请勿使用 GitHub 自动生成的 Source code 压缩包。
 
-2. 按 [Windows](#windows) 或 [Ubuntu](#ubuntu) 步骤准备 Python 3.10+、虚拟环境和 Icarus Verilog。
-   在下载目录打开终端，完成准备后保持在同一窗口。
+   [安装包 wheel](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0-py3-none-any.whl) · [实验与教材 tar.gz](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0.tar.gz) · [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/SHA256SUMS.txt)
+
+2. PowerShell 运行 `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`，Ubuntu 运行 `sha256sum -c SHA256SUMS.txt`。两个摘要均须与清单及[正式发布说明](RELEASE-0.3.0.md)一致，否则停止安装。
+3. 按 [Windows](#windows) 或 [Ubuntu](#ubuntu) 步骤准备 Python 3.10+、虚拟环境及 Icarus。保持当前终端和下载目录。仅使用命令行时无需 Tk。
 
 ### 五分钟看懂第一张波形
 
@@ -64,19 +56,14 @@ hdl-labkit run examples/half_adder/lab.json --json --vcd half-adder.vcd
 ```
 
 检查 JSON 中的 `"status": "pass"`、`"exit_code": 0` 和 `vcd` 路径。
-若已安装 GTKWave，运行 `gtkwave half-adder.vcd`，展开 `tb`，添加 `a`、`b`、`sum`、`carry`。
-在 3 ns 时，两个输入都为 1，和变为 0，进位变为 1。可对照[半加器真值表](TEACHING.md)。
+仅使用命令行也可以完成前两步，导出的文件可留待稍后查看。
 
-**3. 打开桌面界面。** 有图形桌面和 Tk 时运行
+**3. 读波形。** 运行 `hdl-labkit-gui`，切换到中文，点击 **打开 VCD…**，选择 `half-adder.vcd`。
+找到 `tb.a`、`tb.b`、`tb.sum` 和 `tb.carry`。3 ns 时两个输入均为 1，和变为 0，进位变为 1。[核对真值表](../examples/half_adder/README.md)。
 
-```sh
-python -m hdl_labkit.gui
-```
+**4. 改一次电路。** 点击 **新建**，选模板 **1** 创建[四位比较器](CUSTOM.md)。修改比较表达式，保存并返回仿真。审阅文件后确认信任，运行自检，查看 JSON 报告，再按错误行号查找问题。若要保留原工程，用 **导入** 创建副本。
 
-[图形界面](GUI.zh-CN.md)自动扫描 `examples/`。切换到中文，选中 `half_adder`，检查文件后勾选信任，
-点击 **运行仿真**，应显示 **PASS**。没有 Tk 也能用命令行完成前两步。
-
-![桌面界面列出八个实验并显示移位寄存器的 JSON 报告](gui/dark.png)
+![Verilog 编辑器中带行号的四位比较器自检代码](gui/editor.png)
 
 ## 八个原创实验
 
@@ -166,8 +153,8 @@ python3.14 -m venv .venv
 ## 导出和查看 VCD 波形
 
 [八个实验的教学目录](../examples/README.md)包含五个在 v0.1.0 发布后新增的实验。
-请在 v0.3.0 候选源码包根目录运行。历史版本 v0.1.0 只包含三个实验。
-八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。候选版也可直接用内置查看器。
+请在 v0.3.0 正式源码包根目录运行。历史版本 v0.1.0 只包含三个实验。
+八个实验均支持 `--vcd 文件名`。默认不生成波形。可以将仿真结果导出到新文件，再用单独安装的 GTKWave 打开。也可直接用内置查看器。
 
 ```sh
 hdl-labkit run examples/fsm/lab.json --vcd detector.vcd --json

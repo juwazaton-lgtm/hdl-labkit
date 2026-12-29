@@ -1,22 +1,22 @@
-# v0.3.0 trial · 候选版试用清单
+# v0.3.0 · Install, upgrade and try / 正式版安装、升级与试用
 
-[Draft notes / 发布说明草案](RELEASE-0.3.0.md) · [English setup](GUIDE.md#platform-setup) · [中文环境准备](README.zh-CN.md#准备环境)
+[Release notes / 发布说明](RELEASE-0.3.0.md) · [English setup](GUIDE.md#platform-setup) · [中文环境准备](README.zh-CN.md#准备环境)
 
-## Get one build · 取得同一次构建
+## Download · 下载
 
-1. Follow the maintainer's link to the required [CI run](https://github.com/juwazaton-lgtm/hdl-labkit/actions/workflows/ci.yml).
-   Check the commit and all four Windows/Ubuntu jobs. Sign in to GitHub to
-   download **hdl-labkit-candidate** under Artifacts. Extract the ZIP into an
-   empty folder. The artifact expires after 14 days. For a local build use
-   its own three files and the hashes supplied separately by the maintainer.
-   请从维护者给出的必需 CI 运行页核对提交及四项测试。登录后下载同名构建产物，
-   解压到空目录。产物保留 14 天。本地构建应使用随附的三个文件和维护者另给的摘要。
-2. Expect `hdl_labkit-0.3.0-py3-none-any.whl`, `hdl_labkit-0.3.0.tar.gz` and
-   `SHA256SUMS.txt`. On Ubuntu run `sha256sum -c SHA256SUMS.txt`. On Windows
-   run `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path` in PowerShell.
-   Match **both** hashes against the list and the corresponding build summary.
-   Stop on mismatch. Separate builds can differ. Do not mix files.
-   两个摘要均须与清单和对应构建记录一致。不同构建的摘要可能不同。不要混用，校验失败请停止。
+Save the following three files from [GitHub Releases v0.3.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) in a new folder.
+Skip GitHub's automatic source snapshots. No CI download is needed.
+
+从正式发布页下载以下三个附件，保存在同一空目录。请勿使用 GitHub 自动生成的 Source code 压缩包。
+
+- [hdl_labkit-0.3.0-py3-none-any.whl](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0-py3-none-any.whl) — CLI and desktop / 程序
+- [hdl_labkit-0.3.0.tar.gz](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0.tar.gz) — eight labs and teaching materials / 八个实验及教材
+- [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/SHA256SUMS.txt) — checksums / 校验清单
+
+In PowerShell run `Get-FileHash *.whl,*.tar.gz | Format-List Hash,Path`.
+On Ubuntu run `sha256sum -c SHA256SUMS.txt`. Compare both hashes with the
+[release table](RELEASE-0.3.0.md). Stop if either differs.
+核对两个摘要与正式版校验清单及发布说明是否一致。任一不符请停止安装。
 
 ## Offline installation · 离线安装
 
@@ -44,11 +44,11 @@ hdl-labkit-gui
 
 For a separate test, install the [verified v0.2.0 wheel](RELEASE-0.2.0.md)
 in another disposable environment. Close the GUI and back up personal projects.
-From the candidate download folder run the commands below. Extract the matching
+From the v0.3.0 download folder run the commands below. Extract the matching
 0.3.0 examples separately. Avoid reusing an older examples folder.
 
 在另一独立环境中先安装已校验的 v0.2.0 wheel，关闭 GUI，备份个人工程。
-从候选包目录运行下列命令。请单独解压配套实验目录，不要覆盖旧实验。
+从 v0.3.0 下载目录运行下列命令。请单独解压配套实验目录，不要覆盖旧实验。
 
 ```sh
 python -m pip install --no-index --no-deps --upgrade ./hdl_labkit-0.3.0-py3-none-any.whl

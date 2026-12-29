@@ -1,13 +1,33 @@
-# HDL LabKit v0.3.0 · Draft release notes / 发布说明草案
+# HDL LabKit v0.3.0 · Release notes / 正式版发布说明
 
-**Unpublished trial candidate.** Package metadata reads 0.3.0 for acceptance
-testing. No v0.3.0 tag, GitHub Release or PyPI upload is implied. The latest
-official release is [v0.2.0](RELEASE-0.2.0.md).
+**[Released on GitHub / 正式发布](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) · 2026-12-29** · [Commit / 发布提交](https://github.com/juwazaton-lgtm/hdl-labkit/commit/339034cb701f55d922ca2286a1ba90e2cb1751a9)
 
-**尚未正式发布。** 试用包元数据为 0.3.0，供验收。没有创建 v0.3.0 标签、GitHub Release
-或 PyPI 发布。当前正式版仍为 [v0.2.0](RELEASE-0.2.0.md)。
+[Install or upgrade / 安装与升级](TRIAL.md) · [Feedback / 使用反馈](FEEDBACK.md) · [Previous release / 上一版](RELEASE-0.2.0.md)
 
-[Install, upgrade and try / 安装、升级与试用](TRIAL.md) · [Feedback / 反馈](FEEDBACK.md)
+## Downloads and verification · 下载与校验
+
+| Release file · 正式附件 | SHA256 |
+| --- | --- |
+| [hdl_labkit-0.3.0-py3-none-any.whl](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0-py3-none-any.whl) | `6ab76e9ed3ec3d182b6033a9eb2d753ea3c26e87b67d84bba00c59095d4a7c83` |
+| [hdl_labkit-0.3.0.tar.gz](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/hdl_labkit-0.3.0.tar.gz) | `288de230477b2ac4da8b7a3da012e39deff2cde3179a9b48ad7572faf05b8c66` |
+
+Compare both files with [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.3.0/SHA256SUMS.txt). The wheel installs the CLI and desktop.
+The source distribution includes the eight labs, exercises and teaching materials.
+The archive contains the documentation snapshot from before publication. Use the
+[current installation guide](https://github.com/juwazaton-lgtm/hdl-labkit/blob/main/docs/TRIAL.md) for download instructions.
+
+请核对两个文件与校验清单的摘要。wheel 安装命令行和桌面程序，源码包提供八个实验与教学资料。
+正式附件内的说明保留了发布前的文字，下载和安装请以[在线中文指南](https://github.com/juwazaton-lgtm/hdl-labkit/blob/main/docs/README.zh-CN.md)为准。
+
+## Release verification · 发布验证
+
+[Windows and Ubuntu CI](https://github.com/juwazaton-lgtm/hdl-labkit/actions/runs/52461401194) passed all 77 tests on each OS with Python 3.10 and 3.14.
+That is **308 test executions, zero skips** across four environments. Installed Tk checks also passed.
+Both [experimental macOS jobs](https://github.com/juwazaton-lgtm/hdl-labkit/actions/runs/52461401266) were cancelled before any test steps ran.
+**macOS is unverified.**
+
+Windows 和 Ubuntu 分别搭配 Python 3.10、3.14，共四组，每组 77 项全部通过，
+累计执行 308 次，零跳过。安装后的 Tk 交互检查也通过。两组 macOS 任务均在测试开始前取消，**macOS 尚未验证**。
 
 ## Since v0.2.0 · 本次变化
 
@@ -30,12 +50,9 @@ Python 3.10+, Icarus Verilog on PATH and a graphical Tk installation for the
 desktop. No required third-party Python runtime packages. MIT license. CLI
 arguments, JSON v1 and exit codes 0/1/2 are unchanged. The wheel installs
 the program. Extract the matching source archive for examples and lessons.
-Required checks cover Windows and Ubuntu with Python 3.10 and 3.14. Check the
-exact PR run for outcomes. **macOS is experimental and unverified.**
 
 需要 Python 3.10+ 和 Icarus，桌面需 Tk 及图形环境。MIT 许可证，无新增 Python 运行时依赖。
-CLI、JSON v1 和退出码 0/1/2 不变。实验与教材在配套源码包中。必需 CI 覆盖 Windows、
-Ubuntu 的 Python 3.10 和 3.14，结果见对应 PR。**macOS 独立实验性验证，尚未确认兼容。**
+CLI、JSON v1 和退出码 0/1/2 不变。实验与教材在配套源码包中。
 
 - Digital ASCII VCD subset. At most 8 MiB, 1,024 declarations, 256 bits per
   signal, 200,000 changes and eight displayed rows. Dense views summarize activity.

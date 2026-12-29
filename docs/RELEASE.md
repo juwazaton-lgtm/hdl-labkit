@@ -1,9 +1,12 @@
 # Release checklist
 
-[v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0) and [v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) are public. Preserve both tags and all release assets.
-Review the [v0.3.0 draft](RELEASE-0.3.0.md) and the [trial guide](TRIAL.md).
+[v0.1.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.1.0), [v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) and [v0.3.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.3.0) are public. Preserve all tags and assets.
+For v0.3.0 use the [published checksums](RELEASE-0.3.0.md) and [installation guide](TRIAL.md).
+
+## Maintainer checks for the next release
+
 - [ ] Confirm GUI discovery, JSON v1 and VCD exports for all eight labs. Review all screenshots and GIF frames for private paths.
-- [ ] Check clean install, upgrade from v0.2.0, uninstall and legacy CLI behavior. Record real trial blockers only.
+- [ ] Check clean install, upgrade from v0.3.0, uninstall and legacy CLI behavior. Record real trial blockers only.
 CI artifacts and logs for a public repository may be visible to anyone.
 
 - [ ] Check the comparator failure and repair, import, trust reset, editor prompts and both waveform cursors.
