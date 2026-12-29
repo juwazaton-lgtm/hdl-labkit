@@ -2,13 +2,11 @@
 
 [Desktop](GUI.md) · [桌面指南](GUI.zh-CN.md) · [Teaching guide](TEACHING.md)
 
-Use a checkout containing the editor. In a fresh environment with Tk and Icarus,
-run `python -m pip install .` at the repository root, then `hdl-labkit-gui`.
-The released v0.2.0 wheel predates the editor. macOS remains unverified.
+Install the [v0.3.0 trial](TRIAL.md) with Tk and Icarus. Start `hdl-labkit-gui`.
+The published v0.2.0 wheel predates the editor. macOS remains unverified.
 
-请使用含编辑器的源码，在带 Tk 和 Icarus 的新虚拟环境中，从仓库根目录运行
-`python -m pip install .`，再启动 `hdl-labkit-gui`。v0.2.0 正式包不含编辑器。
-macOS 尚未验证。
+安装 [v0.3.0 试用包](TRIAL.md)，准备 Tk 和 Icarus，启动 `hdl-labkit-gui`。
+v0.2.0 正式包不含编辑器。macOS 尚未验证。
 
 ![Windows Tk editor showing the actual comparator bench · 比较器自检代码实拍](gui/editor.png)
 

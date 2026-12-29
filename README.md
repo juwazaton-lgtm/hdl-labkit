@@ -14,20 +14,22 @@ Students can check a truth table before trying an FPGA board. Instructors can us
 the [lessons](docs/TEACHING.md) in class or collect JSON v1 results from trusted labs.
 Choose the terminal or the bilingual Tk desktop. No board, cloud account or API key is required.
 
-**[Download v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0)** · [Release notes](docs/RELEASE-0.2.0.md) · [Troubleshooting](docs/GUIDE.md#troubleshooting)
+**v0.3.0 trial candidate · unpublished** · [Install or upgrade](docs/TRIAL.md) · [Draft notes](docs/RELEASE-0.3.0.md)
 
-Windows and Ubuntu passed CI with Python 3.10 and 3.14. **macOS is unverified for v0.2.0.**
+[Latest official release v0.2.0](https://github.com/juwazaton-lgtm/hdl-labkit/releases/tag/v0.2.0) · [Troubleshooting](docs/GUIDE.md#troubleshooting)
+
+Required CI covers Windows and Ubuntu with Python 3.10 and 3.14. **macOS remains unverified.**
 Run only trusted HDL. A timeout does not isolate a simulation.
 
 **[Watch the 15-second FSM demo](docs/TEACHING.md#demo)** · [Eight illustrated lessons](examples/README.md)
 
-**Development preview · [Built-in VCD viewer](docs/GUI.md#built-in-viewer)**
-Install this checkout with `python -m pip install .` in a fresh environment with Tk.
+**[Built-in VCD viewer](docs/GUI.md#built-in-viewer)**
+
 Launch `hdl-labkit-gui` and choose **Open VCD…** or **View trace** after export.
 Measure two edges, compare buses and inspect X/Z locally without GTKWave.
 The published v0.2.0 wheel predates this feature. macOS remains unverified.
 
-**[Create your own four-bit comparator](docs/CUSTOM.md)** in the development
+**[Create your own four-bit comparator](docs/CUSTOM.md)** in the candidate
 desktop. Start from a combinational, sequential or blank template. Edit Verilog
 and tests, reproduce a failure, then inspect the repaired circuit's waveform.
 Use **Import** to work on a copy of a local project.
@@ -36,9 +38,7 @@ Use **Import** to work on a copy of a local project.
 
 ### Prepare once
 
-Save the [wheel](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0-py3-none-any.whl),
-[lab archive](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/hdl_labkit-0.2.0.tar.gz)
-and [SHA256SUMS.txt](https://github.com/juwazaton-lgtm/hdl-labkit/releases/download/v0.2.0/SHA256SUMS.txt) in one empty folder.
+Extract the three files from the [candidate artifact](docs/TRIAL.md) into an empty folder.
 [Check both SHA-256 hashes](docs/GUIDE.md#quick-start) before installing.
 Follow the [Windows](docs/GUIDE.md#windows-powershell) or [Ubuntu](docs/GUIDE.md#ubuntu)
 steps to prepare Python 3.10+, a virtual environment and Icarus in that folder.
@@ -49,15 +49,15 @@ steps to prepare Python 3.10+, a virtual environment and Icarus in that folder.
 Extract the archive for the examples.
 
 ```sh
-python -m pip install --no-index --no-deps ./hdl_labkit-0.2.0-py3-none-any.whl
+python -m pip install --no-index --no-deps ./hdl_labkit-0.3.0-py3-none-any.whl
 python -m pip show hdl-labkit
-tar -xf hdl_labkit-0.2.0.tar.gz
-cd hdl_labkit-0.2.0
+tar -xf hdl_labkit-0.3.0.tar.gz
+cd hdl_labkit-0.3.0
 hdl-labkit doctor
 hdl-labkit run examples/half_adder/lab.json
 ```
 
-Check for version `0.2.0` and paths to both `iverilog` and `vvp`.
+Check for version `0.3.0` and paths to both `iverilog` and `vvp`.
 A line reading **`LABKIT_PASS`** means the half-adder passed all four input pairs.
 
 **2. Inspect the result.** From the unpacked folder, choose a fresh filename on a local filesystem that supports hard links.
