@@ -125,6 +125,10 @@ source directory with Tkinter and a graphical display. See the [desktop guide](G
 - If `doctor` exits with 2, check `iverilog -V` and `vvp -V` in the same shell.
   On Windows, use `Get-Command python, hdl-labkit, iverilog, vvp` to spot mixed
   installations. Keep the simulator DLLs beside the executables.
+- If compilation fails after adding GTKWave on Windows, try putting the Icarus
+  tool directory before the GTKWave directory in this session's PATH. Restart
+  the GUI from that terminal and retry. Some Windows bundles conflict even
+  when `doctor` finds both executables.
 - If `hdl-labkit` is missing, re-enter the virtual environment. For a missing
   manifest, run from the source root or use an absolute manifest path.
 - Export to a new file on a local hard-link-capable filesystem. Avoid linked

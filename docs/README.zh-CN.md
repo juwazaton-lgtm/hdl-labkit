@@ -202,6 +202,8 @@ JSON v1 仅在导出成功时增加字符串字段 `vcd`，值为目标路径，
 - `doctor` 应列出两个工具的路径。返回 2 时，在同一终端运行 `iverilog -V` 和 `vvp -V`。
   Windows 可运行 `Get-Command python, hdl-labkit, iverilog, vvp` 确认没有混用多个安装目录。
   保留模拟器同目录中的 DLL。
+- Windows 添加 GTKWave 后若突然编译失败，即使 `doctor` 能找到工具，也请尝试把当前终端 PATH 中的
+  Icarus 工具目录放在 GTKWave 目录之前，再从该终端重新启动 GUI。部分 Windows 工具包可能相互影响。
 - 找不到 `hdl-labkit` 时，重新进入虚拟环境。找不到清单时，在源码根目录运行或提供清单的绝对路径。
 - 导出失败时，检查文件是否已存在以及本地文件系统是否支持硬链接。避开目录联接和其他 Windows 重解析点。
   支持 macOS 标准的 `/tmp`、`/var` 系统别名。

@@ -71,4 +71,4 @@ wheel 只安装程序，请单独保留含有实验的源码目录。
 执行 `python -m unittest discover -s tests -v` 运行无界面测试。
 在图形桌面执行 `python scripts/check_gui.py` 可验证真实窗口和仿真。
 两份指南的截图均来自 Windows、Python 3.14、Tk 9 和 Icarus 13.0 的本地实测，
-具体路径和用时因电脑而异。
+截图中的 `…` 隐去了本机目录前缀，仿真结果保持原样。

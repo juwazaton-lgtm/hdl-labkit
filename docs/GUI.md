@@ -83,4 +83,4 @@ actual Tk controls and simulation, run `python scripts/check_gui.py` on a
 desktop or `xvfb-run -a python scripts/check_gui.py` on Linux with Xvfb and xauth.
 
 Both guide screenshots are application window captures from Windows with
-Python 3.14, Tk 9 and Icarus 13.0. Paths and elapsed times depend on the machine.
+Python 3.14, Tk 9 and Icarus 13.0. For privacy, the captures display local folder prefixes as `…`. The simulation results are unchanged.
