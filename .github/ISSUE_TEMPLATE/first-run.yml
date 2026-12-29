@@ -24,8 +24,13 @@ body:
   - type: checkboxes
     id: labs
     attributes:
-      label: Labs attempted / 尝试的实验
+      label: What did you try? / 尝试了哪些操作？
       options:
+        - label: Guide only / 仅读过教程
+        - label: Custom project or editor / 自定义工程或编辑器
+        - label: Waveform viewer / 波形查看器
+        - label: Environment check / 环境检查
+        - label: Other / 其他
         - label: Half-adder / 半加器
         - label: Counter / 计数器
         - label: 101 detector / 序列检测器
@@ -41,7 +46,7 @@ body:
     id: outcome
     attributes:
       label: What happened? / 实际结果
-      description: Which guide and command did you use? Describe the result or a redacted error. / 使用了哪份指南和哪条命令？请说明结果或已脱敏的报错。
+      description: Describe the last step, what you expected and what you saw. A short redacted error is enough. / 请说明最后一步、预期与实际结果。报错只需一行脱敏摘要。
     validations:
       required: true
   - type: textarea
