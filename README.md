@@ -21,6 +21,12 @@ Run only trusted HDL. A timeout does not isolate a simulation.
 
 **[Watch the 15-second FSM demo](docs/TEACHING.md#demo)** · [Eight illustrated lessons](examples/README.md)
 
+**Development preview · [Built-in VCD viewer](docs/GUI.md#built-in-viewer)**
+Install this checkout with `python -m pip install .` in a fresh environment with Tk.
+Launch `hdl-labkit-gui` and choose **Open VCD…** or **View trace** after export.
+Measure two edges, compare buses and inspect X/Z locally without GTKWave.
+The published v0.2.0 wheel predates this feature. macOS remains unverified.
+
 ## Quick start
 
 ### Prepare once

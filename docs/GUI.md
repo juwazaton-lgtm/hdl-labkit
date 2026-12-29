@@ -64,6 +64,36 @@ Window validation and launch errors also show ERROR. There is no JSON tab
 content until the CLI returns a valid report. Logs and reports can contain
 absolute paths. Redact these and any personal or course information before sharing.
 
+## Built-in viewer
+
+This is a source checkout feature, absent from the published v0.2.0 wheel.
+In a fresh virtual environment run `python -m pip install .` from this checkout,
+then `hdl-labkit-gui`. Tk is required. macOS is unverified.
+
+1. Use **Open VCD…** for an existing local file. Alternatively select the FSM lab,
+   choose a fresh **Export VCD…** destination, confirm trusted HDL, run and
+   click **View trace** beside the saved file after PASS.
+2. Filter by a name like `state`. Click rows to toggle up to eight signals.
+   Filtering retains hidden selections. Clear the filter to deselect them.
+   The left column shows values at B. BIN, DEC and HEX use unsigned values.
+   Mixed X/Z buses stay binary. Red X means unknown, dashed amber Z means high impedance on scalar traces.
+3. Left-click A and right-click or Shift-click B. Each snaps to a selected
+   edge within five pixels. Zoom in with + around A, pan with arrows or the
+   scrollbar, use − to zoom out and **Fit** to restore the whole trace.
+   The viewer has independent language and theme buttons.
+4. Find the first two rising edges of `tb.detected`. Check Δt = 20 ns.
+   Close the window to cancel loading. Opening data runs no HDL and sends no files.
+
+![FSM trace on Windows with cursors at 35 and 55 ns](gui/waves.png)
+
+**Scope and limits.** Regular local .vcd files only, no links. Digital ASCII
+subset with explicit 1, 10 or 100 timescale from s to fs, scalar or binary changes,
+settled values per timestamp. No real/string data, compressed files or full VCD
+conformance. Maximum 8 MiB, 1,024 declarations, 256 bits per signal, 200,000
+change records and 8 million expanded bits. Over 300 changes per visible row,
+shading shows activity only. Zoom for detail. Long labels may be shortened.
+For unsupported files use a compatible external viewer.
+
 ## View a waveform
 
 **Open in GTKWave** uses the last successful export for this selection.
@@ -82,5 +112,5 @@ Run `python -m unittest discover -s tests -v` for the headless tests. To exercis
 actual Tk controls and simulation, run `python scripts/check_gui.py` on a
 desktop or `xvfb-run -a python scripts/check_gui.py` on Linux with Xvfb and xauth.
 
-Both guide screenshots are application window captures from Windows with
+The guide screenshots are application window captures from Windows with
 Python 3.14, Tk 9 and Icarus 13.0. For privacy, the captures display local folder prefixes as `…`. The simulation results are unchanged.

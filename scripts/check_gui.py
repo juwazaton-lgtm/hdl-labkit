@@ -21,6 +21,63 @@ def wait(root, app):
     root.update()
 
 
+def check_viewer(root, app, trace):
+    app.wave_button.invoke()
+    view = app.wave
+    wait(root, view)
+    assert view.wave and view.dark and view.zh
+    assert view.canvas.find_all()
+    view.search.set("no match")
+    assert not view.visible
+    view.search.set("tb.count")
+    assert view.listing.size() == 1
+    view.listing.selection_clear(0)
+    view.listing.event_generate("<<ListboxSelect>>")
+    root.update()
+    assert view.visible[0] not in view.selected
+    view.listing.selection_set(0)
+    view.listing.event_generate("<<ListboxSelect>>")
+    root.update()
+    assert view.visible[0] in view.selected
+    for button, tick in [(1, 45000), (3, 65000)]:
+        view.canvas.event_generate(f"<Button-{button}>", x=round(view.x(tick)), y=70)
+    root.update()
+    assert (view.a, view.b) == (45000, 65000), (view.a, view.b)
+    assert "Δt  20 ns" in view.measure["text"]
+    view.zoom_in.invoke()
+    assert view.span == 40000
+    view.move(1)
+    assert view.left > 25000
+    view.fit()
+    assert view.span == 80000 and view.left == 0
+    view.base(10)
+    view.build("zh")
+    view.build("dark")
+    root.update()
+    assert not view.zh and not view.dark and view.radix == 10
+    app.show("log")
+    assert view.winfo_exists()
+    view.destroy()
+    with patch("tkinter.filedialog.askopenfilename", return_value=""):
+        app.open_vcd()
+    assert app.wave is view
+    with patch("tkinter.filedialog.askopenfilename", return_value=str(trace)):
+        app.open_vcd()
+    wait(root, app.wave)
+    assert app.wave.wave.end == 80000
+    app.wave.destroy()
+    app.waveform(trace)
+    app.wave.destroy()
+    assert app.wave.stop.is_set()
+    bad = trace.with_name("bad.vcd")
+    bad.write_bytes(b"broken")
+    app.waveform(bad)
+    wait(root, app.wave)
+    assert app.wave.wave is None and app.wave.status["text"]
+    app.wave.destroy()
+    print("Tk viewer: export, selection, cursors, zoom, pan, theme, reopen, cancel, error OK")
+
+
 def exercise(root, folder):
     app = Workbench(root, folder)
     wait(root, app)
@@ -52,6 +109,7 @@ def exercise(root, folder):
     assert "LABKIT_PASS" in app.console.get("1.0", "end")
     app.show("json")
     assert '"status": "pass"' in app.console.get("1.0", "end")
+    check_viewer(root, app, trace)
     with patch("tkinter.filedialog.askopenfilename", return_value=str(lab / "lab.json")):
         app.choose_file()
     assert not app.trust.get() and not app.trace and not app.report

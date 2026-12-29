@@ -30,6 +30,23 @@ The GTKWave layout includes the internal state. Times in the trace are simulatio
    Zoom to fit. 在 GTKWave 中加入上述信号，缩放到完整的 0–180 ns，核对 35、55、165 ns 三个上升沿。
    Without GTKWave use the plot in section 3. 没有查看器时可对照第 3 节实测图。
 
+## Measure two edges · 双游标练习
+
+Use the development [viewer](GUI.md#built-in-viewer) or [中文操作指南](GUI.zh-CN.md#内置查看器).
+The original demo above uses GTKWave with v0.2.0. In a source build you can
+replace each `gtkwave` command below with **Open VCD…**. macOS remains unverified.
+原演示使用正式版和 GTKWave。开发版可在 **打开 VCD…** 中选择下方命令生成的文件。
+
+| Experiment · 实验 | Place A and B · 选点 | Check · 验证 |
+|---|---|---|
+| FSM | First two rising edges of detected · 前两个检测上升沿 | 35 → 55 ns, Δt = 20 ns. Each pulse lasts 10 ns · 每个脉冲宽 10 ns |
+| Counter · 计数器 | reset rises → count clears · 复位到清零 | 60 → 65 ns, synchronous reset · 同步复位 |
+| Divider · 分频器 | div5 rising → falling → rising · 上升、下降、再上升 | 30 ns high / 50 ns period = 60% · 高电平占比 |
+| PWM | First pulse · 首个脉冲 | 95 → 135 ns, 40 ns high / 80 ns frame · 半帧高电平 |
+
+Ask why the first two FSM pulses are only two clocks apart. The last 1 of 101
+also starts the next match. 为什么两次检测只相隔两拍？第一个 101 末尾的 1 也是下一次匹配的起点。
+
 ## Teaching plan · 课堂安排
 
 This is a functional simulation course for beginning digital logic, EDA and Verilog students.
