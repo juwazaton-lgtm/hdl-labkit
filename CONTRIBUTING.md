@@ -6,6 +6,19 @@ All issues, PRs, commits and CI logs are public. Configure your GitHub-provided
 no-reply email before committing. Omit names, private paths, secrets, classroom
 files and unredacted output. Never post sensitive security details publicly.
 
+## Start with an issue · 先提问题
+
+[Bug report](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml) · [Feature request](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=feature.yml) · [Usage feedback](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=first-run.yml)
+
+No fork or code change is needed. Search [existing issues](https://github.com/juwazaton-lgtm/hdl-labkit/issues) first.
+For a bug, give the command or GUI action, what you expected and what happened.
+For a feature, describe the task and what would make it easier. Unknown versions can be left out.
+
+[缺陷报告](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=bug.yml) · [功能建议](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=feature.yml) · [使用反馈](https://github.com/juwazaton-lgtm/hdl-labkit/issues/new?template=first-run.yml)
+
+中英文均可，无需先学会 Git。先搜索已有问题。报告缺陷时写出操作、预期和实际结果。
+提出功能建议时说明遇到的困难和希望看到的变化。公开前删除姓名、私人路径、凭据和课程材料。
+
 ## Pick a first task
 
 These are suggestions. Check [open issues](https://github.com/juwazaton-lgtm/hdl-labkit/issues) and PRs for overlap.

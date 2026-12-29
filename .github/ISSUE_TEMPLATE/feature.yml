@@ -11,18 +11,18 @@ body:
     id: problem
     attributes:
       label: Problem / 需求场景
-      description: What are you trying to learn or teach? What blocks you?
+      description: What are you trying to do and where do you get stuck? / 你想做什么，卡在哪一步？
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
       label: Proposed behavior / 建议行为
-      description: Describe a workflow and an observable success criterion.
+      description: What change would help? No implementation plan needed. / 希望怎样改进？无需提供实现方案。
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives and compatibility / 替代方案与兼容性
-      description: Describe workarounds and any effect on existing commands, JSON or examples.
+      description: Optional. Describe any workaround you tried. / 可选。你尝试过哪些替代方法？
